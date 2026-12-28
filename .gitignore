@@ -6,4 +6,5 @@ android/local.properties
 android/.idea/
 *.log
 test/*.png
+dist/
 .DS_Store
