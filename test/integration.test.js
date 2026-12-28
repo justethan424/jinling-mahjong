@@ -89,6 +89,9 @@ test('完整对局可正常结束并生成结算明细', () => {
     assert.ok(s.winTile >= 0 && s.winTile < 34);
     assert.ok(s.winTileName && s.winTileName.length > 0);
     assert.ok(Array.isArray(s.patterns) && s.patterns.length > 0);
+    assert.ok(Array.isArray(s.groups) && s.groups.length > 0, '结算应含胡牌拆解');
+    assert.ok(s.groupText && s.groupText.length > 0, '结算应含可读拆解文本');
+    assert.ok(s.rulesSnapshot && s.rulesSnapshot.pointsPerFlower === s.pointsPerFlower, '结算应含本局生效规则');
     assert.ok(s.totalFlowers >= 1);
     assert.equal(s.winPoints, s.totalFlowers * s.pointsPerFlower);
     assert.ok(Array.isArray(s.transfers));

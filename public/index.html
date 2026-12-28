@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="format-detection" content="telephone=no" />
-  <title>金陵麻将 · 南京麻将</title>
+  <title>金陵麻将 · 南京麻将单机版</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="styles.css" />
@@ -22,7 +22,7 @@
         <header class="brand">
           <div class="brand-seal">金陵</div>
           <h1>金陵麻将</h1>
-          <p>南京规则 · 拟真牌桌 · 人机与线上对战</p>
+          <p>南京规则 · 拟真牌桌 · 纯人机对战</p>
         </header>
 
         <div class="panel nickname-panel">
@@ -31,54 +31,21 @@
         </div>
 
         <div class="mode-grid">
-          <button class="mode-card primary" id="btn-ai">
+          <button class="mode-card primary solo-card" id="btn-ai">
             <span class="mode-icon">🀄</span>
-            <strong>人机对战</strong>
-            <small>3 位 AI 立即开局 · 服务端随机发牌</small>
-          </button>
-          <button class="mode-card" id="btn-match">
-            <span class="mode-icon">⚡</span>
-            <strong>快速匹配</strong>
-            <small>匹配线上真人 · 满 4 人自动开局</small>
-          </button>
-          <button class="mode-card" id="btn-create">
-            <span class="mode-icon">🏠</span>
-            <strong>创建房间</strong>
-            <small>房间码邀请好友 · 可人机混合</small>
-          </button>
-          <button class="mode-card" id="btn-join">
-            <span class="mode-icon">🔑</span>
-            <strong>加入房间</strong>
-            <small>输入 6 位房间码进入牌桌</small>
+            <strong>人机对战 · 立即开局</strong>
+            <small>3 位 AI 对手 · 服务端加密随机洗牌发牌 · 每局完整结算明细</small>
           </button>
         </div>
 
         <div class="lobby-actions">
-          <button class="ghost-btn" id="btn-rules">⚙ 规则</button>
+          <button class="ghost-btn" id="btn-rules">📖 规则说明</button>
+          <button class="ghost-btn" id="btn-rule-setup">⚙ 规则设置</button>
           <button class="ghost-btn" id="btn-history">📜 战绩</button>
-          <button class="ghost-btn" id="btn-server">🌐 服务器</button>
         </div>
         <button class="install-btn" id="btn-install" hidden>📲 安装到手机桌面</button>
 
         <div class="rules-preview" id="rules-preview"></div>
-      </div>
-    </section>
-
-    <!-- 等待房间 -->
-    <section id="waiting" class="view">
-      <div class="waiting-inner">
-        <h2>房间已就绪</h2>
-        <p class="sub">把房间码发给好友，或直接开局与 AI 对战</p>
-        <div class="room-code-box">
-          <span id="waiting-room-code">------</span>
-          <button id="btn-copy-code" class="mini-btn">复制</button>
-        </div>
-        <div class="seat-list" id="waiting-seats"></div>
-        <div class="waiting-actions">
-          <button class="primary-btn" id="btn-start-game">开始对局</button>
-          <button class="ghost-btn" id="btn-leave-waiting">返回大厅</button>
-        </div>
-        <p class="hint">房主可随时开局，空位将由 AI 自动补齐</p>
       </div>
     </section>
 
@@ -92,7 +59,7 @@
         <div class="topbar-left">
           <button id="btn-back" class="icon-btn" title="返回大厅">←</button>
           <div class="room-meta">
-            <strong id="hud-room">房间 ------</strong>
+            <strong id="hud-room">人机对战</strong>
             <span id="hud-round">第 1 局</span>
           </div>
         </div>
@@ -129,27 +96,46 @@
       </div>
     </div>
 
-    <!-- 规则设置 -->
+    <!-- 规则说明与设置 -->
     <div class="modal-backdrop" id="rules-modal">
       <div class="modal">
         <div class="modal-head">
-          <h2>南京麻将规则设置</h2>
+          <h2 id="rules-modal-title">南京麻将规则</h2>
           <button class="close-btn" data-close="rules-modal">✕</button>
         </div>
         <div class="rules-body">
-          <p class="modal-note">标准南京麻将：144 张（含 8 张花牌），不可吃，可碰 / 明杠 / 暗杠 / 加杠 / 补花。以下开关用于新对局。</p>
-          <label class="rule-row"><span>必须缺一门<small>万、筒、条至少缺一门</small></span><input type="checkbox" data-rule="missingSuit" /></label>
-          <label class="rule-row"><span>258 将<small>将牌只能为二、五、八</small></span><input type="checkbox" data-rule="pair258" /></label>
-          <label class="rule-row"><span>允许七对<small>14 张成 7 个对子</small></span><input type="checkbox" data-rule="allowSevenPairs" /></label>
-          <label class="rule-row"><span>七对四张算两对<small>四张相同牌可拆两对</small></span><input type="checkbox" data-rule="fourAsTwoPairs" /></label>
-          <label class="rule-row"><span>允许杠<small>明杠 / 暗杠 / 加杠</small></span><input type="checkbox" data-rule="allowKong" /></label>
-          <label class="rule-row"><span>花牌成套加分<small>春夏秋冬、梅兰竹菊各 +2 花</small></span><input type="checkbox" data-rule="flowerSetBonus" /></label>
-          <label class="rule-row"><span>每花分值<small>胡牌花数 × 分值 = 得分</small></span><input type="number" data-rule="pointsPerFlower" min="1" max="100" /></label>
-          <label class="rule-row"><span>起胡花数<small>胡牌总花数不得低于此值</small></span><input type="number" data-rule="minFlowers" min="1" max="20" /></label>
-          <div class="pattern-table">
-            <strong>花数规则</strong>
-            <div>底花 1 · 自摸 +1 · 门清 +1 · 碰碰胡 +2 · 七对 +2 · 混一色 +2 · 清一色 +4 · 杠上开花 +1 · 海底捞月 +1 · 每张花牌 +1</div>
-            <div>杠分：明杠/加杠每家 1 花分值，暗杠每家 2 花分值，即时结算</div>
+          <div class="rules-doc">
+            <h3>一、牌张构成（共 144 张）</h3>
+            <p><b>数牌 108 张</b>：万、筒、条各 1–9，每种 4 张。<br>
+               <b>字牌 28 张</b>：东、南、西、北、中、发、白，每种 4 张。<br>
+               <b>花牌 8 张</b>：春、夏、秋、冬、梅、兰、竹、菊，每种 1 张。</p>
+            <h3>二、行牌流程</h3>
+            <p>4 人坐下，庄家 14 张、其余 13 张；每回合摸 1 张、打 1 张，逆时针轮转。<br>
+               摸到花牌立即亮出并从牌墙补摸 1 张；可<b>碰、明杠、暗杠、加杠</b>（杠后补摸 1 张），<b>不可吃</b>。<br>
+               牌墙摸尽仍无人胡牌即<b>荒庄</b>，牌分不变，杠分照常即时结算。</p>
+            <h3>三、胡牌条件</h3>
+            <p><b>基本牌型</b>：4 组面子（顺子＝同花色 3 张连续，刻子＝3 张相同）＋ 1 对将牌，共 14 张。<br>
+               <b>七对</b>：14 张组成 7 个对子（由「允许七对」开关控制）。<br>
+               胡牌总花数须达到<b>起胡花数</b>（底花 1 花已计入）；可选「缺一门」「258 将」另行约束。</p>
+            <h3>四、花数与计分口径</h3>
+            <p><b>番型花</b>：底花 1 · 自摸 +1 · 门清 +1 · 碰碰胡 +2 · 七对 +2 · 混一色 +2 · 清一色 +4 · 杠上开花 +1 · 海底捞月 +1。<br>
+               <b>花牌花</b>：每张花牌 +1；集齐「春夏秋冬」或「梅兰竹菊」再各 +2（可关闭）。<br>
+               <b>结算公式</b>：胡牌得分 ＝ 总花数 × 每花分值。自摸由其余三家各付全额；点炮由放炮者独付全额。<br>
+               <b>杠分即时结算</b>：明杠/加杠由放杠者付 1×每花分值；暗杠由三家各付 2×每花分值。</p>
+            <h3>五、发牌随机性</h3>
+            <p>服务端用加密随机数执行 Fisher-Yates 洗牌、掷骰定牌墙与切牌点，再权威发牌与校验胡牌；客户端仅能看到自己的手牌。</p>
+          </div>
+          <div class="rules-current" id="rules-current"></div>
+          <div class="rules-settings" id="rules-settings">
+            <h3>六、自定义开关（保存后新对局生效）</h3>
+            <label class="rule-row"><span>必须缺一门<small>万、筒、条至少缺一门</small></span><input type="checkbox" data-rule="missingSuit" /></label>
+            <label class="rule-row"><span>258 将<small>将牌只能为二、五、八</small></span><input type="checkbox" data-rule="pair258" /></label>
+            <label class="rule-row"><span>允许七对<small>14 张成 7 个对子</small></span><input type="checkbox" data-rule="allowSevenPairs" /></label>
+            <label class="rule-row"><span>七对四张算两对<small>四张相同牌可拆两对</small></span><input type="checkbox" data-rule="fourAsTwoPairs" /></label>
+            <label class="rule-row"><span>允许杠<small>明杠 / 暗杠 / 加杠</small></span><input type="checkbox" data-rule="allowKong" /></label>
+            <label class="rule-row"><span>花牌成套加分<small>春夏秋冬、梅兰竹菊各 +2 花</small></span><input type="checkbox" data-rule="flowerSetBonus" /></label>
+            <label class="rule-row"><span>每花分值<small>胡牌花数 × 分值 = 得分</small></span><input type="number" data-rule="pointsPerFlower" min="1" max="100" /></label>
+            <label class="rule-row"><span>起胡花数<small>胡牌总花数不得低于此值</small></span><input type="number" data-rule="minFlowers" min="1" max="20" /></label>
           </div>
         </div>
         <div class="modal-foot">
@@ -171,17 +157,6 @@
       </div>
     </div>
 
-    <!-- 房间码输入 -->
-    <div class="modal-backdrop" id="join-modal">
-      <div class="modal small-modal">
-        <div class="modal-head"><h2>输入房间码</h2><button class="close-btn" data-close="join-modal">✕</button></div>
-        <div class="join-body">
-          <input id="join-code" maxlength="6" inputmode="numeric" placeholder="6 位房间码" />
-          <button class="primary-btn" id="btn-confirm-join">进入房间</button>
-        </div>
-      </div>
-    </div>
-
     <!-- 听牌提示 -->
     <div class="modal-backdrop" id="listen-modal">
       <div class="modal small-modal">
@@ -195,20 +170,6 @@
       <div class="modal small-modal">
         <div class="modal-head"><h2>对局流水</h2><button class="close-btn" data-close="flow-modal">✕</button></div>
         <div id="flow-body" class="listen-body"></div>
-      </div>
-    </div>
-
-    <!-- 服务器地址设置（局域网联机） -->
-    <div class="modal-backdrop" id="server-modal">
-      <div class="modal small-modal">
-        <div class="modal-head"><h2>服务器地址</h2><button class="close-btn" data-close="server-modal">✕</button></div>
-        <div class="server-body">
-          <p class="modal-note">同一 Wi-Fi 下，把电脑端显示的地址填到这里，手机即可与电脑/好友联机。留空则使用当前地址。</p>
-          <input id="server-url" placeholder="例如 http://192.168.1.8:3000" inputmode="url" autocomplete="off" />
-          <div class="server-current" id="server-current"></div>
-          <button class="primary-btn" id="btn-save-server">保存并连接</button>
-          <button class="ghost-btn" id="btn-reset-server">恢复默认</button>
-        </div>
       </div>
     </div>
 

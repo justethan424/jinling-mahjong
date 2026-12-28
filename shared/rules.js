@@ -234,6 +234,32 @@
     return patterns;
   }
 
+  // 将最佳拆解描述为可读的牌组列表，供结算明细逐项展示
+  function describeGroups(decomp, melds, handTiles) {
+    const groups = [];
+    if (decomp.sevenPairs) {
+      const c = countsFrom(handTiles);
+      for (let t = 0; t < 34; t++) {
+        for (let k = 0; k < Math.floor(c[t] / 2); k++) {
+          groups.push({ type: '对子', text: `${tileName(t)} ${tileName(t)}` });
+        }
+      }
+    } else {
+      for (const m of decomp.melds) {
+        const isPung = m[0] === m[1] && m[1] === m[2];
+        groups.push({ type: isPung ? '刻子' : '顺子', text: tilesToText(m) });
+      }
+      if (decomp.pair >= 0) {
+        groups.push({ type: '将牌', text: `${tileName(decomp.pair)} ${tileName(decomp.pair)}` });
+      }
+    }
+    for (const m of melds || []) {
+      const label = m.type === 'pong' ? '碰' : (m.concealed ? '暗杠' : '明杠');
+      groups.push({ type: label, text: tilesToText(m.tiles), open: true });
+    }
+    return groups;
+  }
+
   // 评估胡牌并选出花数最高的拆解
   function evaluateWin(handTiles, melds, flowers, rules, context) {
     const rulesMerged = Object.assign({}, DEFAULT_RULES, rules || {});
@@ -250,6 +276,7 @@
     }
     if (best.totalFlowers < rulesMerged.minFlowers) return null;
 
+    const groups = describeGroups(best.decomp, melds, handTiles);
     return {
       hand: sortTiles(handTiles),
       melds: (melds || []).map(m => ({ type: m.type, tiles: m.tiles.slice(), from: m.from })),
@@ -264,6 +291,8 @@
       sevenPairs: best.decomp.sevenPairs,
       pair: best.decomp.pair,
       handText: tilesToText(sortTiles(handTiles)),
+      groups,
+      groupText: groups.map(g => `${g.type} ${g.text}`).join(' + '),
     };
   }
 

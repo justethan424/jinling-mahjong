@@ -1,7 +1,7 @@
 {
   "name": "金陵麻将 · 南京麻将",
   "short_name": "金陵麻将",
-  "description": "南京麻将横屏拟真牌桌，支持人机对战与局域网好友联机",
+  "description": "南京麻将横屏拟真牌桌，纯人机对战，规则明确、结算明细清晰",
   "start_url": "/",
   "display": "standalone",
   "orientation": "landscape",
