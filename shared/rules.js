@@ -1,4 +1,8 @@
-/* 南京麻将共享规则引擎（Node / 浏览器通用） */
+/* 南京麻将（金陵麻将）规则引擎 — Node / 浏览器通用
+ * 牌号：0-8 万、9-17 筒、18-26 条、27-30 东南西北（普通牌 124 张）
+ *       31-33 中发白（各 4 张）、34-41 春夏秋冬梅兰竹菊（各 1 张）
+ *       31-41 共 20 张为「硬花」，摸到即亮出补牌，不进手牌、不可碰杠打
+ */
 (function (root, factory) {
   const api = factory();
   if (typeof module === 'object' && module.exports) module.exports = api;
@@ -8,44 +12,59 @@
 
   const SUIT_NAMES = ['万', '筒', '条'];
   const NUM_CN = ['一', '二', '三', '四', '五', '六', '七', '八', '九'];
-  const HONOR_NAMES = ['东', '南', '西', '北', '中', '发', '白'];
-  const FLOWER_NAMES = ['春', '夏', '秋', '冬', '梅', '兰', '竹', '菊'];
+  const WIND_NAMES = ['东', '南', '西', '北'];
+  const DRAGON_NAMES = ['红中', '发财', '白板'];
+  const FLOWER_NAMES = ['春花', '夏花', '秋花', '冬花', '梅花', '兰花', '竹花', '菊花'];
+
+  const BASIC_TILE_COUNT = 31;   // 0..30 可组成面子的牌
+  const FIRST_FLOWER = 31;       // 31..41 硬花
 
   const DEFAULT_RULES = {
-    missingSuit: false,        // 必须缺一门（万/筒/条至少缺一门）
-    pair258: false,           // 将牌必须为 2/5/8
+    missingSuit: false,        // 额外约束：胡牌必须缺一门
+    pair258: false,           // 额外约束：将牌必须为 2/5/8
     allowSevenPairs: true,    // 允许七对
     fourAsTwoPairs: true,     // 七对中四张相同算两对
     allowKong: true,          // 允许杠
-    flowerSetBonus: true,     // 春夏秋冬 / 梅兰竹菊 集齐额外加花
-    minFlowers: 1,            // 起胡花数（底花计入）
-    pointsPerFlower: 2,       // 每花折算分值
-    deadWallCount: 14,        // 王牌张数
-    aiThinkMs: 700,           // AI 出牌间隔
+    flowerSetBonus: true,     // 春夏秋冬 / 梅兰竹菊 集齐各 +2 花
+    flowerDouble: true,       // 砸2：(硬花+软花)×2
+    runFlowers: 20,           // 跑花：成牌加 20 花
+    minHardFlowers: 4,        // 非门清小胡至少 4 张硬花（门清或大胡免）
+    minFlowers: 1,            // 总花数下限
+    pointsPerFlower: 1,       // 每花折算分值
+    deadWallCount: 8,         // 王牌张数
+    aiThinkMs: 550,           // AI 出牌间隔
   };
 
+  // 南京麻将花数（单位：花）
   const PATTERN_FLOWERS = {
-    base: 1,
-    selfDraw: 1,
-    concealed: 1,
-    allPungs: 2,
-    pureSuit: 4,
-    mixedSuit: 2,
-    sevenPairs: 2,
-    kongDraw: 1,
-    lastTile: 1,
-    flower: 1,
-    flowerSet: 2,
+    run: 20,            // 跑20
+    menqing: 20,        // 门清
+    mixedSuit: 40,      // 混一色
+    pureSuit: 60,       // 清一色
+    allPungs: 40,       // 对对胡
+    sevenPairs: 60,     // 七对
+    noFlower: 40,       // 无花果（0 硬花且门清）
+    kongDraw: 40,       // 大杠开（杠后补牌胡）
+    flowerDraw: 20,     // 小杠开（摸硬花补牌胡）
+    lastTile: 10,       // 海底捞月
+    flowerSet: 2,       // 春夏秋冬 / 梅兰竹菊
+    windPair: 1,        // 风对 / 风碰
+    missingOne: 1,      // 缺一门
+    edgeWait: 1,        // 压档 / 边枝 / 独占
   };
 
-  function isFlower(tile) { return tile >= 34 && tile <= 41; }
-  function isHonor(tile) { return tile >= 27 && tile <= 33; }
+  const BIG_HAND_NAMES = new Set(['混一色', '清一色', '对对胡', '七对', '无花果', '大杠开']);
+
+  function isFlower(tile) { return tile >= FIRST_FLOWER && tile <= 41; }
+  function isWind(tile) { return tile >= 27 && tile <= 30; }
+  function isHonor(tile) { return tile >= 27 && tile <= 30; }
   function suitOf(tile) { return tile < 27 ? Math.floor(tile / 9) : -1; }
 
   function tileName(tile) {
     if (tile < 27) return NUM_CN[tile % 9] + SUIT_NAMES[Math.floor(tile / 9)];
-    if (tile <= 33) return HONOR_NAMES[tile - 27];
-    if (tile <= 41) return FLOWER_NAMES[tile - 34] + '花';
+    if (tile <= 30) return WIND_NAMES[tile - 27];
+    if (tile <= 33) return DRAGON_NAMES[tile - 31];
+    if (tile <= 41) return FLOWER_NAMES[tile - 34];
     return '?';
   }
 
@@ -57,13 +76,12 @@
     const deck = [];
     let id = 0;
     for (let tile = 0; tile < 42; tile++) {
-      const copies = isFlower(tile) ? 1 : 4;
+      const copies = tile >= 34 ? 1 : 4;   // 31-33 中发白各 4 张，34-41 花牌各 1 张
       for (let n = 0; n < copies; n++) deck.push({ id: id++, tile: tile });
     }
     return deck;
   }
 
-  // Fisher-Yates；rng(max) 返回 [0, max) 的均匀随机整数（服务端使用 crypto.randomInt）
   function shuffle(deck, rng) {
     const arr = deck.slice();
     for (let i = arr.length - 1; i > 0; i--) {
@@ -78,26 +96,25 @@
   }
 
   function countsFrom(tiles) {
-    const counts = new Array(34).fill(0);
+    const counts = new Array(BASIC_TILE_COUNT).fill(0);
     for (const t of tiles) {
-      if (t < 34 && t >= 0) counts[t]++;
+      if (t >= 0 && t < BASIC_TILE_COUNT) counts[t]++;
     }
     return counts;
   }
 
   function allZeroFrom(counts, idx) {
-    for (let i = idx; i < 34; i++) if (counts[i] > 0) return false;
+    for (let i = idx; i < BASIC_TILE_COUNT; i++) if (counts[i] > 0) return false;
     return true;
   }
 
-  // 递归拆面子（刻子 / 顺子），返回所有可行组合
   function extractMelds(counts, idx, need, acc, out) {
     if (need === 0) {
       if (allZeroFrom(counts, idx)) out.push(acc.slice());
       return;
     }
-    while (idx < 34 && counts[idx] === 0) idx++;
-    if (idx >= 34) return;
+    while (idx < BASIC_TILE_COUNT && counts[idx] === 0) idx++;
+    if (idx >= BASIC_TILE_COUNT) return;
 
     if (counts[idx] >= 3) {
       counts[idx] -= 3;
@@ -123,26 +140,21 @@
       }
       if (suits[0] > 0 && suits[1] > 0 && suits[2] > 0) return false;
     }
-    if (rules.pair258) {
-      // 在胡牌拆解阶段校验将牌
-    }
     return true;
   }
 
   function isSevenPairs(handTiles, melds, rules) {
     if (!rules.allowSevenPairs || melds.length > 0 || handTiles.length !== 14) return false;
     const counts = countsFrom(handTiles);
-    for (let i = 0; i < 34; i++) {
+    for (let i = 0; i < BASIC_TILE_COUNT; i++) {
       const c = counts[i];
-      if (c === 0) continue;
-      if (c === 2) continue;
+      if (c === 0 || c === 2) continue;
       if (c === 4 && rules.fourAsTwoPairs) continue;
       return false;
     }
     return true;
   }
 
-  // 返回胡牌拆解列表；每项 { pair, melds, sevenPairs }
   function findWinDecompositions(handTiles, melds, rules) {
     const rulesMerged = Object.assign({}, DEFAULT_RULES, rules || {});
     const allTiles = handTiles.concat();
@@ -161,7 +173,7 @@
 
     const needMelds = 4 - meldCount;
     if (needMelds >= 0 && handTiles.length === 14 - meldCount * 3) {
-      for (let pair = 0; pair < 34; pair++) {
+      for (let pair = 0; pair < BASIC_TILE_COUNT; pair++) {
         if (handCounts[pair] < 2) continue;
         if (rulesMerged.pair258 && !(pair < 27 && (pair % 9 === 1 || pair % 9 === 4 || pair % 9 === 7))) continue;
         const counts = handCounts.slice();
@@ -174,72 +186,107 @@
     return results;
   }
 
-  function canHu(handTiles, melds, rules) {
-    return findWinDecompositions(handTiles, melds, rules).length > 0;
-  }
+  // 软花：风对/风碰、缺一门、压档/边枝/独占
+  function softFlowersFor(decomp, melds, rules, context) {
+    const items = [];
+    const ctx = context || {};
+    const handCounts = countsFrom(ctx.handTiles || []);
+    const allTiles = (ctx.handTiles || []).concat();
+    for (const m of melds || []) allTiles.push(...m.tiles);
 
-  function getWaits(handTiles, melds, rules) {
-    const waits = [];
-    for (let t = 0; t < 34; t++) {
-      const c = handTiles.filter(x => x === t).length;
-      if (c >= 4) continue;
-      if (canHu(handTiles.concat([t]), melds, rules)) waits.push(t);
+    for (let w = 27; w <= 30; w++) {
+      if (handCounts[w] >= 2) items.push({ name: `风对·${WIND_NAMES[w - 27]}`, flowers: PATTERN_FLOWERS.windPair, category: 'soft' });
+      const windPong = (melds || []).some(m => m.type === 'pong' && m.tiles[0] === w);
+      if (windPong) items.push({ name: `风碰·${WIND_NAMES[w - 27]}`, flowers: PATTERN_FLOWERS.windPair, category: 'soft' });
     }
-    return waits;
+
+    const suits = new Set();
+    for (const t of allTiles) if (t < 27) suits.add(Math.floor(t / 9));
+    const hasWindOrDragon = allTiles.some(t => t >= 27);
+    const isPure = suits.size === 1 && !hasWindOrDragon;
+    const isMixed = suits.size === 1 && hasWindOrDragon;
+    if (suits.size <= 2 && !isPure && !isMixed) {
+      items.push({ name: '缺一门', flowers: PATTERN_FLOWERS.missingOne, category: 'soft' });
+    }
+
+    // 胡牌张听型：压档（嵌张）/边枝（边张）/独占（单钓将）
+    const winTile = ctx.winTile;
+    if (winTile !== null && winTile !== undefined && winTile >= 0 && !decomp.sevenPairs) {
+      let waitType = null;
+      if (decomp.pair === winTile) {
+        waitType = '独占';
+      } else {
+        for (const m of decomp.melds) {
+          if (m[0] === m[1] && m[1] === m[2]) continue;
+          const pos = m.indexOf(winTile);
+          if (pos < 0) continue;
+          if (pos === 1) waitType = '压档';
+          else if ((m[0] === 0 && m[1] === 1 && m[2] === 2 && winTile === 2) ||
+                   (m[0] === 6 && m[1] === 7 && m[2] === 8 && winTile === 6)) {
+            waitType = '边枝';
+          }
+          break;
+        }
+      }
+      if (waitType) items.push({ name: waitType, flowers: PATTERN_FLOWERS.edgeWait, category: 'soft' });
+    }
+    return items;
   }
 
   function patternsFor(decomp, melds, flowers, rules, context) {
+    const ctx = context || {};
     const allTiles = decomp.melds.reduce((a, m) => a.concat(m), []);
     if (decomp.pair >= 0) allTiles.push(decomp.pair, decomp.pair);
     for (const m of melds || []) allTiles.push(...m.tiles);
 
-    const patterns = [{ name: '底花', flowers: PATTERN_FLOWERS.base }];
-    const ctx = context || {};
+    const items = [];
+    const open = (melds || []).some(m => m.type === 'pong' || m.type === 'kong');
+    const isMenqing = !open && !decomp.sevenPairs;
 
-    if (ctx.winType === 'zimo') patterns.push({ name: '自摸', flowers: PATTERN_FLOWERS.selfDraw });
-    if (!(melds || []).some(m => m.type === 'pong' || m.type === 'kong')) {
-      patterns.push({ name: '门清', flowers: PATTERN_FLOWERS.concealed });
+    const suits = new Set();
+    let hasWind = false;
+    for (const t of allTiles) {
+      if (t < 27) suits.add(Math.floor(t / 9));
+      else hasWind = true;
     }
+    const isPure = suits.size === 1 && !hasWind;
+    const isMixed = suits.size === 1 && hasWind;
+
+    if (isPure) items.push({ name: '清一色', flowers: PATTERN_FLOWERS.pureSuit, category: 'pattern' });
+    else if (isMixed) items.push({ name: '混一色', flowers: PATTERN_FLOWERS.mixedSuit, category: 'pattern' });
 
     if (decomp.sevenPairs) {
-      patterns.push({ name: '七对', flowers: PATTERN_FLOWERS.sevenPairs });
+      items.push({ name: '七对', flowers: PATTERN_FLOWERS.sevenPairs, category: 'pattern' });
     } else {
       const allPungs = decomp.melds.every(m => m[0] === m[1] && m[1] === m[2]) &&
         (melds || []).every(m => m.type === 'pong' || m.type === 'kong');
-      if (allPungs) patterns.push({ name: '碰碰胡', flowers: PATTERN_FLOWERS.allPungs });
+      if (allPungs) items.push({ name: '对对胡', flowers: PATTERN_FLOWERS.allPungs, category: 'pattern' });
     }
 
-    const suits = new Set();
-    let hasHonor = false;
-    for (const t of allTiles) {
-      if (t < 27) suits.add(Math.floor(t / 9));
-      else hasHonor = true;
+    if ((flowers || []).length === 0 && isMenqing) {
+      items.push({ name: '无花果', flowers: PATTERN_FLOWERS.noFlower, category: 'pattern' });
     }
-    if (suits.size === 1 && !hasHonor) {
-      patterns.push({ name: '清一色', flowers: PATTERN_FLOWERS.pureSuit });
-    } else if (suits.size === 1 && hasHonor) {
-      patterns.push({ name: '混一色', flowers: PATTERN_FLOWERS.mixedSuit });
-    }
+    if (isMenqing) items.push({ name: '门清', flowers: PATTERN_FLOWERS.menqing, category: 'pattern' });
 
-    if (ctx.kongDraw) patterns.push({ name: '杠上开花', flowers: PATTERN_FLOWERS.kongDraw });
-    if (ctx.lastTile) patterns.push({ name: '海底捞月', flowers: PATTERN_FLOWERS.lastTile });
+    if (ctx.kongDraw) items.push({ name: '大杠开', flowers: PATTERN_FLOWERS.kongDraw, category: 'pattern' });
+    else if (ctx.flowerDraw) items.push({ name: '小杠开', flowers: PATTERN_FLOWERS.flowerDraw, category: 'pattern' });
+    if (ctx.lastTile) items.push({ name: '海底捞月', flowers: PATTERN_FLOWERS.lastTile, category: 'pattern' });
 
     const flowerList = (flowers || []).slice();
-    for (const f of flowerList) patterns.push({ name: tileName(f), flowers: PATTERN_FLOWERS.flower, isFlower: true });
     if (rules.flowerSetBonus) {
       const have = new Set(flowerList);
-      if ([34, 35, 36, 37].every(f => have.has(f))) patterns.push({ name: '春夏秋冬', flowers: PATTERN_FLOWERS.flowerSet });
-      if ([38, 39, 40, 41].every(f => have.has(f))) patterns.push({ name: '梅兰竹菊', flowers: PATTERN_FLOWERS.flowerSet });
+      if ([34, 35, 36, 37].every(f => have.has(f))) items.push({ name: '春夏秋冬', flowers: PATTERN_FLOWERS.flowerSet, category: 'hard' });
+      if ([38, 39, 40, 41].every(f => have.has(f))) items.push({ name: '梅兰竹菊', flowers: PATTERN_FLOWERS.flowerSet, category: 'hard' });
     }
-    return patterns;
+    items.push({ name: '跑花', flowers: rules.runFlowers, category: 'run' });
+    return items;
   }
 
-  // 将最佳拆解描述为可读的牌组列表，供结算明细逐项展示
   function describeGroups(decomp, melds, handTiles) {
     const groups = [];
     if (decomp.sevenPairs) {
       const c = countsFrom(handTiles);
-      for (let t = 0; t < 34; t++) {
+      for (let t = 0; t < BASIC_TILE_COUNT; t++) {
         for (let k = 0; k < Math.floor(c[t] / 2); k++) {
           groups.push({ type: '对子', text: `${tileName(t)} ${tileName(t)}` });
         }
@@ -260,31 +307,55 @@
     return groups;
   }
 
-  // 评估胡牌并选出花数最高的拆解
+  // 评估胡牌并选出花数最高的拆解；同时生成完整结算明细
   function evaluateWin(handTiles, melds, flowers, rules, context) {
     const rulesMerged = Object.assign({}, DEFAULT_RULES, rules || {});
     const decomps = findWinDecompositions(handTiles, melds, rulesMerged);
     if (decomps.length === 0) return null;
 
+    const flowerList = sortTiles(flowers || []);
+    const hardTotalBase = flowerList.length;
+    const ctx = context || {};
+
     let best = null;
     for (const decomp of decomps) {
-      const patterns = patternsFor(decomp, melds, flowers, rulesMerged, context);
-      const totalFlowers = patterns.reduce((sum, p) => sum + p.flowers, 0);
+      const patterns = patternsFor(decomp, melds, flowerList, rulesMerged, ctx);
+      const soft = softFlowersFor(decomp, melds, rulesMerged, Object.assign({}, ctx, { handTiles }));
+      const softSum = soft.reduce((s, p) => s + p.flowers, 0);
+      const hardBonus = patterns.filter(p => p.category === 'hard').reduce((s, p) => s + p.flowers, 0);
+      const patternSum = patterns.filter(p => p.category === 'pattern').reduce((s, p) => s + p.flowers, 0);
+      const runSum = patterns.filter(p => p.category === 'run').reduce((s, p) => s + p.flowers, 0);
+      const doubleFactor = rulesMerged.flowerDouble ? 2 : 1;
+      const doubled = (hardTotalBase + hardBonus + softSum) * doubleFactor;
+      const totalFlowers = doubled + patternSum + runSum;
+      const isBig = patterns.some(p => BIG_HAND_NAMES.has(p.name));
+      const isMenqing = patterns.some(p => p.name === '门清');
+      if (!isMenqing && !isBig && hardTotalBase < rulesMerged.minHardFlowers) continue;
+      if (totalFlowers < rulesMerged.minFlowers) continue;
       if (!best || totalFlowers > best.totalFlowers) {
-        best = { decomp, patterns, totalFlowers };
+        best = { decomp, patterns, soft, softSum, patternSum, runSum, hardBonus, doubleFactor, doubled, totalFlowers };
       }
     }
-    if (best.totalFlowers < rulesMerged.minFlowers) return null;
+    if (!best) return null;
 
     const groups = describeGroups(best.decomp, melds, handTiles);
     return {
       hand: sortTiles(handTiles),
       melds: (melds || []).map(m => ({ type: m.type, tiles: m.tiles.slice(), from: m.from })),
-      winTile: context && context.winTile !== undefined ? context.winTile : null,
-      winType: context && context.winType ? context.winType : 'fangpao',
+      winTile: ctx.winTile !== undefined ? ctx.winTile : null,
+      winType: ctx.winType ? ctx.winType : 'fangpao',
       patterns: best.patterns,
-      flowerTiles: sortTiles(flowers || []),
-      flowerCount: (flowers || []).length,
+      softItems: best.soft,
+      hardItems: flowerList.map(tileName),
+      hardCount: flowerList.length,
+      hardBonus: best.hardBonus,
+      softTotal: best.softSum,
+      patternTotal: best.patternSum,
+      runTotal: best.runSum,
+      doubleFactor: best.doubleFactor,
+      doubledFlowers: best.doubled,
+      flowerTiles: flowerList,
+      flowerCount: flowerList.length,
       totalFlowers: best.totalFlowers,
       pointsPerFlower: rulesMerged.pointsPerFlower,
       totalPoints: best.totalFlowers * rulesMerged.pointsPerFlower,
@@ -296,7 +367,21 @@
     };
   }
 
-  // 向听数评估（含副露），仅用于 AI 与听牌提示；数值越小越好，-1 表示已胡
+  function canHu(handTiles, melds, rules, flowers, context) {
+    return !!evaluateWin(handTiles, melds, flowers || [], rules, context);
+  }
+
+  function getWaits(handTiles, melds, rules, flowers, context) {
+    const waits = [];
+    for (let t = 0; t < BASIC_TILE_COUNT; t++) {
+      const c = handTiles.filter(x => x === t).length;
+      if (c >= 4) continue;
+      if (canHu(handTiles.concat([t]), melds, rules, flowers, Object.assign({}, context, { winTile: t }))) waits.push(t);
+    }
+    return waits;
+  }
+
+  // 向听数（仅 0..30 基础牌），数值越小越好，-1 表示已胡
   function shanten(handTiles, melds, rules) {
     const rulesMerged = Object.assign({}, DEFAULT_RULES, rules || {});
     const counts = countsFrom(handTiles);
@@ -305,7 +390,7 @@
 
     if (rulesMerged.allowSevenPairs && fixedMelds === 0 && handTiles.length <= 14) {
       let pairs = 0, singles = 0;
-      for (let i = 0; i < 34; i++) {
+      for (let i = 0; i < BASIC_TILE_COUNT; i++) {
         if (counts[i] >= 4 && rulesMerged.fourAsTwoPairs) pairs += 2;
         else if (counts[i] >= 2) pairs++;
         else if (counts[i] === 1) singles++;
@@ -315,8 +400,8 @@
     }
 
     function search(countsArr, idx, meldsDone, hasPair, taatsu) {
-      while (idx < 34 && countsArr[idx] === 0) idx++;
-      if (idx >= 34) {
+      while (idx < BASIC_TILE_COUNT && countsArr[idx] === 0) idx++;
+      if (idx >= BASIC_TILE_COUNT) {
         const M = meldsDone + fixedMelds;
         const pairBonus = hasPair ? 1 : 0;
         const effectiveTaatsu = Math.min(taatsu, Math.max(0, 4 - M - pairBonus));
@@ -329,37 +414,31 @@
         return;
       }
       const maxTaatsu = 4 - meldsDone - fixedMelds;
-      // 刻子
       if (countsArr[idx] >= 3) {
         countsArr[idx] -= 3;
         search(countsArr, idx, meldsDone + 1, hasPair, taatsu);
         countsArr[idx] += 3;
       }
-      // 顺子
       if (idx < 27 && idx % 9 <= 6 && countsArr[idx + 1] > 0 && countsArr[idx + 2] > 0) {
         countsArr[idx]--; countsArr[idx + 1]--; countsArr[idx + 2]--;
         search(countsArr, idx, meldsDone + 1, hasPair, taatsu);
         countsArr[idx]++; countsArr[idx + 1]++; countsArr[idx + 2]++;
       }
-      // 将牌
       if (!hasPair && countsArr[idx] >= 2) {
         countsArr[idx] -= 2;
         search(countsArr, idx, meldsDone, true, taatsu);
         countsArr[idx] += 2;
       }
-      // 两面/边张搭子
       if (taatsu < maxTaatsu && idx < 27 && idx % 9 <= 7 && countsArr[idx + 1] > 0) {
         countsArr[idx]--; countsArr[idx + 1]--;
         search(countsArr, idx, meldsDone, hasPair, taatsu + 1);
         countsArr[idx]++; countsArr[idx + 1]++;
       }
-      // 嵌张搭子
       if (taatsu < maxTaatsu && idx < 27 && idx % 9 <= 6 && countsArr[idx + 2] > 0) {
         countsArr[idx]--; countsArr[idx + 2]--;
         search(countsArr, idx, meldsDone, hasPair, taatsu + 1);
         countsArr[idx]++; countsArr[idx + 2]++;
       }
-      // 单张弃置
       countsArr[idx]--;
       search(countsArr, idx, meldsDone, hasPair, taatsu);
       countsArr[idx]++;
@@ -370,25 +449,11 @@
   }
 
   return {
-    DEFAULT_RULES,
-    PATTERN_FLOWERS,
-    SUIT_NAMES,
-    NUM_CN,
-    HONOR_NAMES,
-    FLOWER_NAMES,
-    isFlower,
-    isHonor,
-    suitOf,
-    tileName,
-    tilesToText,
-    createDeck,
-    shuffle,
-    sortTiles,
-    countsFrom,
-    findWinDecompositions,
-    canHu,
-    getWaits,
-    evaluateWin,
-    shanten,
+    DEFAULT_RULES, PATTERN_FLOWERS,
+    SUIT_NAMES, NUM_CN, WIND_NAMES, DRAGON_NAMES, FLOWER_NAMES,
+    BASIC_TILE_COUNT, FIRST_FLOWER, BIG_HAND_NAMES,
+    isFlower, isWind, isHonor, suitOf,
+    tileName, tilesToText, createDeck, shuffle, sortTiles, countsFrom,
+    findWinDecompositions, canHu, getWaits, evaluateWin, shanten,
   };
 });

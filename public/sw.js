@@ -1,5 +1,5 @@
-const CACHE = 'jinling-mahjong-v3';
-const ASSETS = ['/', '/index.html', '/styles.css', '/shared/rules.js', '/tiles.js', '/table.js', '/app.js', '/manifest.webmanifest', '/icon.svg', '/icon-192.png', '/icon-512.png'];
+const CACHE = 'jinling-mahjong-v5';
+const ASSETS = ['/', '/index.html', '/styles.css', '/shared/rules.js', '/shared/engine.js', '/tiles.js', '/table.js', '/app.js', '/manifest.webmanifest', '/icon.svg', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));

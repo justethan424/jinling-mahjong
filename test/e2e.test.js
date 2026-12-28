@@ -16,7 +16,7 @@ async function get(p) {
 test('HTTP 服务与静态资源可用', async () => {
   const h = await get('/api/health');
   assert.equal(h.body.ok, true);
-  for (const p of ['/', '/styles.css', '/shared/rules.js', '/tiles.js', '/table.js', '/app.js', '/manifest.webmanifest', '/icon.svg', '/sw.js']) {
+  for (const p of ['/', '/styles.css', '/shared/rules.js', '/shared/engine.js', '/tiles.js', '/table.js', '/app.js', '/manifest.webmanifest', '/icon.svg', '/sw.js']) {
     const res = await fetch(BASE + p);
     assert.equal(res.status, 200, p);
   }

@@ -343,7 +343,7 @@
 
     drawHardFlowerBadge(ctx, W, H, s) {
       const totalFlowers = (s.players || []).reduce((n, p) => n + (p.flowers ? p.flowers.length : 0), 0);
-      const remain = Math.max(0, 8 - totalFlowers);
+      const remain = Math.max(0, 20 - totalFlowers);
       const txt = `剩余硬花：${remain}`;
       ctx.save();
       ctx.font = `600 ${Math.round(clamp(H * 0.038, 11, 16))}px "Microsoft YaHei",sans-serif`;
@@ -407,7 +407,7 @@
     }
 
     drawRoomBanner(ctx, W, H, s) {
-      const txt = `南京麻将 · 4人房间:${s.roomId}`;
+      const txt = `南京麻将 · 单机对局 · 第 ${s.roundNo} 局`;
       ctx.save();
       ctx.font = `600 ${Math.round(clamp(H * 0.04, 11, 17))}px "Microsoft YaHei",sans-serif`;
       ctx.fillStyle = 'rgba(18,54,46,0.72)';

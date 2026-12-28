@@ -1,33 +1,27 @@
-/* 金陵麻将前端主控（纯人机对战） */
+/* 金陵麻将前端主控（纯本地离线 · 人机对战） */
 (function () {
   'use strict';
   const R = window.MahjongRules;
+  const E = window.MahjongEngine;
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   const STORE = {
-    name: 'nj_mj_name', rules: 'nj_mj_rules', sound: 'nj_mj_sound',
-    history: 'nj_mj_history', session: 'nj_mj_session', server: 'nj_mj_server',
+    name: 'nj_mj_name', rules: 'nj_mj_rules', sound: 'nj_mj_sound', history: 'nj_mj_history',
   };
   const load = (key, def) => {
     try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : def; } catch (e) { return def; }
   };
   const save = (key, val) => { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} };
 
-  const isNative = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
-  let serverBase = (load(STORE.server, '') || '').replace(/\/+$/, '');
-  let installPrompt = null;
-  function appOrigin() { return serverBase || location.origin; }
-
   let rules = Object.assign({}, R.DEFAULT_RULES, load(STORE.rules, {}));
   let soundOn = load(STORE.sound, true);
-  let session = load(STORE.session, null);
   let currentState = null;
   let table = null;
-  let es = null;
-  let pollTimer = null;
+  let roomRef = null;
   let shownSettlementKey = null;
+  let installPrompt = null;
 
   function toast(msg, ms) {
     const el = $('toast');
@@ -35,18 +29,6 @@
     el.classList.add('show');
     clearTimeout(toast._t);
     toast._t = setTimeout(() => el.classList.remove('show'), ms || 2200);
-  }
-
-  async function api(path, data) {
-    const res = await fetch(serverBase + path, {
-      method: data ? 'POST' : 'GET',
-      headers: { 'Content-Type': 'application/json' },
-      body: data ? JSON.stringify(data) : undefined,
-    });
-    let body;
-    try { body = await res.json(); } catch (e) { throw new Error('服务响应异常'); }
-    if (!res.ok || body.error) throw new Error(body.error || '请求失败');
-    return body;
   }
 
   let audioCtx = null;
@@ -93,16 +75,17 @@
   }
 
   function rulesSummary(r) {
-    return `每花 ${r.pointsPerFlower} 分 · 起胡 ${r.minFlowers} 花 · ` +
-      `${r.missingSuit ? '必须缺一门' : '不限花色'} · ${r.pair258 ? '258 将' : '任意将'} · ` +
-      `${r.allowSevenPairs ? '允许七对' : '禁七对'} · ${r.flowerSetBonus ? '花牌成套加分' : '无成套加分'} · ` +
-      `${r.allowKong ? '可碰/杠' : '仅可碰'}`;
+    return `硬花 20 张（中发白+四季花梅兰竹菊） · 软花（风对/缺一门/压档边枝独占） · ` +
+      `${r.flowerDouble ? '砸2' : '不砸2'} · 跑花 ${r.runFlowers} · 每花 ${r.pointsPerFlower} 分 · ` +
+      `非门清小胡≥${r.minHardFlowers}硬花 · ${r.missingSuit ? '必须缺一门' : '不限花色'} · ` +
+      `${r.pair258 ? '258 将' : '任意将'} · ${r.allowSevenPairs ? '允许七对' : '禁七对'} · ` +
+      `${r.flowerSetBonus ? '成套加花' : '无成套加分'}`;
   }
 
   function renderRulesPreview() {
     $('rules-preview').innerHTML =
       `<b>当前生效规则</b>（点击「规则说明」查看完整口径）<br>` +
-      `144 张含 8 花 · 不可吃 · ${rulesSummary(rules)}`;
+      `144 张含 20 张硬花 · 不可吃 · ${rulesSummary(rules)}`;
   }
 
   function renderCurrentRules() {
@@ -126,39 +109,6 @@
     syncRuleInputs();
     openModal('rules-modal');
     if (withSettings) setTimeout(() => $('rules-settings').scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
-  }
-
-  function startSession(data) {
-    session = { roomId: data.roomId, seat: data.seat, token: data.token };
-    save(STORE.session, session);
-    shownSettlementKey = null;
-    showView('game-view');
-    connect(data.state);
-  }
-
-  function connect(initialState) {
-    stopConnection();
-    if (initialState) onState(initialState);
-    const url = `${serverBase}/api/events?roomId=${encodeURIComponent(session.roomId)}&token=${encodeURIComponent(session.token)}`;
-    try {
-      es = new EventSource(url);
-      es.addEventListener('state', (e) => {
-        try { onState(JSON.parse(e.data)); } catch (err) {}
-      });
-      es.onerror = () => { toast('连接中断，正在重连…'); };
-    } catch (e) {}
-    pollTimer = setInterval(async () => {
-      if (es && es.readyState === EventSource.OPEN) return;
-      try {
-        const res = await api(`/api/state?roomId=${encodeURIComponent(session.roomId)}&token=${encodeURIComponent(session.token)}`);
-        onState(res.state);
-      } catch (e) {}
-    }, 2500);
-  }
-
-  function stopConnection() {
-    if (es) { es.close(); es = null; }
-    if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
   }
 
   function onState(state) {
@@ -238,11 +188,11 @@
     }
   }
 
-  async function sendAction(payload) {
-    if (!session) return;
+  function sendAction(payload) {
+    if (!roomRef) return;
     try {
-      await api('/api/game/action', Object.assign({ roomId: session.roomId, token: session.token }, payload));
-      if (table) table.clearSelection();
+      E.applyAction(roomRef, 0, payload);
+      table.clearSelection();
     } catch (e) { toast(e.message); }
   }
 
@@ -282,9 +232,15 @@
 
     const groups = (s.groups || []).map(g =>
       `<span class="tile-group"><i>${esc(g.type)}</i>${esc(g.text)}</span>`).join('');
-    const patternRows = (s.patterns || []).map(p =>
-      `<tr><td>${esc(p.name)}${p.isFlower ? '（花牌）' : ''}</td><td>+${p.flowers} 花</td></tr>`).join('');
-    const flowers = (s.flowerTiles || []).map(R.tileName).join('、') || '无';
+    const hardList = (s.flowerItems || []).length
+      ? (s.flowerItems || []).map(n => `<span class="pattern-chip">${esc(n)}</span>`).join('')
+      : '<span class="pattern-chip">无</span>';
+    const hardBonusRows = (s.hardBonusItems || []).map(p =>
+      `<tr><td>${esc(p.name)}（成套硬花）</td><td>+${p.flowers} 花</td></tr>`).join('');
+    const softRows = (s.softItems || []).map(p =>
+      `<tr><td>${esc(p.name)}（软花）</td><td>+${p.flowers} 花</td></tr>`).join('');
+    const patternRows = (s.patternItems || []).map(p =>
+      `<tr><td>${esc(p.name)}</td><td>+${p.flowers} 花</td></tr>`).join('');
     const payText = s.winType === 'zimo'
       ? `自摸：其余三家各付 ${s.winPoints} 分`
       : `点炮：${esc(s.loserName || '')} 独付 ${s.winPoints} 分`;
@@ -298,7 +254,7 @@
           <span class="big-tile">${esc(s.winTileName)}</span>
           <span class="flower-count">${s.totalFlowers}<em>花</em></span>
         </div>
-        <div class="settle-formula">${s.totalFlowers} 花 × ${s.pointsPerFlower} 分/花 ＝ <b>${s.winPoints} 分</b> · ${payText}</div>
+        <div class="settle-formula">${esc(s.totalFormula)} · ${payText}</div>
       </div>
       <div class="settle-section">
         <h3>胡牌拆解（4 面子 + 1 将 / 七对）</h3>
@@ -306,17 +262,30 @@
         <div class="settle-sub">手牌：${esc(s.handText)}</div>
       </div>
       <div class="settle-section">
-        <h3>花数加成逐项（合计 ${s.totalFlowers} 花）</h3>
-        <table class="detail-table"><tbody>${patternRows}
-          <tr class="detail-total"><td>合计</td><td>${s.totalFlowers} 花 × ${s.pointsPerFlower} = ${s.winPoints} 分</td></tr>
+        <h3>硬花明细（${s.hardCount} 张）</h3>
+        <div class="pattern-list">${hardList}</div>
+        <table class="detail-table"><tbody>${hardBonusRows}
+          <tr class="detail-total"><td>硬花小计</td><td>${s.hardCount} 张${s.hardBonus ? ' + 成套 ' + s.hardBonus + ' 花' : ''}</td></tr>
         </tbody></table>
       </div>
-      <div class="settle-section"><h3>花牌明细（${s.flowerCount} 张）</h3><div class="pattern-list"><span class="pattern-chip">${esc(flowers)}</span></div></div>
+      <div class="settle-section">
+        <h3>软花与花数计算公式</h3>
+        <table class="detail-table"><tbody>${softRows}
+          <tr><td>软花小计</td><td>${s.softTotal} 花</td></tr>
+          <tr class="detail-total"><td>花数公式</td><td>${esc(s.hardFormula)}</td></tr>
+        </tbody></table>
+      </div>
+      <div class="settle-section">
+        <h3>番型与跑花（${s.patternTotal + s.runTotal} 花）</h3>
+        <table class="detail-table"><tbody>${patternRows}
+          <tr class="detail-total"><td>合计</td><td>${esc(s.totalFormula)}</td></tr>
+        </tbody></table>
+      </div>
       ${renderKanSection(s, players)}
       <div class="settle-section"><h3>胡牌支付明细</h3>${transferRows || '<div class="kan-row">无</div>'}</div>
       ${renderScoreTable(s, players)}
       ${renderRulesFooter(s)}
-      <div class="scroll-hint">↓ 向下滚动查看花牌、杠分、支付与输赢明细</div>`;
+      <div class="scroll-hint">↓ 向下滚动查看完整花数拆解、杠分与输赢明细</div>`;
   }
 
   function renderScoreTable(s, players) {
@@ -347,7 +316,7 @@
     if (me.hand.length !== need) {
       $('listen-body').innerHTML = `<p style="font-size:13px;color:var(--muted)">当前手牌 ${me.hand.length} 张，打出一张剩 ${need} 张时可查看听牌。</p>`;
     } else {
-      const waits = R.getWaits(me.hand, me.melds, s.rules);
+      const waits = R.getWaits(me.hand, me.melds, s.rules, me.flowers);
       $('listen-body').innerHTML = waits.length
         ? `<p style="font-size:13px;color:var(--gold-soft)">当前听 ${waits.length} 种牌：</p>` + waits.map(w => `<span class="listen-wait">${R.tileName(w)}</span>`).join('')
         : '<p style="font-size:13px;color:var(--muted)">尚未听牌，继续做牌</p>';
@@ -355,14 +324,28 @@
     openModal('listen-modal');
   }
 
-  async function doAI() {
-    const d = await api('/api/room/quick', { name: getNickname(), rules, aiCount: 3 });
-    startSession(d);
+  function doAI() {
+    if (roomRef) E.destroyRoom(roomRef.id);
+    const d = E.createRoom(getNickname(), rules, 3);
+    roomRef = d.room;
+    shownSettlementKey = null;
+    showView('game-view');
+    E.startGame(roomRef);
+  }
+
+  function backToLobby() {
+    if (roomRef) {
+      E.destroyRoom(roomRef.id);
+      roomRef = null;
+    }
+    currentState = null;
+    shownSettlementKey = null;
+    showView('lobby');
   }
 
   function bindEvents() {
     $('nickname').value = load(STORE.name, '');
-    $('btn-ai').onclick = () => doAI().catch(e => toast(e.message));
+    $('btn-ai').onclick = () => { try { doAI(); } catch (e) { toast(e.message); } };
     $('btn-rules').onclick = () => openRulesModal(false);
     $('btn-rule-setup').onclick = () => openRulesModal(true);
     $('btn-rules-ingame').onclick = () => openRulesModal(true);
@@ -372,9 +355,7 @@
         const k = el.dataset.rule;
         rules[k] = el.type === 'checkbox' ? el.checked : Number(el.value);
       });
-      rules = Object.assign({}, R.DEFAULT_RULES, rules);
-      rules.minFlowers = Math.max(1, Math.min(20, rules.minFlowers || 1));
-      rules.pointsPerFlower = Math.max(1, Math.min(100, rules.pointsPerFlower || 1));
+      rules = E.sanitizeRules(rules);
       save(STORE.rules, rules);
       syncRuleInputs();
       closeModal('rules-modal');
@@ -390,23 +371,6 @@
         : '<p style="font-size:13px;color:var(--muted)">暂无对局流水</p>';
       openModal('flow-modal');
     };
-    $('btn-server').hidden = !isNative;
-    $('btn-server').onclick = () => {
-      $('server-url').value = serverBase;
-      $('server-current').textContent = '当前连接：' + appOrigin();
-      openModal('server-modal');
-    };
-    $('btn-save-server').onclick = () => {
-      const raw = ($('server-url').value || '').trim().replace(/\/+$/, '');
-      if (raw && !/^https?:\/\/[^\s/]+(:\d+)?(\/[^\s]*)?$/.test(raw)) {
-        return toast('请输入完整地址，如 http://192.168.1.8:3000');
-      }
-      serverBase = raw;
-      save(STORE.server, serverBase);
-      closeModal('server-modal');
-      toast('已连接：' + appOrigin());
-      stopConnection(); session = null; save(STORE.session, null);
-    };
     $('btn-install').onclick = async () => {
       if (!installPrompt) return toast('请在浏览器菜单中选择「添加到主屏幕」');
       installPrompt.prompt();
@@ -419,17 +383,17 @@
       installPrompt = e;
       $('btn-install').hidden = false;
     });
-    $('btn-back').onclick = () => { stopConnection(); session = null; save(STORE.session, null); showView('lobby'); };
+    $('btn-back').onclick = backToLobby;
     $('btn-next-round').onclick = () => {
       closeModal('settlement-modal');
-      api('/api/room/next', { roomId: session.roomId, token: session.token }).then(res => {
+      try {
         shownSettlementKey = null;
         table.clearSelection();
-        onState(res.state);
-      }).catch(e => toast(e.message));
+        E.startGame(roomRef);
+      } catch (e) { toast(e.message); }
     };
     $('btn-close-settle').onclick = () => closeModal('settlement-modal');
-    $('btn-settle-lobby').onclick = () => { closeModal('settlement-modal'); stopConnection(); session = null; save(STORE.session, null); showView('lobby'); };
+    $('btn-settle-lobby').onclick = () => { closeModal('settlement-modal'); backToLobby(); };
     document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => closeModal(b.dataset.close));
     document.querySelectorAll('.modal-backdrop').forEach(m => m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); }));
 
@@ -440,42 +404,29 @@
         if (currentState && currentState.myActions && currentState.myActions.canPlay) sendAction({ action: 'play', tile });
       },
     });
-  }
 
-  async function init() {
-    bindEvents();
-    checkOrientation();
-    window.addEventListener('resize', checkOrientation);
-    window.addEventListener('orientationchange', () => setTimeout(checkOrientation, 120));
-    syncRuleInputs();
-    $('btn-sound').textContent = soundOn ? '🔊' : '🔇';
-    if (!isNative && 'serviceWorker' in navigator) {
-      navigator.serviceWorker.register('sw.js').catch(() => {});
-    }
-    if (isNative && !serverBase) {
-      $('server-url').value = '';
-      $('server-current').textContent = '首次使用请填写电脑端显示的地址';
-      openModal('server-modal');
-    }
-    if (session && session.roomId && session.token) {
-      try {
-        const res = await api(`/api/state?roomId=${encodeURIComponent(session.roomId)}&token=${encodeURIComponent(session.token)}`);
-        const humans = (res.state.players || []).filter(p => !p.isAI).length;
-        if (humans === 1) {
-          startSession({ roomId: session.roomId, seat: session.seat, token: session.token, state: res.state });
-        } else {
-          save(STORE.session, null);
-        }
-      } catch (e) { save(STORE.session, null); }
-    }
+    E.setUpdateHook((room) => {
+      if (room === roomRef) onState(E.getVisibleState(room, 0));
+    });
   }
 
   function checkOrientation() {
     const tip = $('rotate-tip');
     if (!tip) return;
     const portraitPhone = window.matchMedia('(orientation: portrait)').matches &&
-      window.matchMedia('(pointer: coarse)').matches && isNative;
+      window.matchMedia('(pointer: coarse)').matches;
     tip.hidden = !portraitPhone;
+  }
+
+  function init() {
+    bindEvents();
+    checkOrientation();
+    window.addEventListener('resize', checkOrientation);
+    window.addEventListener('orientationchange', () => setTimeout(checkOrientation, 120));
+    syncRuleInputs();
+    $('btn-sound').textContent = soundOn ? '🔊' : '🔇';
+    const isNative = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+    if (!isNative && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   }
 
   init();

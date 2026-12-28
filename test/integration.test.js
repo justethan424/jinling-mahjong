@@ -85,18 +85,25 @@ test('完整对局可正常结束并生成结算明细', () => {
   const s = r.room.settlement;
   assert.ok(s);
   assert.ok(s.type === 'hu' || s.type === 'draw');
+  for (const p of r.room.players) {
+    assert.ok(p.hand.every(t => t < 31), '中发白与四季花梅兰竹菊不得进入手牌');
+    assert.ok(p.flowers.every(t => t >= 31 && t <= 41), '亮出的花必须是 20 张硬花之一');
+  }
   if (s.type === 'hu') {
-    assert.ok(s.winTile >= 0 && s.winTile < 34);
+    assert.ok(s.winTile >= 0 && s.winTile < 31);
     assert.ok(s.winTileName && s.winTileName.length > 0);
     assert.ok(Array.isArray(s.patterns) && s.patterns.length > 0);
     assert.ok(Array.isArray(s.groups) && s.groups.length > 0, '结算应含胡牌拆解');
     assert.ok(s.groupText && s.groupText.length > 0, '结算应含可读拆解文本');
     assert.ok(s.rulesSnapshot && s.rulesSnapshot.pointsPerFlower === s.pointsPerFlower, '结算应含本局生效规则');
+    assert.ok(Array.isArray(s.hardItems) && Array.isArray(s.softItems), '结算应含硬花与软花明细');
+    assert.ok(s.hardFormula && s.totalFormula, '结算应含花数计算公式');
+    assert.equal(s.totalFlowers, s.doubledFlowers + s.patternTotal + s.runTotal);
     assert.ok(s.totalFlowers >= 1);
     assert.equal(s.winPoints, s.totalFlowers * s.pointsPerFlower);
     assert.ok(Array.isArray(s.transfers));
     assert.equal(s.scores.reduce((a, b) => a + b, 0), 0, '总分和应为 0');
-    console.log(`  [对局样例] ${steps} 步，${s.winnerName} ${s.winType === 'zimo' ? '自摸' : '点炮胡'} ${s.winTileName}，${s.totalFlowers} 花，番型：${s.patterns.map(p => p.name).join('+')}`);
+    console.log(`  [对局样例] ${steps} 步，${s.winnerName} ${s.winType === 'zimo' ? '自摸' : '点炮胡'} ${s.winTileName}，${s.totalFlowers} 花，硬花 ${s.hardCount} 张，软花 ${s.softTotal} 花，番型：${s.patternItems.map(p => p.name).join('+')}`);
   }
   G.destroyRoom(r.roomId);
 });

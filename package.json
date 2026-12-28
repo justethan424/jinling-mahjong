@@ -2,12 +2,13 @@
   "name": "jinling-mahjong",
   "version": "1.0.0",
   "private": true,
-  "description": "南京麻将：拟真牌桌、人机对战与线上房间对战",
+  "description": "南京麻将：纯本地离线人机对战，标准花牌规则与完整结算明细",
   "scripts": {
-    "start": "node server/index.js",
-    "test": "node --test test/*.test.js",
-    "cap:sync": "cap sync",
-    "apk": "node tools/build-apk.js"
+    "sync:shared": "node tools/sync-shared.js",
+    "start": "npm run sync:shared && node server/index.js",
+    "test": "npm run sync:shared && node --test test/*.test.js",
+    "cap:sync": "npm run sync:shared && cap sync",
+    "apk": "npm run sync:shared && node tools/build-apk.js"
   },
   "engines": {
     "node": ">=18"
