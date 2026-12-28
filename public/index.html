@@ -42,6 +42,7 @@
           <button class="ghost-btn" id="btn-rules">📖 规则说明</button>
           <button class="ghost-btn" id="btn-rule-setup">⚙ 规则设置</button>
           <button class="ghost-btn" id="btn-history">📜 战绩</button>
+          <button class="ghost-btn" id="btn-server" hidden>🌐 服务器</button>
         </div>
         <button class="install-btn" id="btn-install" hidden>📲 安装到手机桌面</button>
 
@@ -154,6 +155,19 @@
         </div>
         <div id="history-body" class="history-body"></div>
         <div class="modal-foot"><button class="ghost-btn" data-close="history-modal">关闭</button></div>
+      </div>
+    </div>
+
+    <!-- 游戏服务器地址（仅原生 APP 显示，用于连接本机人机发牌服务） -->
+    <div class="modal-backdrop" id="server-modal">
+      <div class="modal small-modal">
+        <div class="modal-head"><h2>连接游戏服务器</h2><button class="close-btn" data-close="server-modal">✕</button></div>
+        <div class="server-body">
+          <p class="modal-note">人机对战的发牌与胡牌校验由本机服务端权威执行。在电脑运行 <b>npm start</b>，手机连同一 Wi-Fi 后填入电脑显示的地址（如 http://192.168.1.8:3000）。</p>
+          <input id="server-url" placeholder="例如 http://192.168.1.8:3000" inputmode="url" autocomplete="off" />
+          <div class="server-current" id="server-current"></div>
+          <button class="primary-btn" id="btn-save-server">保存并连接</button>
+        </div>
       </div>
     </div>
 

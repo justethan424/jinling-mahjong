@@ -8,7 +8,7 @@
 
   const STORE = {
     name: 'nj_mj_name', rules: 'nj_mj_rules', sound: 'nj_mj_sound',
-    history: 'nj_mj_history', session: 'nj_mj_session',
+    history: 'nj_mj_history', session: 'nj_mj_session', server: 'nj_mj_server',
   };
   const load = (key, def) => {
     try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : def; } catch (e) { return def; }
@@ -16,7 +16,9 @@
   const save = (key, val) => { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} };
 
   const isNative = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+  let serverBase = (load(STORE.server, '') || '').replace(/\/+$/, '');
   let installPrompt = null;
+  function appOrigin() { return serverBase || location.origin; }
 
   let rules = Object.assign({}, R.DEFAULT_RULES, load(STORE.rules, {}));
   let soundOn = load(STORE.sound, true);
@@ -36,7 +38,7 @@
   }
 
   async function api(path, data) {
-    const res = await fetch(path, {
+    const res = await fetch(serverBase + path, {
       method: data ? 'POST' : 'GET',
       headers: { 'Content-Type': 'application/json' },
       body: data ? JSON.stringify(data) : undefined,
@@ -137,7 +139,7 @@
   function connect(initialState) {
     stopConnection();
     if (initialState) onState(initialState);
-    const url = `/api/events?roomId=${encodeURIComponent(session.roomId)}&token=${encodeURIComponent(session.token)}`;
+    const url = `${serverBase}/api/events?roomId=${encodeURIComponent(session.roomId)}&token=${encodeURIComponent(session.token)}`;
     try {
       es = new EventSource(url);
       es.addEventListener('state', (e) => {
@@ -388,6 +390,23 @@
         : '<p style="font-size:13px;color:var(--muted)">暂无对局流水</p>';
       openModal('flow-modal');
     };
+    $('btn-server').hidden = !isNative;
+    $('btn-server').onclick = () => {
+      $('server-url').value = serverBase;
+      $('server-current').textContent = '当前连接：' + appOrigin();
+      openModal('server-modal');
+    };
+    $('btn-save-server').onclick = () => {
+      const raw = ($('server-url').value || '').trim().replace(/\/+$/, '');
+      if (raw && !/^https?:\/\/[^\s/]+(:\d+)?(\/[^\s]*)?$/.test(raw)) {
+        return toast('请输入完整地址，如 http://192.168.1.8:3000');
+      }
+      serverBase = raw;
+      save(STORE.server, serverBase);
+      closeModal('server-modal');
+      toast('已连接：' + appOrigin());
+      stopConnection(); session = null; save(STORE.session, null);
+    };
     $('btn-install').onclick = async () => {
       if (!installPrompt) return toast('请在浏览器菜单中选择「添加到主屏幕」');
       installPrompt.prompt();
@@ -432,6 +451,11 @@
     $('btn-sound').textContent = soundOn ? '🔊' : '🔇';
     if (!isNative && 'serviceWorker' in navigator) {
       navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+    if (isNative && !serverBase) {
+      $('server-url').value = '';
+      $('server-current').textContent = '首次使用请填写电脑端显示的地址';
+      openModal('server-modal');
     }
     if (session && session.roomId && session.token) {
       try {
