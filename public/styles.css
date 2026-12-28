@@ -205,6 +205,9 @@ button:active { transform: scale(0.98); }
   .settle-winrow { margin: 4px 0; }
   .settle-section { margin-bottom: 8px; }
   .settle-section h3 { margin-bottom: 5px; }
+  .act-btn { padding: 8px 11px; font-size: 13.5px; }
+  #action-bar { max-width: 62%; }
+  .action-buttons { gap: 5px; }
 }
 
 /* 单人模式入口 */

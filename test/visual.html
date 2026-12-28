@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>牌桌视觉验证</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #0a151a; overflow: hidden; }
+  #table-wrap { position: absolute; inset: 0; }
+  #table { display: block; width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<div id="table-wrap"><canvas id="table"></canvas></div>
+<script src="../public/shared/rules.js"></script>
+<script src="../public/tiles.js"></script>
+<script src="../public/table.js"></script>
+<script>
+(function () {
+  const params = new URLSearchParams(location.search);
+  const scene = params.get('scene') || 'dense';
+
+  function meld(type, tiles, concealed) {
+    return { type, tiles, concealed: !!concealed, from: 0 };
+  }
+  const D = (a, b) => { const out = []; for (let i = a; i < b; i++) out.push(i); return out; };
+
+  function makeScene(name) {
+    if (name === 'max') {
+      return {
+        roomId: 't', roundNo: 4, mySeat: 0, dealer: 1, wallLeft: 44, dice: [4, 5], state: 'discard', turn: 0,
+        players: [
+          { seat: 0, name: '草稿纸', isAI: false, score: 26, hand: [0, 1, 2, 9, 10, 11, 18], drawnTile: 18,
+            melds: [meld('pong', [27, 27, 27]), meld('kong', [28, 28, 28, 28], true), meld('pong', [5, 5, 5])],
+            flowers: [34, 35, 36, 37, 38, 39, 40, 41], discards: [4, 8, 12, 16, 20, 24, 30, 33] },
+          { seat: 1, name: 'AI·秦淮', isAI: true, score: -8, hand: [], drawnTile: null,
+            melds: [meld('pong', [18, 18, 18]), meld('kong', [22, 22, 22, 22]), meld('pong', [2, 2, 2]), meld('pong', [29, 29, 29])],
+            flowers: [31, 32, 33, 35, 36, 37, 40, 41], discards: [0, 3, 7, 13, 17, 21, 25, 30] },
+          { seat: 2, name: 'AI·玄武', isAI: true, score: 4, hand: [], drawnTile: null,
+            melds: [meld('pong', [29, 29, 29]), meld('pong', [15, 15, 15]), meld('kong', [7, 7, 7, 7], true), meld('pong', [23, 23, 23])],
+            flowers: [31, 32, 33, 34, 38, 39, 40, 41], discards: [1, 6, 11, 14, 19, 23, 28, 32] },
+          { seat: 3, name: 'AI·钟山', isAI: true, score: -22, hand: [], drawnTile: null,
+            melds: [meld('pong', [10, 10, 10]), meld('pong', [26, 26, 26]), meld('kong', [12, 12, 12, 12], true), meld('pong', [3, 3, 3])],
+            flowers: [34, 35, 36, 37, 38, 39, 40, 41], discards: [2, 5, 9, 13, 17, 21, 24, 27] },
+        ],
+      };
+    }
+    // dense：接近真实对局中后期
+    return {
+      roomId: 't', roundNo: 3, mySeat: 0, dealer: 0, wallLeft: 52, dice: [3, 4], state: 'discard', turn: 0,
+      players: [
+        { seat: 0, name: '草稿纸', isAI: false, score: 12, hand: [0, 2, 5, 9, 10, 14, 18], drawnTile: 18,
+          melds: [meld('pong', [27, 27, 27]), meld('pong', [11, 11, 11])],
+          flowers: [34, 35, 38, 39, 31], discards: [4, 8, 13, 16, 21, 25] },
+        { seat: 1, name: 'AI·秦淮', isAI: true, score: -6, hand: [], drawnTile: null,
+          melds: [meld('pong', [18, 18, 18])],
+          flowers: [36, 40, 33, 32], discards: [0, 3, 7, 12, 17, 22, 26] },
+        { seat: 2, name: 'AI·玄武', isAI: true, score: 8, hand: [], drawnTile: null,
+          melds: [meld('pong', [29, 29, 29]), meld('kong', [15, 15, 15, 15], true)],
+          flowers: [37, 41, 34], discards: [1, 6, 11, 14, 19, 23, 28] },
+        { seat: 3, name: 'AI·钟山', isAI: true, score: -12, hand: [], drawnTile: null,
+          melds: [],
+          flowers: [38, 39, 40, 41, 31, 32, 33, 35], discards: [2, 5, 10, 13, 20, 24, 27] },
+      ],
+    };
+  }
+
+  const state = makeScene(scene);
+  const table = new window.MahjongTable(document.getElementById('table'), {});
+  table.setState(state);
+  window.__table = table;
+  document.title = 'ready';
+})();
+</script>
+</body>
+</html>

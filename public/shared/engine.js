@@ -308,6 +308,7 @@
       melds: detail.melds,
       flowerTiles: detail.flowerTiles,
       flowerItems: detail.hardItems,
+      hardItems: detail.hardItems,
       flowerCount: detail.flowerCount,
       hardCount: detail.hardCount,
       hardBonusItems,

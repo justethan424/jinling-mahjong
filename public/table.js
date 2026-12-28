@@ -1,4 +1,7 @@
-/* 横屏拟真麻将桌渲染与触控交互（南京麻将风格） */
+/* 横屏拟真麻将桌渲染与触控交互 v2
+ * 布局原则：四角头像卡（最顶层，永不被遮挡） + 各侧独立「弃牌 / 副露 / 硬花」展区，
+ * 牌墙、手牌、花牌互不重叠；摸到的硬花以真实牌面摆在牌桌对应位置。
+ */
 (function (root) {
   'use strict';
   const R = root.MahjongRules;
@@ -7,18 +10,191 @@
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
   function vibrate(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
 
+  const FONT_UI = '"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif';
+  const FONT_KAI = '"KaiTi","STKaiti","Kaiti SC","Noto Serif CJK SC",serif';
+
   function paintTile(ctx, tile, x, y, w, h, opts) {
-    opts = opts || {};
-    if (!opts.faceDown) {
-      const baseH = Math.max(3, h * 0.09);
-      T.roundRect(ctx, x + 1, y + h - baseH * 0.35, w - 2, baseH + 3, Math.max(3, w * 0.12));
-      ctx.fillStyle = opts.selected ? '#f0c15c' : '#1d7a5f';
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(8,45,34,0.55)';
-      ctx.lineWidth = 0.8;
-      ctx.stroke();
+    T.drawTile(ctx, tile, x, y, w, h, opts || {});
+  }
+
+  /* ---------- 头像卡尺寸 ---------- */
+  function cardMetrics(cw) {
+    const pad = Math.max(4, cw * 0.075);
+    const r = cw * 0.26;
+    const nameH = clamp(cw * 0.21, 11, 18);
+    const pillH = clamp(cw * 0.225, 13, 21);
+    const gap = 3;
+    const CH = Math.ceil(pad + 2 * r + 2 + nameH + 4 + pillH * 2 + gap + pad);
+    return { cw, pad, r, nameH, pillH, gap, CH };
+  }
+
+  /* ---------- 整桌布局（纯函数，便于验证无重叠） ---------- */
+  function computeLayout(W, H, ui) {
+    ui = ui || {};
+    const cx = W / 2;
+    const tw = clamp((W * 0.72) / 14.4, 30, 78);
+    const th = Math.min(tw * 1.48, H * 0.22);
+    const dw = clamp(tw * 0.46, 17, 30);
+    const dh = dw * 1.36;
+    const sw = clamp(dw * 0.95, 16, 29);
+    const sh = sw * 1.38;
+
+    const cw = clamp(W * 0.07, 52, 88);
+    const cm = cardMetrics(cw);
+    const CH = cm.CH;
+
+    const handTop = H - th - H * 0.03;
+    const handWidth = W * 0.72;
+    const handCenterX = cx - W * 0.022;
+    const handX = handCenterX - handWidth / 2;
+    const handRight = handX + handWidth;
+
+    const wallW = clamp(H * 0.05, 14, 24);
+    const wallH = wallW * 1.42;
+    const wallTopY = H * 0.045;
+    const wallLX = W * 0.195;
+    const wallRX = W * 0.805 - wallW; // 右牌墙左边缘
+    const corridorL = { x0: wallLX + wallW + 5, x1: W * 0.43 };
+    const corridorR = { x0: W * 0.57, x1: wallRX - 5 };
+
+    const consoleW = clamp(W * 0.115, 86, 140);
+    const consoleH = clamp(H * 0.225, 76, 130);
+    const consoleCy = H * 0.46;
+
+    // 右侧头像卡避开 DOM 工具按钮
+    const rightEdge = ui.toolsLeft
+      ? Math.min(W - W * 0.02, ui.toolsLeft - 6)
+      : W - clamp(W * 0.075, 50, 82);
+    const rightCardX = rightEdge - cw;
+    const bottomCardY = H - CH - H * 0.03;
+    const topLeftCardY = Math.max(H * 0.15, (ui.topInset || 0) + 6);
+
+    const selfStripBottom = handTop - 4;
+    const strips = {
+      0: {
+        melds: { x0: handX, x1: cx - W * 0.24, bottom: selfStripBottom, dir: 'up', align: 'left' },
+        flowers: { x0: cx + W * 0.24, x1: handRight, bottom: selfStripBottom, dir: 'up', align: 'right' },
+      },
+      3: { x0: corridorL.x0, x1: corridorL.x1, top: H * 0.145, dir: 'down', align: 'left' },
+      2: { x0: corridorR.x0, x1: corridorR.x1, top: H * 0.145, dir: 'down', align: 'right' },
+      1: { x0: corridorR.x0, x1: corridorR.x1, top: H * 0.47, dir: 'down', align: 'right' },
+    };
+
+    const discards = {
+      0: { x0: corridorL.x0, top: H * 0.49, cols: 4, align: 'left' },
+      3: { x0: corridorL.x0, top: H * 0.33, cols: 4, align: 'left' },
+      2: { x0: W * 0.44, top: H * 0.16, cols: 4, align: 'left' },
+      1: { x1: corridorR.x1, top: H * 0.31, cols: 4, align: 'right' },
+    };
+
+    const avatars = {
+      0: { x: W * 0.016, y: bottomCardY },
+      3: { x: W * 0.016, y: topLeftCardY },
+      2: { x: rightCardX, y: H * 0.07 },
+      1: { x: rightCardX, y: bottomCardY },
+    };
+
+    const stripAnchor = {};
+    for (const k of [1, 2, 3]) {
+      stripAnchor[k] = { x: (strips[k].x0 + strips[k].x1) / 2, y: strips[k].top + sh };
     }
-    T.drawTile(ctx, tile, x, y, w, h, opts);
+    stripAnchor[0] = {
+      x: (strips[0].flowers.x0 + strips[0].flowers.x1) / 2,
+      y: selfStripBottom - sh * 0.5,
+    };
+
+    const discardCenter = {};
+    for (const k of [0, 1, 2, 3]) {
+      const z = discards[k];
+      const x = z.align === 'right' ? z.x1 - dw * 2 : z.x0 + dw * 2;
+      discardCenter[k] = { x, y: z.top + dh };
+    }
+
+    const avatarCenter = {};
+    for (const k of [0, 1, 2, 3]) avatarCenter[k] = { x: avatars[k].x + cw / 2, y: avatars[k].y + CH / 2 };
+
+    return {
+      W, H, cx, tw, th, dw, dh, sw, sh, cw, CH, cm,
+      handX, handRight, handTop, handWidth, handCenterX,
+      wallW, wallH, wallTopY, wallLX, wallRX,
+      console: { x: cx - consoleW / 2, y: consoleCy - consoleH / 2, w: consoleW, h: consoleH, cx, cy: consoleCy },
+      strips, discards, avatars,
+      stripAnchor, discardCenter, avatarCenter,
+      handCenter: { x: handCenterX, y: handTop + th * 0.5 },
+      wallCenter: { 2: { x: cx, y: wallTopY + wallH } },
+      handRects: [],
+    };
+  }
+
+  /* ---------- 小牌排布（副露 / 花牌） ---------- */
+  function packStrip(items, sw, gap, maxWidth) {
+    const rows = [];
+    let cur = [], w = 0;
+    for (const it of items) {
+      const extra = cur.length ? gap + (it.gapBefore ? gap : 0) : 0;
+      if (cur.length && w + extra + sw > maxWidth) {
+        rows.push(cur); cur = []; w = 0;
+      }
+      const g = cur.length ? gap + (it.gapBefore ? gap : 0) : 0;
+      cur.push({ tile: it.tile, faceDown: !!it.faceDown, g, x: w + g });
+      w += g + sw;
+    }
+    if (cur.length) rows.push(cur);
+    return rows;
+  }
+
+  function layoutStrip(items, zone, baseSw, maxRows) {
+    if (!items.length) return null;
+    let sw = baseSw;
+    const maxWidth = zone.x1 - zone.x0;
+    let rows = [];
+    for (let k = 0; k < 9; k++) {
+      const gap = Math.max(2, sw * 0.12);
+      rows = packStrip(items, sw, gap, maxWidth);
+      if (rows.length <= maxRows) break;
+      sw *= 0.86;
+    }
+    const gap = Math.max(2, sw * 0.12);
+    const sh = sw * 1.38;
+    const rowH = sh + 3;
+    const totalH = rows.length * rowH - 3;
+    const top = zone.dir === 'up' ? zone.bottom - totalH : zone.top;
+    let x0 = Infinity, x1 = -Infinity;
+    const outRows = rows.map((row, ri) => {
+      const rowW = row.reduce((s, it) => s + it.g + sw, 0);
+      const startX = zone.align === 'right' ? zone.x1 - rowW : zone.x0;
+      const y = top + ri * rowH;
+      x0 = Math.min(x0, startX); x1 = Math.max(x1, startX + rowW);
+      return {
+        y, tiles: row.map(it => ({ tile: it.tile, faceDown: it.faceDown, x: startX + it.x, y, w: sw, h: sh })),
+      };
+    });
+    return { rows: outRows, sw, sh, top, bottom: top + totalH, x0, x1, gap };
+  }
+
+  function meldItems(melds) {
+    const items = [];
+    (melds || []).forEach((m, mi) => {
+      m.tiles.forEach((t, ti) => {
+        const hidden = m.concealed && (ti === 0 || ti === 3);
+        items.push({ tile: t, faceDown: hidden, gapBefore: ti === 0 && mi > 0 });
+      });
+    });
+    return items;
+  }
+
+  /* ---------- 弃牌排布 ---------- */
+  function layoutDiscards(tiles, zone, dw, dh) {
+    const gap = Math.max(2, dw * 0.1);
+    const cols = zone.cols || 4;
+    const n = tiles.length;
+    const rows = Math.ceil(n / cols);
+    const gridW = cols * dw + (cols - 1) * gap;
+    const x0 = zone.align === 'right' ? zone.x1 - gridW : zone.x0;
+    return tiles.map((t, i) => {
+      const r = Math.floor(i / cols), c = i % cols;
+      return { tile: t, x: x0 + c * (dw + gap), y: zone.top + r * (dh + gap), w: dw, h: dh };
+    });
   }
 
   class MahjongTable {
@@ -30,7 +206,7 @@
       this.selectedTile = null;
       this.selectedIndex = -1;
       this.flying = [];
-      this.layout = { handRects: [] };
+      this.layout = { handRects: [], discardCenter: {}, stripAnchor: {}, avatarCenter: {} };
       this.dpr = 1;
       this.W = 844; this.H = 390;
       this.time = 0;
@@ -67,7 +243,6 @@
         const p = pos(e);
         const dx = p.x - g.x, dy = p.y - g.y;
         if (Math.abs(dx) > 22 || Math.abs(dy) > 22) g.moved = true;
-        // 横向滑动切换选牌
         if (Math.abs(dx) > 26 && Math.abs(dx) > Math.abs(dy) * 1.2) {
           const rects = this.layout.handRects || [];
           const step = dx > 0 ? 1 : -1;
@@ -88,7 +263,6 @@
         if (!g || !g.hit) return;
         const p = pos(e);
         const dy = p.y - g.y;
-        // 上滑直接打出已选或当前牌
         if (dy < -34 && Math.abs(dy) > Math.abs(p.x - g.x)) {
           const tile = this.selectedIndex >= 0 ? this.selectedTile : g.hit.tile;
           if (tile !== null && tile !== undefined) {
@@ -146,13 +320,31 @@
       if (!la) return;
       const L = this.layout;
       if (la.type === 'play') {
-        const from = L.handCenter || { x: this.W / 2, y: this.H * 0.88 };
-        const to = L.discardCenter ? L.discardCenter[(la.seat - state.mySeat + 4) % 4] : { x: this.W / 2, y: this.H / 2 };
+        const rel = (la.seat - state.mySeat + 4) % 4;
+        const from = rel === 0
+          ? (L.handCenter || { x: this.W / 2, y: this.H * 0.88 })
+          : (L.avatarCenter[rel] || { x: this.W / 2, y: this.H / 2 });
+        const to = L.discardCenter[rel];
         if (to) this.addFlying(la.tile, false, from, to, 220);
       } else if (la.type === 'draw' && la.seat === state.mySeat) {
-        const wall = L.wallCenter && L.wallCenter[2] ? L.wallCenter[2] : { x: this.W / 2, y: this.H * 0.1 };
-        const to = L.handCenter || { x: this.W / 2, y: this.H * 0.88 };
-        this.addFlying(null, true, wall, to, 200);
+        const wall = (L.wallCenter && L.wallCenter[2]) || { x: this.W / 2, y: this.H * 0.1 };
+        if (L.handCenter) this.addFlying(null, true, wall, L.handCenter, 200);
+      }
+      // 摸到硬花：从牌墙飞向该玩家的花牌展区
+      for (let rel = 0; rel < 4; rel++) {
+        const seat = (state.mySeat + rel) % 4;
+        const pp = prev.players && prev.players[seat];
+        const np = state.players && state.players[seat];
+        if (!pp || !np) continue;
+        const before = (pp.flowers || []).length;
+        const after = (np.flowers || []).length;
+        if (after > before) {
+          const wall = (L.wallCenter && L.wallCenter[2]) || { x: this.W / 2, y: this.H * 0.1 };
+          const target = L.stripAnchor[rel] || L.avatarCenter[rel];
+          for (let i = before; i < after; i++) {
+            this.addFlying(np.flowers[i], false, wall, target, 300 + (i - before) * 70);
+          }
+        }
       }
     }
 
@@ -183,7 +375,7 @@
       const rects = this.layout.handRects || [];
       for (let i = rects.length - 1; i >= 0; i--) {
         const r = rects[i];
-        if (px >= r.x - 2 && px <= r.x + r.w + 2 && py >= r.y - 22 && py <= r.y + r.h + 12) return r;
+        if (px >= r.x - 2 && px <= r.x + r.w + 2 && py >= r.baseY - 24 && py <= r.baseY + r.h + 12) return r;
       }
       return null;
     }
@@ -207,6 +399,29 @@
 
     clearSelection() { this.selectedIndex = -1; this.selectedTile = null; this.render(); }
 
+    measureUI() {
+      const ui = { topInset: 0, toolsLeft: null, bar: null };
+      try {
+        const cr = this.canvas.getBoundingClientRect();
+        const tb = document.querySelector('.topbar');
+        if (tb) {
+          const b = tb.getBoundingClientRect();
+          if (b.height > 0 && b.bottom > cr.top) ui.topInset = b.bottom - cr.top;
+        }
+        const tools = document.getElementById('side-tools');
+        if (tools) {
+          const b = tools.getBoundingClientRect();
+          if (b.width > 0) ui.toolsLeft = b.left - cr.left;
+        }
+        const bar = document.getElementById('action-bar');
+        if (bar) {
+          const b = bar.getBoundingClientRect();
+          if (b.width > 0) ui.bar = { left: b.left - cr.left, right: b.right - cr.left, top: b.top - cr.top, bottom: b.bottom - cr.top };
+        }
+      } catch (e) {}
+      return ui;
+    }
+
     render() {
       const ctx = this.ctx, W = this.W, H = this.H;
       ctx.clearRect(0, 0, W, H);
@@ -216,92 +431,90 @@
       if (!s || !s.players || !s.players.length) {
         ctx.fillStyle = 'rgba(240,225,180,0.82)';
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.font = `600 ${Math.round(Math.min(W, H) * 0.055)}px "Microsoft YaHei",sans-serif`;
+        ctx.font = `600 ${Math.round(Math.min(W, H) * 0.055)}px ${FONT_UI}`;
         ctx.fillText('金陵麻将 · 准备开局', W / 2, H / 2);
         return;
       }
 
       const mySeat = s.mySeat;
-      const cx = W / 2, cy = H / 2;
-      const tw = clamp((W * 0.775 - 12) / 14.2, 32, 92);
-      const th = Math.min(tw * 1.42, H * 0.215);
-      const dw = clamp(tw * 0.46, 16, 40);
-      const dh = dw * 1.38;
-      const wallW = clamp(H * 0.052, 15, 26);
-      const wallH = wallW * 1.42;
+      const L = computeLayout(W, H, this.measureUI());
+      this.layout = L;
 
-      const layout = {
-        handRects: [],
-        handCenter: { x: cx, y: H - th * 0.65 },
-        discardCenter: {},
-        wallCenter: {},
-      };
-      this.layout = layout;
+      this.drawHardFlowerBadge(ctx, L, s);
+      this.drawWalls(ctx, L, s);
+      this.drawConsole(ctx, L, s);
 
-      // 顶部剩余硬花提示
-      this.drawHardFlowerBadge(ctx, W, H, s);
-      // 牌墙
-      this.drawWalls(ctx, W, H, s, wallW, wallH, layout);
-      // 房间号与风向
-      this.drawRoomBanner(ctx, W, H, s);
-      // 中央控制台
-      this.drawCenterConsole(ctx, W, H, s);
-      // 四家弃牌与手牌/副露/头像
+      // 1) 各家的「副露 / 花牌」展区与弃牌
       for (let rel = 0; rel < 4; rel++) {
         const seat = (mySeat + rel) % 4;
         const p = s.players[seat];
         if (!p) continue;
-        this.drawPlayer(ctx, p, rel, { W, H, cx, cy, tw, th, dw, dh, wallW, layout, s });
+        this.drawPlayerZones(ctx, p, rel, L);
       }
+      // 2) 自己的手牌
+      const me = s.players[mySeat];
+      if (me) this.drawHand(ctx, me, L);
 
-      // 飞行动画
+      // 3) 飞行动画
       for (const f of this.flying) {
         const t = clamp((this.time - f.start) / f.duration, 0, 1);
         const ease = 1 - Math.pow(1 - t, 3);
         const x = f.from.x + (f.to.x - f.from.x) * ease;
         const y = f.from.y + (f.to.y - f.from.y) * ease - Math.sin(t * Math.PI) * 14;
-        paintTile(ctx, f.tile === null ? 0 : f.tile, x - dw / 2, y - dh / 2, dw, dh, { faceDown: f.faceDown });
+        paintTile(ctx, f.tile === null || f.tile === undefined ? 0 : f.tile, x - L.dw / 2, y - L.dh / 2, L.dw, L.dh, { faceDown: f.faceDown });
       }
 
-      if (this.banner && this.time < this.banner.until) {
-        const alpha = Math.min(1, (this.banner.until - this.time) / 300);
-        ctx.save();
-        ctx.globalAlpha = alpha;
-        const bw = Math.min(W * 0.46, 460), bh = clamp(H * 0.11, 34, 52);
-        const bx = cx - bw / 2, by = cy - bh * 2.3;
-        T.roundRect(ctx, bx, by, bw, bh, 10);
-        ctx.fillStyle = 'rgba(10,34,27,0.94)'; ctx.fill();
-        ctx.strokeStyle = '#e2b968'; ctx.lineWidth = 1.5; ctx.stroke();
-        ctx.fillStyle = '#f9e5b5';
-        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.font = `700 ${Math.round(clamp(H * 0.048, 13, 21))}px "Microsoft YaHei",sans-serif`;
-        ctx.fillText(this.banner.text, cx, by + bh / 2);
-        ctx.restore();
+      // 4) 中央提示条
+      if (this.banner && this.time < this.banner.until) this.drawBanner(ctx, L, s);
+
+      // 5) 头像卡最顶层，信息永不被牌遮挡
+      for (let rel = 0; rel < 4; rel++) {
+        const seat = (mySeat + rel) % 4;
+        const p = s.players[seat];
+        if (!p) continue;
+        this.drawAvatarCard(ctx, p, rel, L, s);
       }
+    }
+
+    drawBanner(ctx, L, s) {
+      const { W, H, cx } = L;
+      const alpha = Math.min(1, (this.banner.until - this.time) / 300);
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      const bw = Math.min(W * 0.42, 420), bh = clamp(H * 0.105, 32, 48);
+      const bx = cx - bw / 2, by = H * 0.46 - bh * 2.25;
+      T.roundRect(ctx, bx, by, bw, bh, 10);
+      ctx.fillStyle = 'rgba(10,34,27,0.95)'; ctx.fill();
+      ctx.strokeStyle = '#e2b968'; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.fillStyle = '#f9e5b5';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = `700 ${Math.round(clamp(H * 0.046, 13, 20))}px ${FONT_UI}`;
+      ctx.fillText(this.banner.text, cx, by + bh / 2);
+      ctx.restore();
     }
 
     drawBackground(ctx, W, H) {
       const g = ctx.createLinearGradient(0, 0, W, H);
-      g.addColorStop(0, '#15252b');
-      g.addColorStop(0.5, '#101d23');
-      g.addColorStop(1, '#0a151a');
+      g.addColorStop(0, '#132228');
+      g.addColorStop(0.5, '#0e1b21');
+      g.addColorStop(1, '#09141a');
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, W, H);
-      // 斜纹边框
+      // 纹理
       ctx.save();
-      ctx.strokeStyle = 'rgba(255,255,255,0.025)';
+      ctx.strokeStyle = 'rgba(255,255,255,0.022)';
       ctx.lineWidth = 1;
       for (let i = -H; i < W + H; i += 22) {
         ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + H, H); ctx.stroke();
       }
       ctx.restore();
 
-      const m = Math.min(W * 0.055, H * 0.09);
-      T.roundRect(ctx, m, m * 0.6, W - m * 2, H - m * 1.2, m * 0.45);
+      const m = Math.min(W * 0.05, H * 0.08);
+      T.roundRect(ctx, m, m * 0.55, W - m * 2, H - m * 1.1, m * 0.42);
       const felt = ctx.createRadialGradient(W / 2, H * 0.48, 20, W / 2, H / 2, Math.max(W, H) * 0.62);
-      felt.addColorStop(0, '#257e6c');
-      felt.addColorStop(0.55, '#1a6556');
-      felt.addColorStop(1, '#10453a');
+      felt.addColorStop(0, '#237c69');
+      felt.addColorStop(0.55, '#196253');
+      felt.addColorStop(1, '#0f4338');
       ctx.fillStyle = felt;
       ctx.fill();
       ctx.strokeStyle = 'rgba(226,185,104,0.42)';
@@ -311,61 +524,56 @@
       ctx.save();
       ctx.strokeStyle = 'rgba(0,0,0,0.22)';
       ctx.lineWidth = 2;
-      T.roundRect(ctx, m + 8, m * 0.6 + 8, W - m * 2 - 16, H - m * 1.2 - 16, m * 0.35);
+      T.roundRect(ctx, m + 8, m * 0.55 + 8, W - m * 2 - 16, H - m * 1.1 - 16, m * 0.34);
       ctx.stroke();
       // 中央菱形纹
       const cx = W / 2, cy = H / 2;
-      ctx.strokeStyle = 'rgba(215,236,220,0.10)';
+      ctx.strokeStyle = 'rgba(215,236,220,0.09)';
       ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.moveTo(cx, cy - H * 0.38); ctx.lineTo(cx + W * 0.24, cy);
       ctx.lineTo(cx, cy + H * 0.38); ctx.lineTo(cx - W * 0.24, cy);
       ctx.closePath(); ctx.stroke();
-      ctx.strokeStyle = 'rgba(215,236,220,0.06)';
-      ctx.beginPath();
-      ctx.moveTo(cx, cy - H * 0.3); ctx.lineTo(cx + W * 0.18, cy);
-      ctx.lineTo(cx, cy + H * 0.3); ctx.lineTo(cx - W * 0.18, cy);
-      ctx.closePath(); ctx.stroke();
       ctx.restore();
 
       // 金色角饰
       ctx.save();
-      ctx.strokeStyle = 'rgba(226,185,104,0.55)';
+      ctx.strokeStyle = 'rgba(226,185,104,0.5)';
       ctx.lineWidth = 2;
       [[m * 0.4, m * 0.3, 1, 1], [W - m * 0.4, m * 0.3, -1, 1], [m * 0.4, H - m * 0.3, 1, -1], [W - m * 0.4, H - m * 0.3, -1, -1]].forEach(([x, y, sx, sy]) => {
         ctx.beginPath();
-        ctx.moveTo(x, y + sy * 26);
-        ctx.quadraticCurveTo(x, y, x + sx * 26, y);
+        ctx.moveTo(x, y + sy * 24);
+        ctx.quadraticCurveTo(x, y, x + sx * 24, y);
         ctx.stroke();
       });
       ctx.restore();
     }
 
-    drawHardFlowerBadge(ctx, W, H, s) {
+    drawHardFlowerBadge(ctx, L, s) {
       const totalFlowers = (s.players || []).reduce((n, p) => n + (p.flowers ? p.flowers.length : 0), 0);
       const remain = Math.max(0, 20 - totalFlowers);
       const txt = `剩余硬花：${remain}`;
       ctx.save();
-      ctx.font = `600 ${Math.round(clamp(H * 0.038, 11, 16))}px "Microsoft YaHei",sans-serif`;
-      const w = ctx.measureText(txt).width + 22, h = clamp(H * 0.068, 22, 32);
-      const x = W * 0.20, y = H * 0.055;
-      T.roundRect(ctx, x, y, w, h, 5);
-      ctx.fillStyle = 'rgba(8,28,26,0.82)'; ctx.fill();
+      ctx.font = `600 ${Math.round(clamp(L.H * 0.036, 11, 16))}px ${FONT_UI}`;
+      const w = ctx.measureText(txt).width + 22, h = clamp(L.H * 0.064, 22, 32);
+      const x = L.W * 0.20, y = L.H * 0.048;
+      T.roundRect(ctx, x, y, w, h, 6);
+      ctx.fillStyle = 'rgba(8,28,26,0.86)'; ctx.fill();
+      ctx.strokeStyle = 'rgba(226,185,104,0.35)'; ctx.lineWidth = 1; ctx.stroke();
       ctx.fillStyle = '#f4dda7';
       ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-      ctx.fillText(txt, x + 11, y + h / 2);
+      ctx.fillText(txt, x + 11, y + h / 2 + 0.5);
       ctx.restore();
     }
 
     drawWallTile(ctx, x, y, w, h, vertical) {
       ctx.save();
       if (vertical) {
-        // 左侧象牙白厚度 + 右侧绿色牌背
         T.roundRect(ctx, x, y, w * 0.34, h, 2);
         ctx.fillStyle = '#f3eedd'; ctx.fill();
         ctx.strokeStyle = 'rgba(120,115,95,0.5)'; ctx.lineWidth = 0.7; ctx.stroke();
         const g = ctx.createLinearGradient(x + w * 0.28, y, x + w, y);
-        g.addColorStop(0, '#3cc48c'); g.addColorStop(0.45, '#24a26f'); g.addColorStop(1, '#0f6b49');
+        g.addColorStop(0, '#43c693'); g.addColorStop(0.45, '#24a26f'); g.addColorStop(1, '#0f6b49');
         T.roundRect(ctx, x + w * 0.28, y, w * 0.72, h, 2);
         ctx.fillStyle = g; ctx.fill();
         ctx.strokeStyle = 'rgba(6,48,34,0.85)'; ctx.lineWidth = 0.9; ctx.stroke();
@@ -375,7 +583,7 @@
         T.roundRect(ctx, x, y, w, h * 0.35, 2);
         ctx.fillStyle = '#f4efe0'; ctx.fill();
         const g = ctx.createLinearGradient(x, y + h * 0.3, x, y + h);
-        g.addColorStop(0, '#2a9c6e'); g.addColorStop(0.6, '#1e875f'); g.addColorStop(1, '#126b4a');
+        g.addColorStop(0, '#2fa476'); g.addColorStop(0.6, '#1e875f'); g.addColorStop(1, '#126b4a');
         T.roundRect(ctx, x, y + h * 0.28, w, h * 0.72, 2);
         ctx.fillStyle = g; ctx.fill();
         ctx.strokeStyle = 'rgba(8,60,42,0.6)'; ctx.lineWidth = 0.7; ctx.stroke();
@@ -383,219 +591,224 @@
       ctx.restore();
     }
 
-    drawWalls(ctx, W, H, s, w, h, layout) {
+    drawWalls(ctx, L, s) {
+      const { W, H, cx, wallW: w, wallH: h } = L;
       const perWall = Math.ceil((s.wallLeft || 0) / 4);
-      const count = Math.min(14, Math.max(0, perWall));
-      if (!count) return;
-      const cx = W / 2, cy = H / 2;
+      if (perWall <= 0) return;
       // 上墙
+      const topCount = Math.min(14, perWall);
       const topStep = w * 0.88;
-      const topStart = cx - (count * topStep) / 2;
-      for (let i = 0; i < count; i++) this.drawWallTile(ctx, topStart + i * topStep, H * 0.055, w, h, false);
-      // 左右墙
-      const sideCount = Math.min(12, Math.max(0, perWall));
+      const topStart = cx - (topCount * topStep) / 2;
+      for (let i = 0; i < topCount; i++) this.drawWallTile(ctx, topStart + i * topStep, L.wallTopY, w, h, false);
+      // 左右墙（只占中段，给花牌展区与手牌留出空间）
+      const sideCount = Math.min(8, perWall);
       const sideStep = h * 0.86;
-      const sideStart = cy - (sideCount * sideStep) / 2;
+      const sideStart = H * 0.15;
       for (let i = 0; i < sideCount; i++) {
-        this.drawWallTile(ctx, W * 0.195, sideStart + i * sideStep, w, h, true);
-        this.drawWallTile(ctx, W * 0.805 - w, sideStart + i * sideStep, w, h, true);
+        this.drawWallTile(ctx, L.wallLX, sideStart + i * sideStep, w, h, true);
+        this.drawWallTile(ctx, L.wallRX, sideStart + i * sideStep, w, h, true);
       }
-      layout.wallCenter[0] = { x: cx, y: H * 0.055 + h };
-      layout.wallCenter[2] = { x: cx, y: H * 0.055 + h };
-      layout.wallCenter[1] = { x: W * 0.805 - w, y: cy };
-      layout.wallCenter[3] = { x: W * 0.195, y: cy };
+      L.wallCenter[1] = { x: L.wallRX + w / 2, y: sideStart + sideCount * sideStep / 2 };
+      L.wallCenter[3] = { x: L.wallLX + w / 2, y: sideStart + sideCount * sideStep / 2 };
     }
 
-    drawRoomBanner(ctx, W, H, s) {
-      const txt = `南京麻将 · 单机对局 · 第 ${s.roundNo} 局`;
-      ctx.save();
-      ctx.font = `600 ${Math.round(clamp(H * 0.04, 11, 17))}px "Microsoft YaHei",sans-serif`;
-      ctx.fillStyle = 'rgba(18,54,46,0.72)';
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(txt, W / 2, H * 0.275);
-      ctx.restore();
-    }
-
-    drawCenterConsole(ctx, W, H, s) {
-      const cx = W / 2, cy = H * 0.45;
-      const cw = clamp(W * 0.125, 88, 156), ch = clamp(H * 0.235, 76, 140);
-      const x = cx - cw / 2, y = cy - ch / 2;
+    drawConsole(ctx, L, s) {
+      const c = L.console;
+      const { x, y, w: cw, h: ch } = c;
       ctx.save();
       T.roundRect(ctx, x, y, cw, ch, 14);
       const bg = ctx.createLinearGradient(x, y, x, y + ch);
       bg.addColorStop(0, '#233b39'); bg.addColorStop(1, '#102422');
       ctx.fillStyle = bg; ctx.fill();
       ctx.strokeStyle = 'rgba(226,185,104,0.85)'; ctx.lineWidth = 2; ctx.stroke();
-      // 顶部暗格
-      T.roundRect(ctx, x + cw * 0.13, y + ch * 0.07, cw * 0.74, ch * 0.16, 5);
+
+      T.roundRect(ctx, x + cw * 0.13, y + ch * 0.07, cw * 0.74, ch * 0.17, 5);
       ctx.fillStyle = 'rgba(0,0,0,0.32)'; ctx.fill();
       const winds = ['东', '南', '西', '北'];
       const wind = winds[(s.roundNo - 1 + 3) % 4] || '东';
       ctx.fillStyle = '#d6c8a2'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.font = `700 ${Math.round(clamp(ch * 0.12, 12, 20))}px "KaiTi","STKaiti",serif`;
-      ctx.fillText('东', x + cw * 0.24, y + ch * 0.15);
-      ctx.fillText('南', x + cw * 0.76, y + ch * 0.15);
-      ctx.fillText('西', x + cw * 0.24, y + ch * 0.66);
-      ctx.fillText(wind, x + cw * 0.76, y + ch * 0.66);
-      // 中央数字屏
-      T.roundRect(ctx, x + cw * 0.21, y + ch * 0.26, cw * 0.58, ch * 0.28, 5);
+      ctx.font = `700 ${Math.round(clamp(ch * 0.12, 12, 20))}px ${FONT_KAI}`;
+      ctx.fillText('东', x + cw * 0.24, y + ch * 0.155);
+      ctx.fillText('南', x + cw * 0.76, y + ch * 0.155);
+      ctx.fillText('西', x + cw * 0.24, y + ch * 0.62);
+      ctx.fillText(wind, x + cw * 0.76, y + ch * 0.62);
+
+      T.roundRect(ctx, x + cw * 0.21, y + ch * 0.27, cw * 0.58, ch * 0.27, 5);
       ctx.fillStyle = '#0a1b1a'; ctx.fill();
       ctx.strokeStyle = 'rgba(120,220,205,0.35)'; ctx.lineWidth = 1; ctx.stroke();
       const dice = (s.dice || [1, 1]).reduce((a, b) => a + b, 2);
       ctx.fillStyle = '#7ff2dc';
-      ctx.font = `700 ${Math.round(clamp(ch * 0.23, 22, 40))}px "DIN Alternate",monospace`;
-      ctx.fillText(String(dice).padStart(2, '0'), cx, y + ch * 0.4);
+      ctx.font = `700 ${Math.round(clamp(ch * 0.22, 20, 38))}px "DIN Alternate",monospace`;
+      ctx.fillText(String(dice).padStart(2, '0'), x + cw / 2, y + ch * 0.405);
       ctx.fillStyle = '#b7d5cb';
-      ctx.font = `600 ${Math.round(clamp(ch * 0.095, 10, 16))}px "Microsoft YaHei",sans-serif`;
-      ctx.fillText(`余 ${s.wallLeft} 张`, cx, y + ch * 0.63);
-      // 底部红铜色区
+      ctx.font = `600 ${Math.round(clamp(ch * 0.092, 10, 15))}px ${FONT_UI}`;
+      ctx.fillText(`余 ${s.wallLeft} 张`, x + cw / 2, y + ch * 0.625);
+
       ctx.beginPath();
-      ctx.moveTo(x + cw * 0.1, y + ch * 0.85);
-      ctx.lineTo(x + cw * 0.9, y + ch * 0.85);
-      ctx.lineTo(x + cw * 0.78, y + ch * 0.97);
-      ctx.lineTo(x + cw * 0.22, y + ch * 0.97);
+      ctx.moveTo(x + cw * 0.1, y + ch * 0.84);
+      ctx.lineTo(x + cw * 0.9, y + ch * 0.84);
+      ctx.lineTo(x + cw * 0.78, y + ch * 0.96);
+      ctx.lineTo(x + cw * 0.22, y + ch * 0.96);
       ctx.closePath();
       ctx.fillStyle = '#a45b42'; ctx.fill();
       ctx.fillStyle = '#f3d8c0';
-      ctx.font = `600 ${Math.round(clamp(ch * 0.085, 9, 14))}px "Microsoft YaHei",sans-serif`;
-      ctx.fillText('不封顶', cx, y + ch * 0.91);
+      ctx.font = `600 ${Math.round(clamp(ch * 0.082, 9, 13))}px ${FONT_UI}`;
+      ctx.fillText('不封顶', x + cw / 2, y + ch * 0.9);
       ctx.restore();
     }
 
-    drawPlayer(ctx, p, rel, cfg) {
-      const { W, H, cx, cy, tw, th, dw, dh, layout, s } = cfg;
-      const active = s.turn === p.seat && s.state === 'discard';
-      const waiting = s.pending && s.pending.seats && s.pending.seats.includes(p.seat);
-      const hand = p.hand || [];
-
-      // 手牌（仅自己显示正面）
-      if (rel === 0) {
-        const n = hand.length;
-        const gap = Math.min(tw * 1.02, (W * 0.78 - tw) / Math.max(1, n - 1 || 1));
-        const total = (n - 1) * gap + tw;
-        const startX = cx - total / 2 - W * 0.025;
-        const startY = H - th - H * 0.028;
-        const rects = [];
-        hand.forEach((t, i) => {
-          const x = startX + i * gap;
-          const isSel = this.selectedIndex === i;
-          const y = startY - (isSel ? Math.min(18, H * 0.045) : 0);
-          paintTile(ctx, t, x, y, tw, th, {
-            selected: isSel,
-            highlight: p.drawnTile !== null && p.drawnTile !== undefined && i === n - 1 && !isSel,
-          });
-          rects.push({ x, y, w: tw, h: th, tile: t, index: i });
-        });
-        layout.handRects = rects;
-        layout.handCenter = { x: startX + total / 2, y: startY + th / 2 };
-      }
-      // 对手手牌以牌墙与头像呈现，与参考图一致，不额外铺暗牌
-
-      // 弃牌展示（每家面前最近 6 张）
-      const discards = (p.discards || []).slice(-6);
-      const dx0 = rel === 0 ? [W * 0.62, H * 0.70]
-        : rel === 2 ? [cx - W * 0.11, H * 0.16]
-          : rel === 1 ? [W * 0.685, H * 0.31]
-            : [W * 0.245, H * 0.52];
-      let dcx = dx0[0], dcy = dx0[1];
-      layout.discardCenter[rel] = { x: dcx, y: dcy };
-      discards.forEach((t, i) => {
-        const vertical = rel === 1 || rel === 3;
-        const x = vertical ? dcx : dcx + i * dw * 1.04;
-        const y = vertical ? dcy + i * dh * 0.72 : dcy;
-        if (vertical) {
-          ctx.save();
-          ctx.translate(x + dw / 2, y + dh / 2);
-          ctx.rotate(Math.PI / 2);
-          paintTile(ctx, t, -dw / 2, -dh / 2, dw, dh, {});
-          ctx.restore();
-        } else {
-          paintTile(ctx, t, x, y, dw, dh, {});
+    drawStrip(ctx, items, zone, L, opts) {
+      if (!items || !items.length) return null;
+      const res = layoutStrip(items, zone, L.sw, opts && opts.maxRows ? opts.maxRows : 2);
+      if (!res) return null;
+      // 展区底板
+      T.roundRect(ctx, res.x0 - 4, res.top - 4, res.x1 - res.x0 + 8, res.bottom - res.top + 8, 6);
+      ctx.fillStyle = opts && opts.flowerPlate ? 'rgba(226,185,104,0.13)' : 'rgba(6,26,22,0.36)';
+      ctx.fill();
+      ctx.strokeStyle = opts && opts.flowerPlate ? 'rgba(226,185,104,0.45)' : 'rgba(226,185,104,0.18)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      for (const row of res.rows) {
+        for (const t of row.tiles) {
+          paintTile(ctx, t.tile, t.x, t.y, t.w, t.h, { faceDown: t.faceDown });
         }
-      });
-
-      // 副露
-      const melds = p.melds || [];
-      const mw = dw * 0.78, mh = dh * 0.78;
-      melds.forEach((m, mi) => {
-        m.tiles.forEach((t, ti) => {
-          const hidden = m.concealed && (ti === 0 || ti === 3);
-          const x = rel === 0 ? W * 0.09 + mi * mw * 4.2 + ti * mw : (rel === 2 ? W * 0.62 + mi * mw * 4.2 + ti * mw : W * 0.88);
-          const y = rel === 0 || rel === 2 ? H * 0.75 : H * 0.28 + mi * mh * 4 + ti * mh;
-          if (rel === 1 || rel === 3) {
-            ctx.save();
-            ctx.translate(x + mw / 2, y + mh / 2);
-            ctx.rotate(Math.PI / 2);
-            paintTile(ctx, t, -mw / 2, -mh / 2, mw, mh, { faceDown: hidden });
-            ctx.restore();
-          } else {
-            paintTile(ctx, t, x, y, mw, mh, { faceDown: hidden });
-          }
-        });
-      });
-
-      // 头像卡（左右两侧）
-      this.drawAvatarCard(ctx, p, rel, { W, H, active, waiting, s });
+      }
+      return res;
     }
 
-    drawAvatarCard(ctx, p, rel, cfg) {
-      const { W, H, active, waiting, s } = cfg;
-      const cw = clamp(W * 0.075, 56, 96);
-      const ch = clamp(H * 0.155, 52, 96);
-      const x = rel === 0 || rel === 3 ? W * 0.048 : W - cw - W * 0.072;
-      const y = rel === 0 || rel === 1 ? H * 0.585 : H * 0.115;
+    drawPlayerZones(ctx, p, rel, L) {
+      const discards = (p.discards || []).slice(-8);
+      const dz = layoutDiscards(discards, L.discards[rel], L.dw, L.dh);
+      for (const d of dz) paintTile(ctx, d.tile, d.x, d.y, d.w, d.h, {});
+      // 最新一张弃牌略微强调
+      L.discardCenter[rel] = dz.length ? { x: dz[dz.length - 1].x + L.dw / 2, y: dz[dz.length - 1].y + L.dh / 2 } : L.discardCenter[rel];
+
+      const melds = meldItems(p.melds);
+      const flowers = (p.flowers || []).map((t, i) => ({ tile: t, faceDown: false, gapBefore: i === 0 && melds.length > 0 }));
+      if (rel === 0) {
+        this.drawStrip(ctx, melds, L.strips[0].melds, L, { maxRows: 2 });
+        this.drawStrip(ctx, flowers, L.strips[0].flowers, L, { maxRows: 2, flowerPlate: true });
+        if (flowers.length && L.strips[0].flowers) {
+          L.stripAnchor[0] = {
+            x: (L.strips[0].flowers.x0 + L.strips[0].flowers.x1) / 2,
+            y: L.strips[0].flowers.bottom - L.sh * 0.5,
+          };
+        }
+      } else {
+        const all = melds.concat(flowers);
+        const res = this.drawStrip(ctx, all, L.strips[rel], L, { maxRows: 2 });
+        if (res) {
+          L.stripAnchor[rel] = { x: (res.x0 + res.x1) / 2, y: (res.top + res.bottom) / 2 };
+        }
+      }
+    }
+
+    drawHand(ctx, p, L) {
+      const hand = p.hand || [];
+      const n = hand.length;
+      if (!n) { L.handRects = []; return; }
+      const { tw, th, cx } = L;
+      const gap = tw * 1.03;
+      const total = (n - 1) * gap + tw;
+      const startX = L.handCenterX - total / 2;
+      const baseY = L.handTop;
+      const lift = Math.min(16, L.H * 0.042);
+      const rects = new Array(n);
+      const drawOne = (i) => {
+        const t = hand[i];
+        const x = startX + i * gap;
+        const isSel = this.selectedIndex === i;
+        const y = baseY - (isSel ? lift : 0);
+        paintTile(ctx, t, x, y, tw, th, {
+          selected: isSel,
+          highlight: p.drawnTile !== null && p.drawnTile !== undefined && i === n - 1 && !isSel,
+        });
+      };
+      for (let i = 0; i < n; i++) {
+        rects[i] = { x: startX + i * gap, y: baseY, baseY, w: tw, h: th, tile: hand[i], index: i };
+        if (i !== this.selectedIndex) drawOne(i);
+      }
+      if (this.selectedIndex >= 0 && this.selectedIndex < n) drawOne(this.selectedIndex);
+      L.handRects = rects;
+      L.handCenter = { x: startX + total / 2, y: baseY + th / 2 };
+    }
+
+    drawAvatarCard(ctx, p, rel, L, s) {
+      const m = L.cm;
+      const cw = L.cw, CH = L.CH;
+      const { x, y } = L.avatars[rel];
+      const active = s.turn === p.seat && s.state === 'discard';
+      const waiting = s.pending && s.pending.seats && s.pending.seats.includes(p.seat);
       ctx.save();
-      T.roundRect(ctx, x, y, cw, ch + H * 0.065, 9);
-      ctx.fillStyle = 'rgba(8,22,22,0.86)'; ctx.fill();
-      ctx.strokeStyle = active || waiting ? '#f6c85f' : (rel === 0 ? 'rgba(230,180,90,0.75)' : 'rgba(215,200,155,0.28)');
-      ctx.lineWidth = active || waiting ? 2 : 1;
+      T.roundRect(ctx, x, y, cw, CH, 10);
+      const bg = ctx.createLinearGradient(x, y, x, y + CH);
+      bg.addColorStop(0, 'rgba(12,34,32,0.94)');
+      bg.addColorStop(1, 'rgba(6,18,18,0.94)');
+      ctx.fillStyle = bg; ctx.fill();
+      ctx.strokeStyle = active || waiting ? '#f6c85f' : (rel === 0 ? 'rgba(230,180,90,0.75)' : 'rgba(215,200,155,0.35)');
+      ctx.lineWidth = active || waiting ? 2.2 : 1.2;
       ctx.stroke();
 
       // 圆形头像
-      const avR = Math.min(cw * 0.36, ch * 0.32);
-      const avX = x + cw / 2, avY = y + avR + 7;
-      ctx.beginPath(); ctx.arc(avX, avY, avR, 0, Math.PI * 2);
-      const av = ctx.createLinearGradient(avX - avR, avY - avR, avX + avR, avY + avR);
-      av.addColorStop(0, rel === 0 ? '#3fa58a' : '#365a72');
+      const r = m.r;
+      const avX = x + cw / 2, avY = y + m.pad + r;
+      ctx.beginPath(); ctx.arc(avX, avY, r, 0, Math.PI * 2);
+      const av = ctx.createLinearGradient(avX - r, avY - r, avX + r, avY + r);
+      av.addColorStop(0, rel === 0 ? '#3fa58a' : '#3c6078');
       av.addColorStop(1, rel === 0 ? '#1c6b58' : '#1d3345');
       ctx.fillStyle = av; ctx.fill();
-      ctx.strokeStyle = 'rgba(240,210,140,0.6)'; ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.strokeStyle = 'rgba(240,210,140,0.65)'; ctx.lineWidth = 1.3; ctx.stroke();
+      const shown = String(p.name || '牌').replace(/^AI[·.]?/, '');
+      const initial = shown.slice(0, 1) || '牌';
       ctx.fillStyle = '#f4ecd2';
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.font = `700 ${Math.round(avR * 0.9)}px "KaiTi","STKaiti",serif`;
-      ctx.fillText(p.name.slice(0, 1) || '牌', avX, avY);
+      ctx.font = `700 ${Math.round(r * 1.05)}px ${FONT_KAI}`;
+      ctx.fillText(initial, avX, avY + 0.5);
 
-      // 名字
+      // 名字（过长自动缩小字号）
       ctx.fillStyle = '#f3e5bf';
-      ctx.font = `600 ${Math.round(clamp(cw * 0.16, 10, 14))}px "Microsoft YaHei",sans-serif`;
-      ctx.fillText(p.name.slice(0, 5), x + cw / 2, y + avR * 2 + 12);
+      const nm = String(p.name || '').slice(0, 6);
+      ctx.font = `600 ${Math.round(m.nameH)}px ${FONT_UI}`;
+      const nmW = ctx.measureText(nm).width;
+      if (nmW > cw - 6) {
+        ctx.font = `600 ${Math.max(8, Math.floor(m.nameH * (cw - 6) / nmW))}px ${FONT_UI}`;
+      }
+      ctx.fillText(nm, x + cw / 2, y + m.pad + 2 * r + 2 + m.nameH / 2 + 0.5);
 
       // 分数条
-      const scoreY = y + ch + H * 0.008;
-      T.roundRect(ctx, x, scoreY, cw, H * 0.052, 5);
-      ctx.fillStyle = 'rgba(6,18,18,0.9)'; ctx.fill();
-      ctx.fillStyle = '#f0b955';
-      ctx.font = `700 ${Math.round(clamp(cw * 0.18, 11, 16))}px "Microsoft YaHei",sans-serif`;
-      ctx.fillText(`分 ${p.score >= 0 ? '+' : ''}${p.score}`, x + cw / 2, scoreY + H * 0.026);
+      const pillX = x + 3, pillW = cw - 6;
+      const scoreY = y + m.pad + 2 * r + 2 + m.nameH + 4;
+      T.roundRect(ctx, pillX, scoreY, pillW, m.pillH, 5);
+      ctx.fillStyle = 'rgba(4,14,14,0.92)'; ctx.fill();
+      ctx.fillStyle = p.score > 0 ? '#f2b955' : (p.score < 0 ? '#9fe0c0' : '#f0b955');
+      ctx.font = `700 ${Math.round(clamp(m.pillH * 0.66, 9, 15))}px ${FONT_UI}`;
+      ctx.fillText(`分 ${p.score >= 0 ? '+' : ''}${p.score}`, x + cw / 2, scoreY + m.pillH / 2 + 0.5);
 
-      // 硬花标签
+      // 硬花条
       const fc = (p.flowers || []).length;
-      const tagY = rel === 0 || rel === 1 ? y - H * 0.06 : y + ch + H * 0.068;
-      T.roundRect(ctx, x, tagY, cw, H * 0.052, 5);
-      ctx.fillStyle = 'rgba(8,22,22,0.9)'; ctx.fill();
-      ctx.fillStyle = fc ? '#f0b955' : '#9cb4a8';
-      ctx.font = `600 ${Math.round(clamp(cw * 0.16, 10, 14))}px "Microsoft YaHei",sans-serif`;
-      ctx.fillText(`硬花×${fc}`, x + cw / 2, tagY + H * 0.026);
+      const tagY = scoreY + m.pillH + m.gap;
+      T.roundRect(ctx, pillX, tagY, pillW, m.pillH, 5);
+      ctx.fillStyle = fc ? 'rgba(120,82,22,0.5)' : 'rgba(4,14,14,0.92)'; ctx.fill();
+      if (fc) { ctx.strokeStyle = 'rgba(246,200,95,0.55)'; ctx.lineWidth = 1; ctx.stroke(); }
+      ctx.fillStyle = fc ? '#ffd98a' : '#9cb4a8';
+      ctx.font = `600 ${Math.round(clamp(m.pillH * 0.62, 9, 14))}px ${FONT_UI}`;
+      ctx.fillText(`硬花×${fc}`, x + cw / 2, tagY + m.pillH / 2 + 0.5);
 
       // 庄家标记
       if (s.dealer === p.seat) {
-        ctx.fillStyle = '#e2b968';
-        ctx.font = `700 ${Math.round(clamp(cw * 0.2, 11, 16))}px "KaiTi","STKaiti",serif`;
-        ctx.fillText('庄', x + cw - 10, y + 12);
+        const br = clamp(cw * 0.15, 8, 12);
+        const bx = x + cw - br * 0.55, by = y + br * 0.55;
+        ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2);
+        ctx.fillStyle = '#b4231d'; ctx.fill();
+        ctx.strokeStyle = '#f0cf86'; ctx.lineWidth = 1.2; ctx.stroke();
+        ctx.fillStyle = '#fff3d6';
+        ctx.font = `700 ${Math.round(br * 1.15)}px ${FONT_KAI}`;
+        ctx.fillText('庄', bx, by + 0.5);
       }
       ctx.restore();
     }
   }
 
+  MahjongTable.computeLayout = computeLayout;
   root.MahjongTable = MahjongTable;
 })(window);

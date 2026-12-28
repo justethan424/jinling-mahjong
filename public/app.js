@@ -427,6 +427,8 @@
     $('btn-sound').textContent = soundOn ? '🔊' : '🔇';
     const isNative = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
     if (!isNative && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+    // 调试入口：?autostart=1 直接进入人机对局
+    if (/[?&]autostart=1/.test(location.search)) { try { doAI(); } catch (e) {} }
   }
 
   init();
