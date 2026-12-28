@@ -1,1 +1,365 @@
-Lyog5Y2X5Lqs6bq75bCG5YWx5Lqr6KeE5YiZ5byV5pOO77yITm9kZSAvIOa1j+iniOWZqOmAmueUqO+8iSAqLwooZnVuY3Rpb24gKHJvb3QsIGZhY3RvcnkpIHsKICBjb25zdCBhcGkgPSBmYWN0b3J5KCk7CiAgaWYgKHR5cGVvZiBtb2R1bGUgPT09ICdvYmplY3QnICYmIG1vZHVsZS5leHBvcnRzKSBtb2R1bGUuZXhwb3J0cyA9IGFwaTsKICBpZiAocm9vdCkgcm9vdC5NYWhqb25nUnVsZXMgPSBhcGk7Cn0pKHR5cGVvZiBnbG9iYWxUaGlzICE9PSAndW5kZWZpbmVkJyA/IGdsb2JhbFRoaXMgOiB0aGlzLCBmdW5jdGlvbiAoKSB7CiAgJ3VzZSBzdHJpY3QnOwoKICBjb25zdCBTVUlUX05BTUVTID0gWyfkuIcnLCAn562SJywgJ+adoSddOwogIGNvbnN0IE5VTV9DTiA9IFsn5LiAJywgJ+S6jCcsICfkuIknLCAn5ZubJywgJ+S6lCcsICflha0nLCAn5LiDJywgJ+WFqycsICfkuZ0nXTsKICBjb25zdCBIT05PUl9OQU1FUyA9IFsn5LicJywgJ+WNlycsICfopb8nLCAn5YyXJywgJ+S4rScsICflj5EnLCAn55m9J107CiAgY29uc3QgRkxPV0VSX05BTUVTID0gWyfmmKUnLCAn5aSPJywgJ+eniycsICflhqwnLCAn5qKFJywgJ+WFsCcsICfnq7knLCAn6I+KJ107CgogIGNvbnN0IERFRkFVTFRfUlVMRVMgPSB7CiAgICBtaXNzaW5nU3VpdDogZmFsc2UsICAgICAgICAvLyDlv4XpobvnvLrkuIDpl6jvvIjkuIcv562SL+adoeiHs+Wwkee8uuS4gOmXqO+8iQogICAgcGFpcjI1ODogZmFsc2UsICAgICAgICAgICAvLyDlsIbniYzlv4XpobvkuLogMi81LzgKICAgIGFsbG93U2V2ZW5QYWlyczogdHJ1ZSwgICAgLy8g5YWB6K645LiD5a+5CiAgICBmb3VyQXNUd29QYWlyczogdHJ1ZSwgICAgIC8vIOS4g+WvueS4reWbm+W8oOebuOWQjOeul+S4pOWvuQogICAgYWxsb3dLb25nOiB0cnVlLCAgICAgICAgICAvLyDlhYHorrjmnaAKICAgIGZsb3dlclNldEJvbnVzOiB0cnVlLCAgICAgLy8g5pil5aSP56eL5YasIC8g5qKF5YWw56u56I+KIOmbhum9kOmineWkluWKoOiKsQogICAgbWluRmxvd2VyczogMSwgICAgICAgICAgICAvLyDotbfog6HoirHmlbDvvIjlupXoirHorqHlhaXvvIkKICAgIHBvaW50c1BlckZsb3dlcjogMiwgICAgICAgLy8g5q+P6Iqx5oqY566X5YiG5YC8CiAgICBkZWFkV2FsbENvdW50OiAxNCwgICAgICAgIC8vIOeOi+eJjOW8oOaVsAogICAgYWlUaGlua01zOiA3MDAsICAgICAgICAgICAvLyBBSSDlh7rniYzpl7TpmpQKICB9OwoKICBjb25zdCBQQVRURVJOX0ZMT1dFUlMgPSB7CiAgICBiYXNlOiAxLAogICAgc2VsZkRyYXc6IDEsCiAgICBjb25jZWFsZWQ6IDEsCiAgICBhbGxQdW5nczogMiwKICAgIHB1cmVTdWl0OiA0LAogICAgbWl4ZWRTdWl0OiAyLAogICAgc2V2ZW5QYWlyczogMiwKICAgIGtvbmdEcmF3OiAxLAogICAgbGFzdFRpbGU6IDEsCiAgICBmbG93ZXI6IDEsCiAgICBmbG93ZXJTZXQ6IDIsCiAgfTsKCiAgZnVuY3Rpb24gaXNGbG93ZXIodGlsZSkgeyByZXR1cm4gdGlsZSA+PSAzNCAmJiB0aWxlIDw9IDQxOyB9CiAgZnVuY3Rpb24gaXNIb25vcih0aWxlKSB7IHJldHVybiB0aWxlID49IDI3ICYmIHRpbGUgPD0gMzM7IH0KICBmdW5jdGlvbiBzdWl0T2YodGlsZSkgeyByZXR1cm4gdGlsZSA8IDI3ID8gTWF0aC5mbG9vcih0aWxlIC8gOSkgOiAtMTsgfQoKICBmdW5jdGlvbiB0aWxlTmFtZSh0aWxlKSB7CiAgICBpZiAodGlsZSA8IDI3KSByZXR1cm4gTlVNX0NOW3RpbGUgJSA5XSArIFNVSVRfTkFNRVNbTWF0aC5mbG9vcih0aWxlIC8gOSldOwogICAgaWYgKHRpbGUgPD0gMzMpIHJldHVybiBIT05PUl9OQU1FU1t0aWxlIC0gMjddOwogICAgaWYgKHRpbGUgPD0gNDEpIHJldHVybiBGTE9XRVJfTkFNRVNbdGlsZSAtIDM0XSArICfoirEnOwogICAgcmV0dXJuICc/JzsKICB9CgogIGZ1bmN0aW9uIHRpbGVzVG9UZXh0KHRpbGVzKSB7CiAgICByZXR1cm4gdGlsZXMubWFwKHRpbGVOYW1lKS5qb2luKCcgJyk7CiAgfQoKICBmdW5jdGlvbiBjcmVhdGVEZWNrKCkgewogICAgY29uc3QgZGVjayA9IFtdOwogICAgbGV0IGlkID0gMDsKICAgIGZvciAobGV0IHRpbGUgPSAwOyB0aWxlIDwgNDI7IHRpbGUrKykgewogICAgICBjb25zdCBjb3BpZXMgPSBpc0Zsb3dlcih0aWxlKSA/IDEgOiA0OwogICAgICBmb3IgKGxldCBuID0gMDsgbiA8IGNvcGllczsgbisrKSBkZWNrLnB1c2goeyBpZDogaWQrKywgdGlsZTogdGlsZSB9KTsKICAgIH0KICAgIHJldHVybiBkZWNrOwogIH0KCiAgLy8gRmlzaGVyLVlhdGVz77ybcm5nKG1heCkg6L+U5ZueIFswLCBtYXgpIOeahOWdh+WMgOmaj+acuuaVtOaVsO+8iOacjeWKoeerr+S9v+eUqCBjcnlwdG8ucmFuZG9tSW5077yJCiAgZnVuY3Rpb24gc2h1ZmZsZShkZWNrLCBybmcpIHsKICAgIGNvbnN0IGFyciA9IGRlY2suc2xpY2UoKTsKICAgIGZvciAobGV0IGkgPSBhcnIubGVuZ3RoIC0gMTsgaSA+IDA7IGktLSkgewogICAgICBjb25zdCBqID0gcm5nKGkgKyAxKTsKICAgICAgY29uc3QgdG1wID0gYXJyW2ldOyBhcnJbaV0gPSBhcnJbal07IGFycltqXSA9IHRtcDsKICAgIH0KICAgIHJldHVybiBhcnI7CiAgfQoKICBmdW5jdGlvbiBzb3J0VGlsZXModGlsZXMpIHsKICAgIHJldHVybiB0aWxlcy5zbGljZSgpLnNvcnQoKGEsIGIpID0+IGEgLSBiKTsKICB9CgogIGZ1bmN0aW9uIGNvdW50c0Zyb20odGlsZXMpIHsKICAgIGNvbnN0IGNvdW50cyA9IG5ldyBBcnJheSgzNCkuZmlsbCgwKTsKICAgIGZvciAoY29uc3QgdCBvZiB0aWxlcykgewogICAgICBpZiAodCA8IDM0ICYmIHQgPj0gMCkgY291bnRzW3RdKys7CiAgICB9CiAgICByZXR1cm4gY291bnRzOwogIH0KCiAgZnVuY3Rpb24gYWxsWmVyb0Zyb20oY291bnRzLCBpZHgpIHsKICAgIGZvciAobGV0IGkgPSBpZHg7IGkgPCAzNDsgaSsrKSBpZiAoY291bnRzW2ldID4gMCkgcmV0dXJuIGZhbHNlOwogICAgcmV0dXJuIHRydWU7CiAgfQoKICAvLyDpgJLlvZLmi4bpnaLlrZDvvIjliLvlrZAgLyDpobrlrZDvvInvvIzov5Tlm57miYDmnInlj6/ooYznu4TlkIgKICBmdW5jdGlvbiBleHRyYWN0TWVsZHMoY291bnRzLCBpZHgsIG5lZWQsIGFjYywgb3V0KSB7CiAgICBpZiAobmVlZCA9PT0gMCkgewogICAgICBpZiAoYWxsWmVyb0Zyb20oY291bnRzLCBpZHgpKSBvdXQucHVzaChhY2Muc2xpY2UoKSk7CiAgICAgIHJldHVybjsKICAgIH0KICAgIHdoaWxlIChpZHggPCAzNCAmJiBjb3VudHNbaWR4XSA9PT0gMCkgaWR4Kys7CiAgICBpZiAoaWR4ID49IDM0KSByZXR1cm47CgogICAgaWYgKGNvdW50c1tpZHhdID49IDMpIHsKICAgICAgY291bnRzW2lkeF0gLT0gMzsKICAgICAgYWNjLnB1c2goW2lkeCwgaWR4LCBpZHhdKTsKICAgICAgZXh0cmFjdE1lbGRzKGNvdW50cywgaWR4LCBuZWVkIC0gMSwgYWNjLCBvdXQpOwogICAgICBhY2MucG9wKCk7CiAgICAgIGNvdW50c1tpZHhdICs9IDM7CiAgICB9CiAgICBpZiAoaWR4IDwgMjcgJiYgKGlkeCAlIDkpIDw9IDYgJiYgY291bnRzW2lkeCArIDFdID4gMCAmJiBjb3VudHNbaWR4ICsgMl0gPiAwKSB7CiAgICAgIGNvdW50c1tpZHhdLS07IGNvdW50c1tpZHggKyAxXS0tOyBjb3VudHNbaWR4ICsgMl0tLTsKICAgICAgYWNjLnB1c2goW2lkeCwgaWR4ICsgMSwgaWR4ICsgMl0pOwogICAgICBleHRyYWN0TWVsZHMoY291bnRzLCBpZHgsIG5lZWQgLSAxLCBhY2MsIG91dCk7CiAgICAgIGFjYy5wb3AoKTsKICAgICAgY291bnRzW2lkeF0rKzsgY291bnRzW2lkeCArIDFdKys7IGNvdW50c1tpZHggKyAyXSsrOwogICAgfQogIH0KCiAgZnVuY3Rpb24gY2hlY2tTdWl0Q29uc3RyYWludChhbGxUaWxlcywgcnVsZXMpIHsKICAgIGlmIChydWxlcy5taXNzaW5nU3VpdCkgewogICAgICBjb25zdCBzdWl0cyA9IFswLCAwLCAwXTsKICAgICAgZm9yIChjb25zdCB0IG9mIGFsbFRpbGVzKSB7CiAgICAgICAgaWYgKHQgPCAyNykgc3VpdHNbTWF0aC5mbG9vcih0IC8gOSldKys7CiAgICAgIH0KICAgICAgaWYgKHN1aXRzWzBdID4gMCAmJiBzdWl0c1sxXSA+IDAgJiYgc3VpdHNbMl0gPiAwKSByZXR1cm4gZmFsc2U7CiAgICB9CiAgICBpZiAocnVsZXMucGFpcjI1OCkgewogICAgICAvLyDlnKjog6HniYzmi4bop6PpmLbmrrXmoKHpqozlsIbniYwKICAgIH0KICAgIHJldHVybiB0cnVlOwogIH0KCiAgZnVuY3Rpb24gaXNTZXZlblBhaXJzKGhhbmRUaWxlcywgbWVsZHMsIHJ1bGVzKSB7CiAgICBpZiAoIXJ1bGVzLmFsbG93U2V2ZW5QYWlycyB8fCBtZWxkcy5sZW5ndGggPiAwIHx8IGhhbmRUaWxlcy5sZW5ndGggIT09IDE0KSByZXR1cm4gZmFsc2U7CiAgICBjb25zdCBjb3VudHMgPSBjb3VudHNGcm9tKGhhbmRUaWxlcyk7CiAgICBmb3IgKGxldCBpID0gMDsgaSA8IDM0OyBpKyspIHsKICAgICAgY29uc3QgYyA9IGNvdW50c1tpXTsKICAgICAgaWYgKGMgPT09IDApIGNvbnRpbnVlOwogICAgICBpZiAoYyA9PT0gMikgY29udGludWU7CiAgICAgIGlmIChjID09PSA0ICYmIHJ1bGVzLmZvdXJBc1R3b1BhaXJzKSBjb250aW51ZTsKICAgICAgcmV0dXJuIGZhbHNlOwogICAgfQogICAgcmV0dXJuIHRydWU7CiAgfQoKICAvLyDov5Tlm57og6HniYzmi4bop6PliJfooajvvJvmr4/pobkgeyBwYWlyLCBtZWxkcywgc2V2ZW5QYWlycyB9CiAgZnVuY3Rpb24gZmluZFdpbkRlY29tcG9zaXRpb25zKGhhbmRUaWxlcywgbWVsZHMsIHJ1bGVzKSB7CiAgICBjb25zdCBydWxlc01lcmdlZCA9IE9iamVjdC5hc3NpZ24oe30sIERFRkFVTFRfUlVMRVMsIHJ1bGVzIHx8IHt9KTsKICAgIGNvbnN0IGFsbFRpbGVzID0gaGFuZFRpbGVzLmNvbmNhdCgpOwogICAgZm9yIChjb25zdCBtIG9mIG1lbGRzKSB7CiAgICAgIGZvciAoY29uc3QgdCBvZiBtLnRpbGVzKSBhbGxUaWxlcy5wdXNoKHQpOwogICAgfQogICAgaWYgKCFjaGVja1N1aXRDb25zdHJhaW50KGFsbFRpbGVzLCBydWxlc01lcmdlZCkpIHJldHVybiBbXTsKCiAgICBjb25zdCByZXN1bHRzID0gW107CiAgICBjb25zdCBtZWxkQ291bnQgPSBtZWxkcy5sZW5ndGg7CiAgICBjb25zdCBoYW5kQ291bnRzID0gY291bnRzRnJvbShoYW5kVGlsZXMpOwoKICAgIGlmIChtZWxkQ291bnQgPT09IDAgJiYgaXNTZXZlblBhaXJzKGhhbmRUaWxlcywgbWVsZHMsIHJ1bGVzTWVyZ2VkKSkgewogICAgICByZXN1bHRzLnB1c2goeyBwYWlyOiAtMSwgbWVsZHM6IFtdLCBzZXZlblBhaXJzOiB0cnVlIH0pOwogICAgfQoKICAgIGNvbnN0IG5lZWRNZWxkcyA9IDQgLSBtZWxkQ291bnQ7CiAgICBpZiAobmVlZE1lbGRzID49IDAgJiYgaGFuZFRpbGVzLmxlbmd0aCA9PT0gMTQgLSBtZWxkQ291bnQgKiAzKSB7CiAgICAgIGZvciAobGV0IHBhaXIgPSAwOyBwYWlyIDwgMzQ7IHBhaXIrKykgewogICAgICAgIGlmIChoYW5kQ291bnRzW3BhaXJdIDwgMikgY29udGludWU7CiAgICAgICAgaWYgKHJ1bGVzTWVyZ2VkLnBhaXIyNTggJiYgIShwYWlyIDwgMjcgJiYgKHBhaXIgJSA5ID09PSAxIHx8IHBhaXIgJSA5ID09PSA0IHx8IHBhaXIgJSA5ID09PSA3KSkpIGNvbnRpbnVlOwogICAgICAgIGNvbnN0IGNvdW50cyA9IGhhbmRDb3VudHMuc2xpY2UoKTsKICAgICAgICBjb3VudHNbcGFpcl0gLT0gMjsKICAgICAgICBjb25zdCBvdXQgPSBbXTsKICAgICAgICBleHRyYWN0TWVsZHMoY291bnRzLCAwLCBuZWVkTWVsZHMsIFtdLCBvdXQpOwogICAgICAgIGZvciAoY29uc3QgbSBvZiBvdXQpIHJlc3VsdHMucHVzaCh7IHBhaXI6IHBhaXIsIG1lbGRzOiBtLCBzZXZlblBhaXJzOiBmYWxzZSB9KTsKICAgICAgfQogICAgfQogICAgcmV0dXJuIHJlc3VsdHM7CiAgfQoKICBmdW5jdGlvbiBjYW5IdShoYW5kVGlsZXMsIG1lbGRzLCBydWxlcykgewogICAgcmV0dXJuIGZpbmRXaW5EZWNvbXBvc2l0aW9ucyhoYW5kVGlsZXMsIG1lbGRzLCBydWxlcykubGVuZ3RoID4gMDsKICB9CgogIGZ1bmN0aW9uIGdldFdhaXRzKGhhbmRUaWxlcywgbWVsZHMsIHJ1bGVzKSB7CiAgICBjb25zdCB3YWl0cyA9IFtdOwogICAgZm9yIChsZXQgdCA9IDA7IHQgPCAzNDsgdCsrKSB7CiAgICAgIGNvbnN0IGMgPSBoYW5kVGlsZXMuZmlsdGVyKHggPT4geCA9PT0gdCkubGVuZ3RoOwogICAgICBpZiAoYyA+PSA0KSBjb250aW51ZTsKICAgICAgaWYgKGNhbkh1KGhhbmRUaWxlcy5jb25jYXQoW3RdKSwgbWVsZHMsIHJ1bGVzKSkgd2FpdHMucHVzaCh0KTsKICAgIH0KICAgIHJldHVybiB3YWl0czsKICB9CgogIGZ1bmN0aW9uIHBhdHRlcm5zRm9yKGRlY29tcCwgbWVsZHMsIGZsb3dlcnMsIHJ1bGVzLCBjb250ZXh0KSB7CiAgICBjb25zdCBhbGxUaWxlcyA9IGRlY29tcC5tZWxkcy5yZWR1Y2UoKGEsIG0pID0+IGEuY29uY2F0KG0pLCBbXSk7CiAgICBpZiAoZGVjb21wLnBhaXIgPj0gMCkgYWxsVGlsZXMucHVzaChkZWNvbXAucGFpciwgZGVjb21wLnBhaXIpOwogICAgZm9yIChjb25zdCBtIG9mIG1lbGRzIHx8IFtdKSBhbGxUaWxlcy5wdXNoKC4uLm0udGlsZXMpOwoKICAgIGNvbnN0IHBhdHRlcm5zID0gW3sgbmFtZTogJ+W6leiKsScsIGZsb3dlcnM6IFBBVFRFUk5fRkxPV0VSUy5iYXNlIH1dOwogICAgY29uc3QgY3R4ID0gY29udGV4dCB8fCB7fTsKCiAgICBpZiAoY3R4LndpblR5cGUgPT09ICd6aW1vJykgcGF0dGVybnMucHVzaCh7IG5hbWU6ICfoh6rmkbgnLCBmbG93ZXJzOiBQQVRURVJOX0ZMT1dFUlMuc2VsZkRyYXcgfSk7CiAgICBpZiAoIShtZWxkcyB8fCBbXSkuc29tZShtID0+IG0udHlwZSA9PT0gJ3BvbmcnIHx8IG0udHlwZSA9PT0gJ2tvbmcnKSkgewogICAgICBwYXR0ZXJucy5wdXNoKHsgbmFtZTogJ+mXqOa4hScsIGZsb3dlcnM6IFBBVFRFUk5fRkxPV0VSUy5jb25jZWFsZWQgfSk7CiAgICB9CgogICAgaWYgKGRlY29tcC5zZXZlblBhaXJzKSB7CiAgICAgIHBhdHRlcm5zLnB1c2goeyBuYW1lOiAn5LiD5a+5JywgZmxvd2VyczogUEFUVEVSTl9GTE9XRVJTLnNldmVuUGFpcnMgfSk7CiAgICB9IGVsc2UgewogICAgICBjb25zdCBhbGxQdW5ncyA9IGRlY29tcC5tZWxkcy5ldmVyeShtID0+IG1bMF0gPT09IG1bMV0gJiYgbVsxXSA9PT0gbVsyXSkgJiYKICAgICAgICAobWVsZHMgfHwgW10pLmV2ZXJ5KG0gPT4gbS50eXBlID09PSAncG9uZycgfHwgbS50eXBlID09PSAna29uZycpOwogICAgICBpZiAoYWxsUHVuZ3MpIHBhdHRlcm5zLnB1c2goeyBuYW1lOiAn56Kw56Kw6IOhJywgZmxvd2VyczogUEFUVEVSTl9GTE9XRVJTLmFsbFB1bmdzIH0pOwogICAgfQoKICAgIGNvbnN0IHN1aXRzID0gbmV3IFNldCgpOwogICAgbGV0IGhhc0hvbm9yID0gZmFsc2U7CiAgICBmb3IgKGNvbnN0IHQgb2YgYWxsVGlsZXMpIHsKICAgICAgaWYgKHQgPCAyNykgc3VpdHMuYWRkKE1hdGguZmxvb3IodCAvIDkpKTsKICAgICAgZWxzZSBoYXNIb25vciA9IHRydWU7CiAgICB9CiAgICBpZiAoc3VpdHMuc2l6ZSA9PT0gMSAmJiAhaGFzSG9ub3IpIHsKICAgICAgcGF0dGVybnMucHVzaCh7IG5hbWU6ICfmuIXkuIDoibInLCBmbG93ZXJzOiBQQVRURVJOX0ZMT1dFUlMucHVyZVN1aXQgfSk7CiAgICB9IGVsc2UgaWYgKHN1aXRzLnNpemUgPT09IDEgJiYgaGFzSG9ub3IpIHsKICAgICAgcGF0dGVybnMucHVzaCh7IG5hbWU6ICfmt7fkuIDoibInLCBmbG93ZXJzOiBQQVRURVJOX0ZMT1dFUlMubWl4ZWRTdWl0IH0pOwogICAgfQoKICAgIGlmIChjdHgua29uZ0RyYXcpIHBhdHRlcm5zLnB1c2goeyBuYW1lOiAn5p2g5LiK5byA6IqxJywgZmxvd2VyczogUEFUVEVSTl9GTE9XRVJTLmtvbmdEcmF3IH0pOwogICAgaWYgKGN0eC5sYXN0VGlsZSkgcGF0dGVybnMucHVzaCh7IG5hbWU6ICfmtbflupXmjZ7mnIgnLCBmbG93ZXJzOiBQQVRURVJOX0ZMT1dFUlMubGFzdFRpbGUgfSk7CgogICAgY29uc3QgZmxvd2VyTGlzdCA9IChmbG93ZXJzIHx8IFtdKS5zbGljZSgpOwogICAgZm9yIChjb25zdCBmIG9mIGZsb3dlckxpc3QpIHBhdHRlcm5zLnB1c2goeyBuYW1lOiB0aWxlTmFtZShmKSwgZmxvd2VyczogUEFUVEVSTl9GTE9XRVJTLmZsb3dlciwgaXNGbG93ZXI6IHRydWUgfSk7CiAgICBpZiAocnVsZXMuZmxvd2VyU2V0Qm9udXMpIHsKICAgICAgY29uc3QgaGF2ZSA9IG5ldyBTZXQoZmxvd2VyTGlzdCk7CiAgICAgIGlmIChbMzQsIDM1LCAzNiwgMzddLmV2ZXJ5KGYgPT4gaGF2ZS5oYXMoZikpKSBwYXR0ZXJucy5wdXNoKHsgbmFtZTogJ+aYpeWkj+eni+WGrCcsIGZsb3dlcnM6IFBBVFRFUk5fRkxPV0VSUy5mbG93ZXJTZXQgfSk7CiAgICAgIGlmIChbMzgsIDM5LCA0MCwgNDFdLmV2ZXJ5KGYgPT4gaGF2ZS5oYXMoZikpKSBwYXR0ZXJucy5wdXNoKHsgbmFtZTogJ+aiheWFsOerueiPiicsIGZsb3dlcnM6IFBBVFRFUk5fRkxPV0VSUy5mbG93ZXJTZXQgfSk7CiAgICB9CiAgICByZXR1cm4gcGF0dGVybnM7CiAgfQoKICAvLyDor4TkvLDog6HniYzlubbpgInlh7roirHmlbDmnIDpq5jnmoTmi4bop6MKICBmdW5jdGlvbiBldmFsdWF0ZVdpbihoYW5kVGlsZXMsIG1lbGRzLCBmbG93ZXJzLCBydWxlcywgY29udGV4dCkgewogICAgY29uc3QgcnVsZXNNZXJnZWQgPSBPYmplY3QuYXNzaWduKHt9LCBERUZBVUxUX1JVTEVTLCBydWxlcyB8fCB7fSk7CiAgICBjb25zdCBkZWNvbXBzID0gZmluZFdpbkRlY29tcG9zaXRpb25zKGhhbmRUaWxlcywgbWVsZHMsIHJ1bGVzTWVyZ2VkKTsKICAgIGlmIChkZWNvbXBzLmxlbmd0aCA9PT0gMCkgcmV0dXJuIG51bGw7CgogICAgbGV0IGJlc3QgPSBudWxsOwogICAgZm9yIChjb25zdCBkZWNvbXAgb2YgZGVjb21wcykgewogICAgICBjb25zdCBwYXR0ZXJucyA9IHBhdHRlcm5zRm9yKGRlY29tcCwgbWVsZHMsIGZsb3dlcnMsIHJ1bGVzTWVyZ2VkLCBjb250ZXh0KTsKICAgICAgY29uc3QgdG90YWxGbG93ZXJzID0gcGF0dGVybnMucmVkdWNlKChzdW0sIHApID0+IHN1bSArIHAuZmxvd2VycywgMCk7CiAgICAgIGlmICghYmVzdCB8fCB0b3RhbEZsb3dlcnMgPiBiZXN0LnRvdGFsRmxvd2VycykgewogICAgICAgIGJlc3QgPSB7IGRlY29tcCwgcGF0dGVybnMsIHRvdGFsRmxvd2VycyB9OwogICAgICB9CiAgICB9CiAgICBpZiAoYmVzdC50b3RhbEZsb3dlcnMgPCBydWxlc01lcmdlZC5taW5GbG93ZXJzKSByZXR1cm4gbnVsbDsKCiAgICByZXR1cm4gewogICAgICBoYW5kOiBzb3J0VGlsZXMoaGFuZFRpbGVzKSwKICAgICAgbWVsZHM6IChtZWxkcyB8fCBbXSkubWFwKG0gPT4gKHsgdHlwZTogbS50eXBlLCB0aWxlczogbS50aWxlcy5zbGljZSgpLCBmcm9tOiBtLmZyb20gfSkpLAogICAgICB3aW5UaWxlOiBjb250ZXh0ICYmIGNvbnRleHQud2luVGlsZSAhPT0gdW5kZWZpbmVkID8gY29udGV4dC53aW5UaWxlIDogbnVsbCwKICAgICAgd2luVHlwZTogY29udGV4dCAmJiBjb250ZXh0LndpblR5cGUgPyBjb250ZXh0LndpblR5cGUgOiAnZmFuZ3BhbycsCiAgICAgIHBhdHRlcm5zOiBiZXN0LnBhdHRlcm5zLAogICAgICBmbG93ZXJUaWxlczogc29ydFRpbGVzKGZsb3dlcnMgfHwgW10pLAogICAgICBmbG93ZXJDb3VudDogKGZsb3dlcnMgfHwgW10pLmxlbmd0aCwKICAgICAgdG90YWxGbG93ZXJzOiBiZXN0LnRvdGFsRmxvd2VycywKICAgICAgcG9pbnRzUGVyRmxvd2VyOiBydWxlc01lcmdlZC5wb2ludHNQZXJGbG93ZXIsCiAgICAgIHRvdGFsUG9pbnRzOiBiZXN0LnRvdGFsRmxvd2VycyAqIHJ1bGVzTWVyZ2VkLnBvaW50c1BlckZsb3dlciwKICAgICAgc2V2ZW5QYWlyczogYmVzdC5kZWNvbXAuc2V2ZW5QYWlycywKICAgICAgcGFpcjogYmVzdC5kZWNvbXAucGFpciwKICAgICAgaGFuZFRleHQ6IHRpbGVzVG9UZXh0KHNvcnRUaWxlcyhoYW5kVGlsZXMpKSwKICAgIH07CiAgfQoKICAvLyDlkJHlkKzmlbDor4TkvLDvvIjlkKvlia/pnLLvvInvvIzku4XnlKjkuo4gQUkg5LiO5ZCs54mM5o+Q56S677yb5pWw5YC86LaK5bCP6LaK5aW977yMLTEg6KGo56S65bey6IOhCiAgZnVuY3Rpb24gc2hhbnRlbihoYW5kVGlsZXMsIG1lbGRzLCBydWxlcykgewogICAgY29uc3QgcnVsZXNNZXJnZWQgPSBPYmplY3QuYXNzaWduKHt9LCBERUZBVUxUX1JVTEVTLCBydWxlcyB8fCB7fSk7CiAgICBjb25zdCBjb3VudHMgPSBjb3VudHNGcm9tKGhhbmRUaWxlcyk7CiAgICBjb25zdCBmaXhlZE1lbGRzID0gKG1lbGRzIHx8IFtdKS5sZW5ndGg7CiAgICBsZXQgYmVzdCA9IDg7CgogICAgaWYgKHJ1bGVzTWVyZ2VkLmFsbG93U2V2ZW5QYWlycyAmJiBmaXhlZE1lbGRzID09PSAwICYmIGhhbmRUaWxlcy5sZW5ndGggPD0gMTQpIHsKICAgICAgbGV0IHBhaXJzID0gMCwgc2luZ2xlcyA9IDA7CiAgICAgIGZvciAobGV0IGkgPSAwOyBpIDwgMzQ7IGkrKykgewogICAgICAgIGlmIChjb3VudHNbaV0gPj0gNCAmJiBydWxlc01lcmdlZC5mb3VyQXNUd29QYWlycykgcGFpcnMgKz0gMjsKICAgICAgICBlbHNlIGlmIChjb3VudHNbaV0gPj0gMikgcGFpcnMrKzsKICAgICAgICBlbHNlIGlmIChjb3VudHNbaV0gPT09IDEpIHNpbmdsZXMrKzsKICAgICAgfQogICAgICBjb25zdCBzZXZlblNoYW50ZW4gPSA2IC0gcGFpcnMgKyBNYXRoLm1heCgwLCBzaW5nbGVzIC0gTWF0aC5tYXgoMCwgNyAtIHBhaXJzKSk7CiAgICAgIGlmIChzZXZlblNoYW50ZW4gPCBiZXN0KSBiZXN0ID0gc2V2ZW5TaGFudGVuOwogICAgfQoKICAgIGZ1bmN0aW9uIHNlYXJjaChjb3VudHNBcnIsIGlkeCwgbWVsZHNEb25lLCBoYXNQYWlyLCB0YWF0c3UpIHsKICAgICAgd2hpbGUgKGlkeCA8IDM0ICYmIGNvdW50c0FycltpZHhdID09PSAwKSBpZHgrKzsKICAgICAgaWYgKGlkeCA+PSAzNCkgewogICAgICAgIGNvbnN0IE0gPSBtZWxkc0RvbmUgKyBmaXhlZE1lbGRzOwogICAgICAgIGNvbnN0IHBhaXJCb251cyA9IGhhc1BhaXIgPyAxIDogMDsKICAgICAgICBjb25zdCBlZmZlY3RpdmVUYWF0c3UgPSBNYXRoLm1pbih0YWF0c3UsIE1hdGgubWF4KDAsIDQgLSBNIC0gcGFpckJvbnVzKSk7CiAgICAgICAgbGV0IHNoID0gOCAtIDIgKiBNIC0gcGFpckJvbnVzIC0gZWZmZWN0aXZlVGFhdHN1OwogICAgICAgIGlmICghaGFzUGFpciAmJiB0YWF0c3UgPiAwKSB7CiAgICAgICAgICBjb25zdCB0MiA9IE1hdGgubWluKHRhYXRzdSAtIDEsIE1hdGgubWF4KDAsIDQgLSBNIC0gMSkpOwogICAgICAgICAgc2ggPSBNYXRoLm1pbihzaCwgOCAtIDIgKiBNIC0gMSAtIHQyKTsKICAgICAgICB9CiAgICAgICAgaWYgKHNoIDwgYmVzdCkgYmVzdCA9IHNoOwogICAgICAgIHJldHVybjsKICAgICAgfQogICAgICBjb25zdCBtYXhUYWF0c3UgPSA0IC0gbWVsZHNEb25lIC0gZml4ZWRNZWxkczsKICAgICAgLy8g5Yi75a2QCiAgICAgIGlmIChjb3VudHNBcnJbaWR4XSA+PSAzKSB7CiAgICAgICAgY291bnRzQXJyW2lkeF0gLT0gMzsKICAgICAgICBzZWFyY2goY291bnRzQXJyLCBpZHgsIG1lbGRzRG9uZSArIDEsIGhhc1BhaXIsIHRhYXRzdSk7CiAgICAgICAgY291bnRzQXJyW2lkeF0gKz0gMzsKICAgICAgfQogICAgICAvLyDpobrlrZAKICAgICAgaWYgKGlkeCA8IDI3ICYmIGlkeCAlIDkgPD0gNiAmJiBjb3VudHNBcnJbaWR4ICsgMV0gPiAwICYmIGNvdW50c0FycltpZHggKyAyXSA+IDApIHsKICAgICAgICBjb3VudHNBcnJbaWR4XS0tOyBjb3VudHNBcnJbaWR4ICsgMV0tLTsgY291bnRzQXJyW2lkeCArIDJdLS07CiAgICAgICAgc2VhcmNoKGNvdW50c0FyciwgaWR4LCBtZWxkc0RvbmUgKyAxLCBoYXNQYWlyLCB0YWF0c3UpOwogICAgICAgIGNvdW50c0FycltpZHhdKys7IGNvdW50c0FycltpZHggKyAxXSsrOyBjb3VudHNBcnJbaWR4ICsgMl0rKzsKICAgICAgfQogICAgICAvLyDlsIbniYwKICAgICAgaWYgKCFoYXNQYWlyICYmIGNvdW50c0FycltpZHhdID49IDIpIHsKICAgICAgICBjb3VudHNBcnJbaWR4XSAtPSAyOwogICAgICAgIHNlYXJjaChjb3VudHNBcnIsIGlkeCwgbWVsZHNEb25lLCB0cnVlLCB0YWF0c3UpOwogICAgICAgIGNvdW50c0FycltpZHhdICs9IDI7CiAgICAgIH0KICAgICAgLy8g5Lik6Z2iL+i+ueW8oOaQreWtkAogICAgICBpZiAodGFhdHN1IDwgbWF4VGFhdHN1ICYmIGlkeCA8IDI3ICYmIGlkeCAlIDkgPD0gNyAmJiBjb3VudHNBcnJbaWR4ICsgMV0gPiAwKSB7CiAgICAgICAgY291bnRzQXJyW2lkeF0tLTsgY291bnRzQXJyW2lkeCArIDFdLS07CiAgICAgICAgc2VhcmNoKGNvdW50c0FyciwgaWR4LCBtZWxkc0RvbmUsIGhhc1BhaXIsIHRhYXRzdSArIDEpOwogICAgICAgIGNvdW50c0FycltpZHhdKys7IGNvdW50c0FycltpZHggKyAxXSsrOwogICAgICB9CiAgICAgIC8vIOW1jOW8oOaQreWtkAogICAgICBpZiAodGFhdHN1IDwgbWF4VGFhdHN1ICYmIGlkeCA8IDI3ICYmIGlkeCAlIDkgPD0gNiAmJiBjb3VudHNBcnJbaWR4ICsgMl0gPiAwKSB7CiAgICAgICAgY291bnRzQXJyW2lkeF0tLTsgY291bnRzQXJyW2lkeCArIDJdLS07CiAgICAgICAgc2VhcmNoKGNvdW50c0FyciwgaWR4LCBtZWxkc0RvbmUsIGhhc1BhaXIsIHRhYXRzdSArIDEpOwogICAgICAgIGNvdW50c0FycltpZHhdKys7IGNvdW50c0FycltpZHggKyAyXSsrOwogICAgICB9CiAgICAgIC8vIOWNleW8oOW8g+e9rgogICAgICBjb3VudHNBcnJbaWR4XS0tOwogICAgICBzZWFyY2goY291bnRzQXJyLCBpZHgsIG1lbGRzRG9uZSwgaGFzUGFpciwgdGFhdHN1KTsKICAgICAgY291bnRzQXJyW2lkeF0rKzsKICAgIH0KCiAgICBzZWFyY2goY291bnRzLCAwLCAwLCBmYWxzZSwgMCk7CiAgICByZXR1cm4gTWF0aC5tYXgoLTEsIE1hdGgubWluKGJlc3QsIDggLSAyICogZml4ZWRNZWxkcykpOwogIH0KCiAgcmV0dXJuIHsKICAgIERFRkFVTFRfUlVMRVMsCiAgICBQQVRURVJOX0ZMT1dFUlMsCiAgICBTVUlUX05BTUVTLAogICAgTlVNX0NOLAogICAgSE9OT1JfTkFNRVMsCiAgICBGTE9XRVJfTkFNRVMsCiAgICBpc0Zsb3dlciwKICAgIGlzSG9ub3IsCiAgICBzdWl0T2YsCiAgICB0aWxlTmFtZSwKICAgIHRpbGVzVG9UZXh0LAogICAgY3JlYXRlRGVjaywKICAgIHNodWZmbGUsCiAgICBzb3J0VGlsZXMsCiAgICBjb3VudHNGcm9tLAogICAgZmluZFdpbkRlY29tcG9zaXRpb25zLAogICAgY2FuSHUsCiAgICBnZXRXYWl0cywKICAgIGV2YWx1YXRlV2luLAogICAgc2hhbnRlbiwKICB9Owp9KTsK
+/* 南京麻将共享规则引擎（Node / 浏览器通用） */
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  if (root) root.MahjongRules = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  const SUIT_NAMES = ['万', '筒', '条'];
+  const NUM_CN = ['一', '二', '三', '四', '五', '六', '七', '八', '九'];
+  const HONOR_NAMES = ['东', '南', '西', '北', '中', '发', '白'];
+  const FLOWER_NAMES = ['春', '夏', '秋', '冬', '梅', '兰', '竹', '菊'];
+
+  const DEFAULT_RULES = {
+    missingSuit: false,        // 必须缺一门（万/筒/条至少缺一门）
+    pair258: false,           // 将牌必须为 2/5/8
+    allowSevenPairs: true,    // 允许七对
+    fourAsTwoPairs: true,     // 七对中四张相同算两对
+    allowKong: true,          // 允许杠
+    flowerSetBonus: true,     // 春夏秋冬 / 梅兰竹菊 集齐额外加花
+    minFlowers: 1,            // 起胡花数（底花计入）
+    pointsPerFlower: 2,       // 每花折算分值
+    deadWallCount: 14,        // 王牌张数
+    aiThinkMs: 700,           // AI 出牌间隔
+  };
+
+  const PATTERN_FLOWERS = {
+    base: 1,
+    selfDraw: 1,
+    concealed: 1,
+    allPungs: 2,
+    pureSuit: 4,
+    mixedSuit: 2,
+    sevenPairs: 2,
+    kongDraw: 1,
+    lastTile: 1,
+    flower: 1,
+    flowerSet: 2,
+  };
+
+  function isFlower(tile) { return tile >= 34 && tile <= 41; }
+  function isHonor(tile) { return tile >= 27 && tile <= 33; }
+  function suitOf(tile) { return tile < 27 ? Math.floor(tile / 9) : -1; }
+
+  function tileName(tile) {
+    if (tile < 27) return NUM_CN[tile % 9] + SUIT_NAMES[Math.floor(tile / 9)];
+    if (tile <= 33) return HONOR_NAMES[tile - 27];
+    if (tile <= 41) return FLOWER_NAMES[tile - 34] + '花';
+    return '?';
+  }
+
+  function tilesToText(tiles) {
+    return tiles.map(tileName).join(' ');
+  }
+
+  function createDeck() {
+    const deck = [];
+    let id = 0;
+    for (let tile = 0; tile < 42; tile++) {
+      const copies = isFlower(tile) ? 1 : 4;
+      for (let n = 0; n < copies; n++) deck.push({ id: id++, tile: tile });
+    }
+    return deck;
+  }
+
+  // Fisher-Yates；rng(max) 返回 [0, max) 的均匀随机整数（服务端使用 crypto.randomInt）
+  function shuffle(deck, rng) {
+    const arr = deck.slice();
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = rng(i + 1);
+      const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  function sortTiles(tiles) {
+    return tiles.slice().sort((a, b) => a - b);
+  }
+
+  function countsFrom(tiles) {
+    const counts = new Array(34).fill(0);
+    for (const t of tiles) {
+      if (t < 34 && t >= 0) counts[t]++;
+    }
+    return counts;
+  }
+
+  function allZeroFrom(counts, idx) {
+    for (let i = idx; i < 34; i++) if (counts[i] > 0) return false;
+    return true;
+  }
+
+  // 递归拆面子（刻子 / 顺子），返回所有可行组合
+  function extractMelds(counts, idx, need, acc, out) {
+    if (need === 0) {
+      if (allZeroFrom(counts, idx)) out.push(acc.slice());
+      return;
+    }
+    while (idx < 34 && counts[idx] === 0) idx++;
+    if (idx >= 34) return;
+
+    if (counts[idx] >= 3) {
+      counts[idx] -= 3;
+      acc.push([idx, idx, idx]);
+      extractMelds(counts, idx, need - 1, acc, out);
+      acc.pop();
+      counts[idx] += 3;
+    }
+    if (idx < 27 && (idx % 9) <= 6 && counts[idx + 1] > 0 && counts[idx + 2] > 0) {
+      counts[idx]--; counts[idx + 1]--; counts[idx + 2]--;
+      acc.push([idx, idx + 1, idx + 2]);
+      extractMelds(counts, idx, need - 1, acc, out);
+      acc.pop();
+      counts[idx]++; counts[idx + 1]++; counts[idx + 2]++;
+    }
+  }
+
+  function checkSuitConstraint(allTiles, rules) {
+    if (rules.missingSuit) {
+      const suits = [0, 0, 0];
+      for (const t of allTiles) {
+        if (t < 27) suits[Math.floor(t / 9)]++;
+      }
+      if (suits[0] > 0 && suits[1] > 0 && suits[2] > 0) return false;
+    }
+    if (rules.pair258) {
+      // 在胡牌拆解阶段校验将牌
+    }
+    return true;
+  }
+
+  function isSevenPairs(handTiles, melds, rules) {
+    if (!rules.allowSevenPairs || melds.length > 0 || handTiles.length !== 14) return false;
+    const counts = countsFrom(handTiles);
+    for (let i = 0; i < 34; i++) {
+      const c = counts[i];
+      if (c === 0) continue;
+      if (c === 2) continue;
+      if (c === 4 && rules.fourAsTwoPairs) continue;
+      return false;
+    }
+    return true;
+  }
+
+  // 返回胡牌拆解列表；每项 { pair, melds, sevenPairs }
+  function findWinDecompositions(handTiles, melds, rules) {
+    const rulesMerged = Object.assign({}, DEFAULT_RULES, rules || {});
+    const allTiles = handTiles.concat();
+    for (const m of melds) {
+      for (const t of m.tiles) allTiles.push(t);
+    }
+    if (!checkSuitConstraint(allTiles, rulesMerged)) return [];
+
+    const results = [];
+    const meldCount = melds.length;
+    const handCounts = countsFrom(handTiles);
+
+    if (meldCount === 0 && isSevenPairs(handTiles, melds, rulesMerged)) {
+      results.push({ pair: -1, melds: [], sevenPairs: true });
+    }
+
+    const needMelds = 4 - meldCount;
+    if (needMelds >= 0 && handTiles.length === 14 - meldCount * 3) {
+      for (let pair = 0; pair < 34; pair++) {
+        if (handCounts[pair] < 2) continue;
+        if (rulesMerged.pair258 && !(pair < 27 && (pair % 9 === 1 || pair % 9 === 4 || pair % 9 === 7))) continue;
+        const counts = handCounts.slice();
+        counts[pair] -= 2;
+        const out = [];
+        extractMelds(counts, 0, needMelds, [], out);
+        for (const m of out) results.push({ pair: pair, melds: m, sevenPairs: false });
+      }
+    }
+    return results;
+  }
+
+  function canHu(handTiles, melds, rules) {
+    return findWinDecompositions(handTiles, melds, rules).length > 0;
+  }
+
+  function getWaits(handTiles, melds, rules) {
+    const waits = [];
+    for (let t = 0; t < 34; t++) {
+      const c = handTiles.filter(x => x === t).length;
+      if (c >= 4) continue;
+      if (canHu(handTiles.concat([t]), melds, rules)) waits.push(t);
+    }
+    return waits;
+  }
+
+  function patternsFor(decomp, melds, flowers, rules, context) {
+    const allTiles = decomp.melds.reduce((a, m) => a.concat(m), []);
+    if (decomp.pair >= 0) allTiles.push(decomp.pair, decomp.pair);
+    for (const m of melds || []) allTiles.push(...m.tiles);
+
+    const patterns = [{ name: '底花', flowers: PATTERN_FLOWERS.base }];
+    const ctx = context || {};
+
+    if (ctx.winType === 'zimo') patterns.push({ name: '自摸', flowers: PATTERN_FLOWERS.selfDraw });
+    if (!(melds || []).some(m => m.type === 'pong' || m.type === 'kong')) {
+      patterns.push({ name: '门清', flowers: PATTERN_FLOWERS.concealed });
+    }
+
+    if (decomp.sevenPairs) {
+      patterns.push({ name: '七对', flowers: PATTERN_FLOWERS.sevenPairs });
+    } else {
+      const allPungs = decomp.melds.every(m => m[0] === m[1] && m[1] === m[2]) &&
+        (melds || []).every(m => m.type === 'pong' || m.type === 'kong');
+      if (allPungs) patterns.push({ name: '碰碰胡', flowers: PATTERN_FLOWERS.allPungs });
+    }
+
+    const suits = new Set();
+    let hasHonor = false;
+    for (const t of allTiles) {
+      if (t < 27) suits.add(Math.floor(t / 9));
+      else hasHonor = true;
+    }
+    if (suits.size === 1 && !hasHonor) {
+      patterns.push({ name: '清一色', flowers: PATTERN_FLOWERS.pureSuit });
+    } else if (suits.size === 1 && hasHonor) {
+      patterns.push({ name: '混一色', flowers: PATTERN_FLOWERS.mixedSuit });
+    }
+
+    if (ctx.kongDraw) patterns.push({ name: '杠上开花', flowers: PATTERN_FLOWERS.kongDraw });
+    if (ctx.lastTile) patterns.push({ name: '海底捞月', flowers: PATTERN_FLOWERS.lastTile });
+
+    const flowerList = (flowers || []).slice();
+    for (const f of flowerList) patterns.push({ name: tileName(f), flowers: PATTERN_FLOWERS.flower, isFlower: true });
+    if (rules.flowerSetBonus) {
+      const have = new Set(flowerList);
+      if ([34, 35, 36, 37].every(f => have.has(f))) patterns.push({ name: '春夏秋冬', flowers: PATTERN_FLOWERS.flowerSet });
+      if ([38, 39, 40, 41].every(f => have.has(f))) patterns.push({ name: '梅兰竹菊', flowers: PATTERN_FLOWERS.flowerSet });
+    }
+    return patterns;
+  }
+
+  // 评估胡牌并选出花数最高的拆解
+  function evaluateWin(handTiles, melds, flowers, rules, context) {
+    const rulesMerged = Object.assign({}, DEFAULT_RULES, rules || {});
+    const decomps = findWinDecompositions(handTiles, melds, rulesMerged);
+    if (decomps.length === 0) return null;
+
+    let best = null;
+    for (const decomp of decomps) {
+      const patterns = patternsFor(decomp, melds, flowers, rulesMerged, context);
+      const totalFlowers = patterns.reduce((sum, p) => sum + p.flowers, 0);
+      if (!best || totalFlowers > best.totalFlowers) {
+        best = { decomp, patterns, totalFlowers };
+      }
+    }
+    if (best.totalFlowers < rulesMerged.minFlowers) return null;
+
+    return {
+      hand: sortTiles(handTiles),
+      melds: (melds || []).map(m => ({ type: m.type, tiles: m.tiles.slice(), from: m.from })),
+      winTile: context && context.winTile !== undefined ? context.winTile : null,
+      winType: context && context.winType ? context.winType : 'fangpao',
+      patterns: best.patterns,
+      flowerTiles: sortTiles(flowers || []),
+      flowerCount: (flowers || []).length,
+      totalFlowers: best.totalFlowers,
+      pointsPerFlower: rulesMerged.pointsPerFlower,
+      totalPoints: best.totalFlowers * rulesMerged.pointsPerFlower,
+      sevenPairs: best.decomp.sevenPairs,
+      pair: best.decomp.pair,
+      handText: tilesToText(sortTiles(handTiles)),
+    };
+  }
+
+  // 向听数评估（含副露），仅用于 AI 与听牌提示；数值越小越好，-1 表示已胡
+  function shanten(handTiles, melds, rules) {
+    const rulesMerged = Object.assign({}, DEFAULT_RULES, rules || {});
+    const counts = countsFrom(handTiles);
+    const fixedMelds = (melds || []).length;
+    let best = 8;
+
+    if (rulesMerged.allowSevenPairs && fixedMelds === 0 && handTiles.length <= 14) {
+      let pairs = 0, singles = 0;
+      for (let i = 0; i < 34; i++) {
+        if (counts[i] >= 4 && rulesMerged.fourAsTwoPairs) pairs += 2;
+        else if (counts[i] >= 2) pairs++;
+        else if (counts[i] === 1) singles++;
+      }
+      const sevenShanten = 6 - pairs + Math.max(0, singles - Math.max(0, 7 - pairs));
+      if (sevenShanten < best) best = sevenShanten;
+    }
+
+    function search(countsArr, idx, meldsDone, hasPair, taatsu) {
+      while (idx < 34 && countsArr[idx] === 0) idx++;
+      if (idx >= 34) {
+        const M = meldsDone + fixedMelds;
+        const pairBonus = hasPair ? 1 : 0;
+        const effectiveTaatsu = Math.min(taatsu, Math.max(0, 4 - M - pairBonus));
+        let sh = 8 - 2 * M - pairBonus - effectiveTaatsu;
+        if (!hasPair && taatsu > 0) {
+          const t2 = Math.min(taatsu - 1, Math.max(0, 4 - M - 1));
+          sh = Math.min(sh, 8 - 2 * M - 1 - t2);
+        }
+        if (sh < best) best = sh;
+        return;
+      }
+      const maxTaatsu = 4 - meldsDone - fixedMelds;
+      // 刻子
+      if (countsArr[idx] >= 3) {
+        countsArr[idx] -= 3;
+        search(countsArr, idx, meldsDone + 1, hasPair, taatsu);
+        countsArr[idx] += 3;
+      }
+      // 顺子
+      if (idx < 27 && idx % 9 <= 6 && countsArr[idx + 1] > 0 && countsArr[idx + 2] > 0) {
+        countsArr[idx]--; countsArr[idx + 1]--; countsArr[idx + 2]--;
+        search(countsArr, idx, meldsDone + 1, hasPair, taatsu);
+        countsArr[idx]++; countsArr[idx + 1]++; countsArr[idx + 2]++;
+      }
+      // 将牌
+      if (!hasPair && countsArr[idx] >= 2) {
+        countsArr[idx] -= 2;
+        search(countsArr, idx, meldsDone, true, taatsu);
+        countsArr[idx] += 2;
+      }
+      // 两面/边张搭子
+      if (taatsu < maxTaatsu && idx < 27 && idx % 9 <= 7 && countsArr[idx + 1] > 0) {
+        countsArr[idx]--; countsArr[idx + 1]--;
+        search(countsArr, idx, meldsDone, hasPair, taatsu + 1);
+        countsArr[idx]++; countsArr[idx + 1]++;
+      }
+      // 嵌张搭子
+      if (taatsu < maxTaatsu && idx < 27 && idx % 9 <= 6 && countsArr[idx + 2] > 0) {
+        countsArr[idx]--; countsArr[idx + 2]--;
+        search(countsArr, idx, meldsDone, hasPair, taatsu + 1);
+        countsArr[idx]++; countsArr[idx + 2]++;
+      }
+      // 单张弃置
+      countsArr[idx]--;
+      search(countsArr, idx, meldsDone, hasPair, taatsu);
+      countsArr[idx]++;
+    }
+
+    search(counts, 0, 0, false, 0);
+    return Math.max(-1, Math.min(best, 8 - 2 * fixedMelds));
+  }
+
+  return {
+    DEFAULT_RULES,
+    PATTERN_FLOWERS,
+    SUIT_NAMES,
+    NUM_CN,
+    HONOR_NAMES,
+    FLOWER_NAMES,
+    isFlower,
+    isHonor,
+    suitOf,
+    tileName,
+    tilesToText,
+    createDeck,
+    shuffle,
+    sortTiles,
+    countsFrom,
+    findWinDecompositions,
+    canHu,
+    getWaits,
+    evaluateWin,
+    shanten,
+  };
+});

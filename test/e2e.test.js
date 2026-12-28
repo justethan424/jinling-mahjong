@@ -1,1 +1,84 @@
-Y29uc3QgdGVzdCA9IHJlcXVpcmUoJ25vZGU6dGVzdCcpOwpjb25zdCBhc3NlcnQgPSByZXF1aXJlKCdub2RlOmFzc2VydC9zdHJpY3QnKTsKCmNvbnN0IEJBU0UgPSAnaHR0cDovLzEyNy4wLjAuMTonICsgKHByb2Nlc3MuZW52LlBPUlQgfHwgMzAwMCk7CmFzeW5jIGZ1bmN0aW9uIHBvc3QocCwgZGF0YSkgewogIGNvbnN0IHJlcyA9IGF3YWl0IGZldGNoKEJBU0UgKyBwLCB7IG1ldGhvZDogJ1BPU1QnLCBoZWFkZXJzOiB7ICdDb250ZW50LVR5cGUnOiAnYXBwbGljYXRpb24vanNvbicgfSwgYm9keTogSlNPTi5zdHJpbmdpZnkoZGF0YSB8fCB7fSkgfSk7CiAgY29uc3QgYm9keSA9IGF3YWl0IHJlcy5qc29uKCk7CiAgaWYgKCFyZXMub2sgfHwgYm9keS5lcnJvcikgdGhyb3cgbmV3IEVycm9yKGJvZHkuZXJyb3IgfHwgcCArICcgSFRUUCAnICsgcmVzLnN0YXR1cyk7CiAgcmV0dXJuIGJvZHk7Cn0KYXN5bmMgZnVuY3Rpb24gZ2V0KHApIHsKICBjb25zdCByZXMgPSBhd2FpdCBmZXRjaChCQVNFICsgcCk7CiAgcmV0dXJuIHsgc3RhdHVzOiByZXMuc3RhdHVzLCBib2R5OiBhd2FpdCByZXMuanNvbigpLmNhdGNoKCgpID0+IG51bGwpIH07Cn0KCnRlc3QoJ0hUVFAg5pyN5Yqh5LiO6Z2Z5oCB6LWE5rqQ5Y+v55SoJywgYXN5bmMgKCkgPT4gewogIGNvbnN0IGggPSBhd2FpdCBnZXQoJy9hcGkvaGVhbHRoJyk7CiAgYXNzZXJ0LmVxdWFsKGguYm9keS5vaywgdHJ1ZSk7CiAgZm9yIChjb25zdCBwIG9mIFsnLycsICcvc3R5bGVzLmNzcycsICcvc2hhcmVkL3J1bGVzLmpzJywgJy90aWxlcy5qcycsICcvdGFibGUuanMnLCAnL2FwcC5qcycsICcvbWFuaWZlc3Qud2VibWFuaWZlc3QnLCAnL2ljb24uc3ZnJywgJy9zdy5qcyddKSB7CiAgICBjb25zdCByZXMgPSBhd2FpdCBmZXRjaChCQVNFICsgcCk7CiAgICBhc3NlcnQuZXF1YWwocmVzLnN0YXR1cywgMjAwLCBwKTsKICB9Cn0pOwoKdGVzdCgn5oi/6Ze05Yib5bu6L+WKoOWFpS/luqfkvY3pmpTnprsnLCBhc3luYyAoKSA9PiB7CiAgY29uc3QgYSA9IGF3YWl0IHBvc3QoJy9hcGkvcm9vbS9jcmVhdGUnLCB7IG5hbWU6ICfljZfkuqznjqnlrrYnLCBydWxlczogeyBwb2ludHNQZXJGbG93ZXI6IDMgfSwgYWlDb3VudDogMCB9KTsKICBjb25zdCBiID0gYXdhaXQgcG9zdCgnL2FwaS9yb29tL2pvaW4nLCB7IHJvb21JZDogYS5yb29tSWQsIG5hbWU6ICflpb3lj4snLCB0b2tlbjogYS50b2tlbiB9KTsKICBhc3NlcnQuZXF1YWwoYi5zZWF0LCAwKTsgLy8g5bey5a2Y5ZyoIHRva2VuIOinhuS4uumHjei/ngogIGNvbnN0IGMgPSBhd2FpdCBwb3N0KCcvYXBpL3Jvb20vam9pbicsIHsgcm9vbUlkOiBhLnJvb21JZCwgbmFtZTogJ+WlveWPiycgfSk7CiAgYXNzZXJ0LmVxdWFsKGMuc2VhdCwgMSk7CiAgY29uc3Qgc3QgPSBhd2FpdCBnZXQoYC9hcGkvc3RhdGU/cm9vbUlkPSR7YS5yb29tSWR9JnRva2VuPSR7YS50b2tlbn1gKTsKICBhc3NlcnQuZXF1YWwoc3Quc3RhdHVzLCAyMDApOwogIGFzc2VydC5lcXVhbChzdC5ib2R5LnN0YXRlLnBsYXllcnNbMV0uaGFuZC5ldmVyeSh4ID0+IHggPT09IC0xKSwgdHJ1ZSk7Cn0pOwoKdGVzdCgn5Lq65py65a6M5pW05a+55bGA5LiO57uT566X5piO57uG77yI5ZCrIFNTRe+8iScsIGFzeW5jICgpID0+IHsKICBjb25zdCBjcmVhdGVkID0gYXdhaXQgcG9zdCgnL2FwaS9yb29tL3F1aWNrJywgeyBuYW1lOiAn5rWL6K+V54mM5Y+LJywgcnVsZXM6IHsgYWlUaGlua01zOiAyNTAsIHBvaW50c1BlckZsb3dlcjogMiB9IH0pOwogIGFzc2VydC5lcXVhbChjcmVhdGVkLnN0YXRlLnBoYXNlLCAncGxheWluZycpOwogIGFzc2VydC5lcXVhbChjcmVhdGVkLnN0YXRlLnBsYXllcnMubGVuZ3RoLCA0KTsKCiAgLy8gU1NFIOiuoumYheagoemqjAogIGNvbnN0IGN0cmwgPSBuZXcgQWJvcnRDb250cm9sbGVyKCk7CiAgY29uc3Qgc3NlUHJvbWlzZSA9IGZldGNoKGAke0JBU0V9L2FwaS9ldmVudHM/cm9vbUlkPSR7Y3JlYXRlZC5yb29tSWR9JnRva2VuPSR7Y3JlYXRlZC50b2tlbn1gLCB7IHNpZ25hbDogY3RybC5zaWduYWwgfSk7CiAgY29uc3Qgc3NlUmVzID0gYXdhaXQgc3NlUHJvbWlzZTsKICBhc3NlcnQuZXF1YWwoc3NlUmVzLnN0YXR1cywgMjAwKTsKICBjb25zdCByZWFkZXIgPSBzc2VSZXMuYm9keS5nZXRSZWFkZXIoKTsKICBjb25zdCBmaXJzdCA9IGF3YWl0IHJlYWRlci5yZWFkKCk7CiAgYXNzZXJ0Lm9rKG5ldyBUZXh0RGVjb2RlcigpLmRlY29kZShmaXJzdC52YWx1ZSkuaW5jbHVkZXMoJ2V2ZW50OiBzdGF0ZScpKTsKICBjdHJsLmFib3J0KCk7CgogIGxldCBzdGF0ZSA9IGNyZWF0ZWQuc3RhdGU7CiAgY29uc3QgZGVhZGxpbmUgPSBEYXRlLm5vdygpICsgNDUwMDA7CiAgbGV0IGd1YXJkID0gMDsKICB3aGlsZSAoc3RhdGUucGhhc2UgIT09ICdlbmRlZCcgJiYgRGF0ZS5ub3coKSA8IGRlYWRsaW5lICYmIGd1YXJkKysgPCA4MDApIHsKICAgIGNvbnN0IGEgPSBzdGF0ZS5teUFjdGlvbnMgfHwge307CiAgICBpZiAoYS5jYW5QbGF5KSB7CiAgICAgIGlmIChhLmNhbkh1U2VsZikgYXdhaXQgcG9zdCgnL2FwaS9nYW1lL2FjdGlvbicsIHsgcm9vbUlkOiBjcmVhdGVkLnJvb21JZCwgdG9rZW46IGNyZWF0ZWQudG9rZW4sIGFjdGlvbjogJ2h1JywgY2xhaW1UeXBlOiAnemltbycgfSk7CiAgICAgIGVsc2UgaWYgKGEuY2FuS29uZyAmJiBhLmNhbktvbmcubGVuZ3RoKSBhd2FpdCBwb3N0KCcvYXBpL2dhbWUvYWN0aW9uJywgeyByb29tSWQ6IGNyZWF0ZWQucm9vbUlkLCB0b2tlbjogY3JlYXRlZC50b2tlbiwgYWN0aW9uOiAna29uZycsIGNsYWltVHlwZTogYS5jYW5Lb25nWzBdLnR5cGUsIHRpbGU6IGEuY2FuS29uZ1swXS50aWxlIH0pOwogICAgICBlbHNlIGF3YWl0IHBvc3QoJy9hcGkvZ2FtZS9hY3Rpb24nLCB7IHJvb21JZDogY3JlYXRlZC5yb29tSWQsIHRva2VuOiBjcmVhdGVkLnRva2VuLCBhY3Rpb246ICdwbGF5JywgdGlsZTogYS5wbGF5YWJsZVRpbGVzWzBdIH0pOwogICAgfSBlbHNlIGlmIChhLmNhblBhc3MpIHsKICAgICAgaWYgKGEuY2FuSHUpIGF3YWl0IHBvc3QoJy9hcGkvZ2FtZS9hY3Rpb24nLCB7IHJvb21JZDogY3JlYXRlZC5yb29tSWQsIHRva2VuOiBjcmVhdGVkLnRva2VuLCBhY3Rpb246ICdodScsIGNsYWltVHlwZTogJ2h1JyB9KTsKICAgICAgZWxzZSBhd2FpdCBwb3N0KCcvYXBpL2dhbWUvYWN0aW9uJywgeyByb29tSWQ6IGNyZWF0ZWQucm9vbUlkLCB0b2tlbjogY3JlYXRlZC50b2tlbiwgYWN0aW9uOiAncGFzcycgfSk7CiAgICB9IGVsc2UgewogICAgICBhd2FpdCBuZXcgUHJvbWlzZShyID0+IHNldFRpbWVvdXQociwgNjApKTsKICAgIH0KICAgIGNvbnN0IHJlcyA9IGF3YWl0IGdldChgL2FwaS9zdGF0ZT9yb29tSWQ9JHtjcmVhdGVkLnJvb21JZH0mdG9rZW49JHtjcmVhdGVkLnRva2VufWApOwogICAgYXNzZXJ0LmVxdWFsKHJlcy5zdGF0dXMsIDIwMCk7CiAgICBzdGF0ZSA9IHJlcy5ib2R5LnN0YXRlOwogIH0KICBhc3NlcnQuZXF1YWwoc3RhdGUucGhhc2UsICdlbmRlZCcsICflr7nlsYDlupTlnKjotoXml7bliY3nu5PmnZ8nKTsKICBjb25zdCBzID0gc3RhdGUuc2V0dGxlbWVudDsKICBhc3NlcnQub2socyk7CiAgaWYgKHMudHlwZSA9PT0gJ2h1JykgewogICAgYXNzZXJ0Lm9rKHMud2luVGlsZU5hbWUpOwogICAgYXNzZXJ0Lm9rKHMudG90YWxGbG93ZXJzID49IDEpOwogICAgYXNzZXJ0Lm9rKHMucGF0dGVybnMubGVuZ3RoID49IDEpOwogICAgYXNzZXJ0LmVxdWFsKHMud2luUG9pbnRzLCBzLnRvdGFsRmxvd2VycyAqIHMucG9pbnRzUGVyRmxvd2VyKTsKICAgIGFzc2VydC5vayhBcnJheS5pc0FycmF5KHMudHJhbnNmZXJzKSk7CiAgICBjb25zb2xlLmxvZyhgICBbSFRUUCDnu5PnrpddICR7cy53aW5uZXJOYW1lfSAke3Mud2luVHlwZSA9PT0gJ3ppbW8nID8gJ+iHquaRuCcgOiAn54K554Ku6IOhJ30gJHtzLndpblRpbGVOYW1lfSDCtyAke3MudG90YWxGbG93ZXJzfSDoirEgwrcgJHtzLndpblBvaW50c30g5YiGIMK3ICR7cy5wYXR0ZXJucy5tYXAocCA9PiBwLm5hbWUpLmpvaW4oJysnKX1gKTsKICB9CiAgY29uc3QgbmV4dCA9IGF3YWl0IHBvc3QoJy9hcGkvcm9vbS9uZXh0JywgeyByb29tSWQ6IGNyZWF0ZWQucm9vbUlkLCB0b2tlbjogY3JlYXRlZC50b2tlbiB9KTsKICBhc3NlcnQuZXF1YWwobmV4dC5zdGF0ZS5yb3VuZE5vLCAyKTsKICBhc3NlcnQuZXF1YWwobmV4dC5zdGF0ZS5waGFzZSwgJ3BsYXlpbmcnKTsKfSk7Cg==
+const test = require('node:test');
+const assert = require('node:assert/strict');
+
+const BASE = 'http://127.0.0.1:' + (process.env.PORT || 3000);
+async function post(p, data) {
+  const res = await fetch(BASE + p, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data || {}) });
+  const body = await res.json();
+  if (!res.ok || body.error) throw new Error(body.error || p + ' HTTP ' + res.status);
+  return body;
+}
+async function get(p) {
+  const res = await fetch(BASE + p);
+  return { status: res.status, body: await res.json().catch(() => null) };
+}
+
+test('HTTP 服务与静态资源可用', async () => {
+  const h = await get('/api/health');
+  assert.equal(h.body.ok, true);
+  for (const p of ['/', '/styles.css', '/shared/rules.js', '/tiles.js', '/table.js', '/app.js', '/manifest.webmanifest', '/icon.svg', '/sw.js']) {
+    const res = await fetch(BASE + p);
+    assert.equal(res.status, 200, p);
+  }
+});
+
+test('房间创建/加入/座位隔离', async () => {
+  const a = await post('/api/room/create', { name: '南京玩家', rules: { pointsPerFlower: 3 }, aiCount: 0 });
+  const b = await post('/api/room/join', { roomId: a.roomId, name: '好友', token: a.token });
+  assert.equal(b.seat, 0); // 已存在 token 视为重连
+  const c = await post('/api/room/join', { roomId: a.roomId, name: '好友' });
+  assert.equal(c.seat, 1);
+  const st = await get(`/api/state?roomId=${a.roomId}&token=${a.token}`);
+  assert.equal(st.status, 200);
+  assert.equal(st.body.state.players[1].hand.every(x => x === -1), true);
+});
+
+test('人机完整对局与结算明细（含 SSE）', async () => {
+  const created = await post('/api/room/quick', { name: '测试牌友', rules: { aiThinkMs: 250, pointsPerFlower: 2 } });
+  assert.equal(created.state.phase, 'playing');
+  assert.equal(created.state.players.length, 4);
+
+  // SSE 订阅校验
+  const ctrl = new AbortController();
+  const ssePromise = fetch(`${BASE}/api/events?roomId=${created.roomId}&token=${created.token}`, { signal: ctrl.signal });
+  const sseRes = await ssePromise;
+  assert.equal(sseRes.status, 200);
+  const reader = sseRes.body.getReader();
+  const first = await reader.read();
+  assert.ok(new TextDecoder().decode(first.value).includes('event: state'));
+  ctrl.abort();
+
+  let state = created.state;
+  const deadline = Date.now() + 45000;
+  let guard = 0;
+  while (state.phase !== 'ended' && Date.now() < deadline && guard++ < 800) {
+    const a = state.myActions || {};
+    if (a.canPlay) {
+      if (a.canHuSelf) await post('/api/game/action', { roomId: created.roomId, token: created.token, action: 'hu', claimType: 'zimo' });
+      else if (a.canKong && a.canKong.length) await post('/api/game/action', { roomId: created.roomId, token: created.token, action: 'kong', claimType: a.canKong[0].type, tile: a.canKong[0].tile });
+      else await post('/api/game/action', { roomId: created.roomId, token: created.token, action: 'play', tile: a.playableTiles[0] });
+    } else if (a.canPass) {
+      if (a.canHu) await post('/api/game/action', { roomId: created.roomId, token: created.token, action: 'hu', claimType: 'hu' });
+      else await post('/api/game/action', { roomId: created.roomId, token: created.token, action: 'pass' });
+    } else {
+      await new Promise(r => setTimeout(r, 60));
+    }
+    const res = await get(`/api/state?roomId=${created.roomId}&token=${created.token}`);
+    assert.equal(res.status, 200);
+    state = res.body.state;
+  }
+  assert.equal(state.phase, 'ended', '对局应在超时前结束');
+  const s = state.settlement;
+  assert.ok(s);
+  if (s.type === 'hu') {
+    assert.ok(s.winTileName);
+    assert.ok(s.totalFlowers >= 1);
+    assert.ok(s.patterns.length >= 1);
+    assert.equal(s.winPoints, s.totalFlowers * s.pointsPerFlower);
+    assert.ok(Array.isArray(s.transfers));
+    console.log(`  [HTTP 结算] ${s.winnerName} ${s.winType === 'zimo' ? '自摸' : '点炮胡'} ${s.winTileName} · ${s.totalFlowers} 花 · ${s.winPoints} 分 · ${s.patterns.map(p => p.name).join('+')}`);
+  }
+  const next = await post('/api/room/next', { roomId: created.roomId, token: created.token });
+  assert.equal(next.state.roundNo, 2);
+  assert.equal(next.state.phase, 'playing');
+});

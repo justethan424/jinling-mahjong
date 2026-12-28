@@ -1,1 +1,96 @@
-Lyog55Sf5oiQIFBXQSAvIEFuZHJvaWQg5Zu+5qCH77yI5peg56ys5LiJ5pa55L6d6LWW77yJICovCmNvbnN0IGZzID0gcmVxdWlyZSgnbm9kZTpmcycpOwpjb25zdCBwYXRoID0gcmVxdWlyZSgnbm9kZTpwYXRoJyk7CmNvbnN0IHpsaWIgPSByZXF1aXJlKCdub2RlOnpsaWInKTsKCmZ1bmN0aW9uIGNyYzMyKGJ1ZikgewogIGxldCBjID0gMHhmZmZmZmZmZjsKICBmb3IgKGxldCBpID0gMDsgaSA8IGJ1Zi5sZW5ndGg7IGkrKykgewogICAgYyBePSBidWZbaV07CiAgICBmb3IgKGxldCBrID0gMDsgayA8IDg7IGsrKykgYyA9IChjID4+PiAxKSBeICgweGVkYjg4MzIwICYgLShjICYgMSkpOwogIH0KICByZXR1cm4gKGMgXiAweGZmZmZmZmZmKSA+Pj4gMDsKfQpmdW5jdGlvbiBjaHVuayh0eXBlLCBkYXRhKSB7CiAgY29uc3QgbGVuID0gQnVmZmVyLmFsbG9jKDQpOyBsZW4ud3JpdGVVSW50MzJCRShkYXRhLmxlbmd0aCk7CiAgY29uc3QgdCA9IEJ1ZmZlci5mcm9tKHR5cGUsICdhc2NpaScpOwogIGNvbnN0IGNyYyA9IEJ1ZmZlci5hbGxvYyg0KTsgY3JjLndyaXRlVUludDMyQkUoY3JjMzIoQnVmZmVyLmNvbmNhdChbdCwgZGF0YV0pKSk7CiAgcmV0dXJuIEJ1ZmZlci5jb25jYXQoW2xlbiwgdCwgZGF0YSwgY3JjXSk7Cn0KZnVuY3Rpb24gZW5jb2RlUE5HKHNpemUsIHJnYmEpIHsKICBjb25zdCBpaGRyID0gQnVmZmVyLmFsbG9jKDEzKTsKICBpaGRyLndyaXRlVUludDMyQkUoc2l6ZSwgMCk7IGloZHIud3JpdGVVSW50MzJCRShzaXplLCA0KTsKICBpaGRyWzhdID0gODsgaWhkcls5XSA9IDY7IGloZHJbMTBdID0gMDsgaWhkclsxMV0gPSAwOyBpaGRyWzEyXSA9IDA7CiAgY29uc3QgcmF3ID0gQnVmZmVyLmFsbG9jKChzaXplICogNCArIDEpICogc2l6ZSk7CiAgZm9yIChsZXQgeSA9IDA7IHkgPCBzaXplOyB5KyspIHsKICAgIHJhd1t5ICogKHNpemUgKiA0ICsgMSldID0gMDsKICAgIHJnYmEuY29weShyYXcsIHkgKiAoc2l6ZSAqIDQgKyAxKSArIDEsIHkgKiBzaXplICogNCwgKHkgKyAxKSAqIHNpemUgKiA0KTsKICB9CiAgcmV0dXJuIEJ1ZmZlci5jb25jYXQoWwogICAgQnVmZmVyLmZyb20oWzEzNywgODAsIDc4LCA3MSwgMTMsIDEwLCAyNiwgMTBdKSwKICAgIGNodW5rKCdJSERSJywgaWhkciksCiAgICBjaHVuaygnSURBVCcsIHpsaWIuZGVmbGF0ZVN5bmMocmF3LCB7IGxldmVsOiA5IH0pKSwKICAgIGNodW5rKCdJRU5EJywgQnVmZmVyLmFsbG9jKDApKSwKICBdKTsKfQpmdW5jdGlvbiByb3VuZGVkRGlzdCh4LCB5LCBjeCwgY3ksIGh3LCBoaCwgcikgewogIGNvbnN0IGR4ID0gTWF0aC5hYnMoeCAtIGN4KSAtIChodyAtIHIpOwogIGNvbnN0IGR5ID0gTWF0aC5hYnMoeSAtIGN5KSAtIChoaCAtIHIpOwogIHJldHVybiBNYXRoLmh5cG90KE1hdGgubWF4KGR4LCAwKSwgTWF0aC5tYXgoZHksIDApKSArIE1hdGgubWluKE1hdGgubWF4KGR4LCBkeSksIDApIC0gcjsKfQpmdW5jdGlvbiByZW5kZXIoc2l6ZSkgewogIGNvbnN0IGJ1ZiA9IEJ1ZmZlci5hbGxvYyhzaXplICogc2l6ZSAqIDQpOwogIGNvbnN0IHNldCA9ICh4LCB5LCByLCBnLCBiLCBhID0gMjU1KSA9PiB7CiAgICBjb25zdCBpID0gKHkgKiBzaXplICsgeCkgKiA0OwogICAgYnVmW2ldID0gcjsgYnVmW2kgKyAxXSA9IGc7IGJ1ZltpICsgMl0gPSBiOyBidWZbaSArIDNdID0gYTsKICB9OwogIGNvbnN0IGdvbGQgPSBbMjI2LCAxODUsIDEwNF07CiAgY29uc3QgdGlsZSA9IHsgeDogc2l6ZSAqIDAuMjMsIHk6IHNpemUgKiAwLjE1LCB3OiBzaXplICogMC41NCwgaDogc2l6ZSAqIDAuNzAgfTsKICBjb25zdCB0aWxlQ3ggPSB0aWxlLnggKyB0aWxlLncgLyAyLCB0aWxlQ3kgPSB0aWxlLnkgKyB0aWxlLmggLyAyOwogIGNvbnN0IGJhc2VIID0gc2l6ZSAqIDAuMDU1OwoKICBmb3IgKGxldCB5ID0gMDsgeSA8IHNpemU7IHkrKykgewogICAgZm9yIChsZXQgeCA9IDA7IHggPCBzaXplOyB4KyspIHsKICAgICAgLy8g6IOM5pmv5b6E5ZCR5riQ5Y+YCiAgICAgIGNvbnN0IGQgPSBNYXRoLmh5cG90KHggLSBzaXplIC8gMiwgeSAtIHNpemUgLyAyKSAvIChzaXplICogMC43Mik7CiAgICAgIGNvbnN0IGsgPSBNYXRoLm1pbigxLCBkKTsKICAgICAgbGV0IHIgPSBNYXRoLnJvdW5kKDMwIC0gMjIgKiBrKSwgZyA9IE1hdGgucm91bmQoMTEwIC0gODAgKiBrKSwgYiA9IE1hdGgucm91bmQoODYgLSA2MiAqIGspOwogICAgICAvLyDph5HoibLlpJbmoYYKICAgICAgY29uc3QgZnJhbWVEID0gcm91bmRlZERpc3QoeCwgeSwgc2l6ZSAvIDIsIHNpemUgLyAyLCBzaXplICogMC40NCwgc2l6ZSAqIDAuNDQsIHNpemUgKiAwLjExKTsKICAgICAgaWYgKGZyYW1lRCA8PSAwICYmIGZyYW1lRCA+IC1zaXplICogMC4wMjIpIHsgciA9IGdvbGRbMF07IGcgPSBnb2xkWzFdOyBiID0gZ29sZFsyXTsgfQogICAgICAvLyDpurvlsIbniYznu7/oibLlupXovrkKICAgICAgY29uc3QgYmFzZUQgPSByb3VuZGVkRGlzdCh4LCB5LCB0aWxlQ3gsIHRpbGUueSArIHRpbGUuaCArIGJhc2VIICogMC4yNSwgdGlsZS53IC8gMiwgdGlsZS5oIC8gMiArIGJhc2VIICogMC41LCBzaXplICogMC4wNSk7CiAgICAgIGlmIChiYXNlRCA8PSAwKSB7IHIgPSAyNjsgZyA9IDEzNTsgYiA9IDk1OyB9CiAgICAgIC8vIOixoeeJmeeZveeJjOmdogogICAgICBjb25zdCBmYWNlRCA9IHJvdW5kZWREaXN0KHgsIHksIHRpbGVDeCwgdGlsZUN5LCB0aWxlLncgLyAyLCB0aWxlLmggLyAyLCBzaXplICogMC4wNSk7CiAgICAgIGlmIChmYWNlRCA8PSAwKSB7CiAgICAgICAgY29uc3QgZ2xvc3MgPSBNYXRoLm1heCgwLCAxIC0gKHkgLSB0aWxlLnkpIC8gKHRpbGUuaCAqIDAuNDUpKTsKICAgICAgICByID0gTWF0aC5yb3VuZCgyNDggLSAxMCAqICgxIC0gZ2xvc3MpKTsKICAgICAgICBnID0gTWF0aC5yb3VuZCgyNDIgLSAxMiAqICgxIC0gZ2xvc3MpKTsKICAgICAgICBiID0gTWF0aC5yb3VuZCgyMjIgLSAxOCAqICgxIC0gZ2xvc3MpKTsKICAgICAgICBpZiAoZmFjZUQgPiAtc2l6ZSAqIDAuMDA4KSB7IHIgPSAxOTg7IGcgPSAxODA7IGIgPSAxNDI7IH0KICAgICAgICAvLyDnuqLoibLjgIzkuK3jgI3lrZcKICAgICAgICBjb25zdCBueCA9ICh4IC0gdGlsZS54KSAvIHRpbGUudywgbnkgPSAoeSAtIHRpbGUueSkgLyB0aWxlLmg7CiAgICAgICAgY29uc3QgaW5Cb3ggPSBueCA+IDAuMjMgJiYgbnggPCAwLjc3ICYmIG55ID4gMC4yNiAmJiBueSA8IDAuNTggJiYKICAgICAgICAgIChueCA8IDAuMzIgfHwgbnggPiAwLjY4IHx8IG55IDwgMC4zNCB8fCBueSA+IDAuNTApOwogICAgICAgIGNvbnN0IGluU3RlbSA9IG54ID4gMC40NiAmJiBueCA8IDAuNTQgJiYgbnkgPiAwLjE1ICYmIG55IDwgMC44ODsKICAgICAgICBpZiAoaW5Cb3ggfHwgaW5TdGVtKSB7IHIgPSAxODU7IGcgPSAzOTsgYiA9IDM1OyB9CiAgICAgIH0KICAgICAgc2V0KHgsIHksIHIsIGcsIGIpOwogICAgfQogIH0KICByZXR1cm4gZW5jb2RlUE5HKHNpemUsIGJ1Zik7Cn0KCmlmIChwcm9jZXNzLmFyZ3ZbMl0gJiYgcHJvY2Vzcy5hcmd2WzNdKSB7CiAgY29uc3Qgc2l6ZSA9IE51bWJlcihwcm9jZXNzLmFyZ3ZbMl0pOwogIGZzLndyaXRlRmlsZVN5bmMocHJvY2Vzcy5hcmd2WzNdLCByZW5kZXIoc2l6ZSkpOwogIGNvbnNvbGUubG9nKCd3cml0dGVuJywgcHJvY2Vzcy5hcmd2WzNdLCBzaXplKTsKfSBlbHNlIHsKICBjb25zdCBvdXREaXIgPSBwYXRoLmpvaW4oX19kaXJuYW1lLCAnLi4nLCAncHVibGljJyk7CiAgZm9yIChjb25zdCBzaXplIG9mIFsxOTIsIDUxMl0pIHsKICAgIGNvbnN0IGZpbGUgPSBwYXRoLmpvaW4ob3V0RGlyLCBgaWNvbi0ke3NpemV9LnBuZ2ApOwogICAgZnMud3JpdGVGaWxlU3luYyhmaWxlLCByZW5kZXIoc2l6ZSkpOwogICAgY29uc29sZS5sb2coJ3dyaXR0ZW4nLCBmaWxlLCBmcy5zdGF0U3luYyhmaWxlKS5zaXplLCAnYnl0ZXMnKTsKICB9Cn0K
+/* 生成 PWA / Android 图标（无第三方依赖） */
+const fs = require('node:fs');
+const path = require('node:path');
+const zlib = require('node:zlib');
+
+function crc32(buf) {
+  let c = 0xffffffff;
+  for (let i = 0; i < buf.length; i++) {
+    c ^= buf[i];
+    for (let k = 0; k < 8; k++) c = (c >>> 1) ^ (0xedb88320 & -(c & 1));
+  }
+  return (c ^ 0xffffffff) >>> 0;
+}
+function chunk(type, data) {
+  const len = Buffer.alloc(4); len.writeUInt32BE(data.length);
+  const t = Buffer.from(type, 'ascii');
+  const crc = Buffer.alloc(4); crc.writeUInt32BE(crc32(Buffer.concat([t, data])));
+  return Buffer.concat([len, t, data, crc]);
+}
+function encodePNG(size, rgba) {
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(size, 0); ihdr.writeUInt32BE(size, 4);
+  ihdr[8] = 8; ihdr[9] = 6; ihdr[10] = 0; ihdr[11] = 0; ihdr[12] = 0;
+  const raw = Buffer.alloc((size * 4 + 1) * size);
+  for (let y = 0; y < size; y++) {
+    raw[y * (size * 4 + 1)] = 0;
+    rgba.copy(raw, y * (size * 4 + 1) + 1, y * size * 4, (y + 1) * size * 4);
+  }
+  return Buffer.concat([
+    Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
+    chunk('IHDR', ihdr),
+    chunk('IDAT', zlib.deflateSync(raw, { level: 9 })),
+    chunk('IEND', Buffer.alloc(0)),
+  ]);
+}
+function roundedDist(x, y, cx, cy, hw, hh, r) {
+  const dx = Math.abs(x - cx) - (hw - r);
+  const dy = Math.abs(y - cy) - (hh - r);
+  return Math.hypot(Math.max(dx, 0), Math.max(dy, 0)) + Math.min(Math.max(dx, dy), 0) - r;
+}
+function render(size) {
+  const buf = Buffer.alloc(size * size * 4);
+  const set = (x, y, r, g, b, a = 255) => {
+    const i = (y * size + x) * 4;
+    buf[i] = r; buf[i + 1] = g; buf[i + 2] = b; buf[i + 3] = a;
+  };
+  const gold = [226, 185, 104];
+  const tile = { x: size * 0.23, y: size * 0.15, w: size * 0.54, h: size * 0.70 };
+  const tileCx = tile.x + tile.w / 2, tileCy = tile.y + tile.h / 2;
+  const baseH = size * 0.055;
+
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      // 背景径向渐变
+      const d = Math.hypot(x - size / 2, y - size / 2) / (size * 0.72);
+      const k = Math.min(1, d);
+      let r = Math.round(30 - 22 * k), g = Math.round(110 - 80 * k), b = Math.round(86 - 62 * k);
+      // 金色外框
+      const frameD = roundedDist(x, y, size / 2, size / 2, size * 0.44, size * 0.44, size * 0.11);
+      if (frameD <= 0 && frameD > -size * 0.022) { r = gold[0]; g = gold[1]; b = gold[2]; }
+      // 麻将牌绿色底边
+      const baseD = roundedDist(x, y, tileCx, tile.y + tile.h + baseH * 0.25, tile.w / 2, tile.h / 2 + baseH * 0.5, size * 0.05);
+      if (baseD <= 0) { r = 26; g = 135; b = 95; }
+      // 象牙白牌面
+      const faceD = roundedDist(x, y, tileCx, tileCy, tile.w / 2, tile.h / 2, size * 0.05);
+      if (faceD <= 0) {
+        const gloss = Math.max(0, 1 - (y - tile.y) / (tile.h * 0.45));
+        r = Math.round(248 - 10 * (1 - gloss));
+        g = Math.round(242 - 12 * (1 - gloss));
+        b = Math.round(222 - 18 * (1 - gloss));
+        if (faceD > -size * 0.008) { r = 198; g = 180; b = 142; }
+        // 红色「中」字
+        const nx = (x - tile.x) / tile.w, ny = (y - tile.y) / tile.h;
+        const inBox = nx > 0.23 && nx < 0.77 && ny > 0.26 && ny < 0.58 &&
+          (nx < 0.32 || nx > 0.68 || ny < 0.34 || ny > 0.50);
+        const inStem = nx > 0.46 && nx < 0.54 && ny > 0.15 && ny < 0.88;
+        if (inBox || inStem) { r = 185; g = 39; b = 35; }
+      }
+      set(x, y, r, g, b);
+    }
+  }
+  return encodePNG(size, buf);
+}
+
+if (process.argv[2] && process.argv[3]) {
+  const size = Number(process.argv[2]);
+  fs.writeFileSync(process.argv[3], render(size));
+  console.log('written', process.argv[3], size);
+} else {
+  const outDir = path.join(__dirname, '..', 'public');
+  for (const size of [192, 512]) {
+    const file = path.join(outDir, `icon-${size}.png`);
+    fs.writeFileSync(file, render(size));
+    console.log('written', file, fs.statSync(file).size, 'bytes');
+  }
+}

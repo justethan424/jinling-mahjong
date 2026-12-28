@@ -1,1 +1,15 @@
-ewogICJuYW1lIjogIumHkemZtem6u+WwhiDCtyDljZfkuqzpurvlsIYiLAogICJzaG9ydF9uYW1lIjogIumHkemZtem6u+WwhiIsCiAgImRlc2NyaXB0aW9uIjogIuWNl+S6rOm6u+WwhuaoquWxj+aLn+ecn+eJjOahjO+8jOaUr+aMgeS6uuacuuWvueaImOS4juWxgOWfn+e9keWlveWPi+iBlOacuiIsCiAgInN0YXJ0X3VybCI6ICIvIiwKICAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwKICAib3JpZW50YXRpb24iOiAibGFuZHNjYXBlIiwKICAiYmFja2dyb3VuZF9jb2xvciI6ICIjMGExNTFhIiwKICAidGhlbWVfY29sb3IiOiAiIzBmM2QyZSIsCiAgImljb25zIjogWwogICAgeyAic3JjIjogImljb24tMTkyLnBuZyIsICJzaXplcyI6ICIxOTJ4MTkyIiwgInR5cGUiOiAiaW1hZ2UvcG5nIiwgInB1cnBvc2UiOiAiYW55IG1hc2thYmxlIiB9LAogICAgeyAic3JjIjogImljb24tNTEyLnBuZyIsICJzaXplcyI6ICI1MTJ4NTEyIiwgInR5cGUiOiAiaW1hZ2UvcG5nIiwgInB1cnBvc2UiOiAiYW55IG1hc2thYmxlIiB9LAogICAgeyAic3JjIjogImljb24uc3ZnIiwgInNpemVzIjogImFueSIsICJ0eXBlIjogImltYWdlL3N2Zyt4bWwiIH0KICBdCn0K
+{
+  "name": "金陵麻将 · 南京麻将",
+  "short_name": "金陵麻将",
+  "description": "南京麻将横屏拟真牌桌，支持人机对战与局域网好友联机",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#0a151a",
+  "theme_color": "#0f3d2e",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

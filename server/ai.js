@@ -1,1 +1,84 @@
-Y29uc3QgUiA9IHJlcXVpcmUoJy4uL3NoYXJlZC9ydWxlcycpOwoKY29uc3Qgc2hhbnRlbkNhY2hlID0gbmV3IE1hcCgpOwpmdW5jdGlvbiBjYWNoZWRTaGFudGVuKGhhbmQsIG1lbGRzLCBydWxlcykgewogIGNvbnN0IGtleSA9IGhhbmQuam9pbignLCcpICsgJ3wnICsgbWVsZHMubGVuZ3RoICsgJ3wnICsgKHJ1bGVzLnBhaXIyNTggPyAxIDogMCkgKwogICAgKHJ1bGVzLm1pc3NpbmdTdWl0ID8gMSA6IDApICsgKHJ1bGVzLmFsbG93U2V2ZW5QYWlycyA/IDEgOiAwKTsKICBsZXQgdiA9IHNoYW50ZW5DYWNoZS5nZXQoa2V5KTsKICBpZiAodiA9PT0gdW5kZWZpbmVkKSB7CiAgICB2ID0gUi5zaGFudGVuKGhhbmQsIG1lbGRzLCBydWxlcyk7CiAgICBpZiAoc2hhbnRlbkNhY2hlLnNpemUgPiA0MDAwMCkgc2hhbnRlbkNhY2hlLmNsZWFyKCk7CiAgICBzaGFudGVuQ2FjaGUuc2V0KGtleSwgdik7CiAgfQogIHJldHVybiB2Owp9CgpmdW5jdGlvbiBhaUNob29zZURpc2NhcmQocGxheWVyLCByb29tKSB7CiAgY29uc3QgaGFuZCA9IHBsYXllci5oYW5kOwogIGNvbnN0IG1lbGRzID0gcGxheWVyLm1lbGRzOwogIGNvbnN0IHJ1bGVzID0gcm9vbS5ydWxlczsKICBpZiAoaGFuZC5sZW5ndGggPT09IDEpIHJldHVybiBoYW5kWzBdOwoKICBsZXQgYmVzdFRpbGUgPSBoYW5kWzBdOwogIGxldCBiZXN0U2NvcmUgPSAtSW5maW5pdHk7CiAgY29uc3Qgc2VlbiA9IG5ldyBTZXQoKTsKCiAgZm9yIChjb25zdCB0aWxlIG9mIGhhbmQpIHsKICAgIGlmIChzZWVuLmhhcyh0aWxlKSkgY29udGludWU7CiAgICBzZWVuLmFkZCh0aWxlKTsKICAgIGNvbnN0IHJlc3QgPSBoYW5kLnNsaWNlKCk7CiAgICByZXN0LnNwbGljZShyZXN0LmluZGV4T2YodGlsZSksIDEpOwogICAgY29uc3Qgc2ggPSBjYWNoZWRTaGFudGVuKHJlc3QsIG1lbGRzLCBydWxlcyk7CiAgICBjb25zdCBjb3VudHMgPSBSLmNvdW50c0Zyb20ocmVzdCk7CiAgICBsZXQgdXNlZnVsID0gMDsKICAgIGZvciAobGV0IHQgPSAwOyB0IDwgMzQ7IHQrKykgewogICAgICBpZiAoY291bnRzW3RdID49IDQpIGNvbnRpbnVlOwogICAgICBjb25zdCBzaDIgPSBjYWNoZWRTaGFudGVuKHJlc3QuY29uY2F0KFt0XSksIG1lbGRzLCBydWxlcyk7CiAgICAgIGlmIChzaDIgPCBzaCkgdXNlZnVsICs9IHNoMiA9PT0gLTEgPyAxNCA6IDQ7CiAgICAgIGVsc2UgaWYgKHNoMiA9PT0gc2gpIHVzZWZ1bCArPSAwLjQ7CiAgICB9CiAgICBjb25zdCBjZW50ZXJCb251cyA9IHRpbGUgPCAyNyA/IDAuNyAtIE1hdGguYWJzKCh0aWxlICUgOSkgLSA0KSAqIDAuMDkgOiAtMC4yOwogICAgY29uc3Qgc2NvcmUgPSAtc2ggKiAyNCArIHVzZWZ1bCArIGNlbnRlckJvbnVzOwogICAgaWYgKHNjb3JlID4gYmVzdFNjb3JlKSB7CiAgICAgIGJlc3RTY29yZSA9IHNjb3JlOwogICAgICBiZXN0VGlsZSA9IHRpbGU7CiAgICB9CiAgfQogIHJldHVybiBiZXN0VGlsZTsKfQoKZnVuY3Rpb24gYWlDaG9vc2VDbGFpbShwbGF5ZXIsIHBlbmRpbmcsIHJvb20pIHsKICBjb25zdCBvcHRpb24gPSBwZW5kaW5nLm9wdGlvbnMuZmluZChvID0+IG8uc2VhdCA9PT0gcGxheWVyLnNlYXQpOwogIGlmICghb3B0aW9uKSByZXR1cm4geyBhY3Rpb246ICdwYXNzJyB9OwogIGNvbnN0IGFjdGlvbnMgPSBvcHRpb24uYWN0aW9uczsKICBpZiAoYWN0aW9ucy5pbmNsdWRlcygnaHUnKSkgcmV0dXJuIHsgYWN0aW9uOiAnaHUnLCBjbGFpbVR5cGU6ICdodScgfTsKICBpZiAoYWN0aW9ucy5pbmNsdWRlcygna29uZycpKSB7CiAgICByZXR1cm4geyBhY3Rpb246ICdrb25nJywgY2xhaW1UeXBlOiAna29uZycsIHRpbGU6IHBlbmRpbmcudGlsZSB9OwogIH0KICBpZiAoYWN0aW9ucy5pbmNsdWRlcygncG9uZycpKSB7CiAgICBjb25zdCByZXN0ID0gcGxheWVyLmhhbmQuZmlsdGVyKHQgPT4gdCAhPT0gcGVuZGluZy50aWxlKTsKICAgIGNvbnN0IGJlZm9yZSA9IGNhY2hlZFNoYW50ZW4ocGxheWVyLmhhbmQuY29uY2F0KFtwZW5kaW5nLnRpbGVdKSwgcGxheWVyLm1lbGRzLCByb29tLnJ1bGVzKTsKICAgIGNvbnN0IGFmdGVyID0gY2FjaGVkU2hhbnRlbihyZXN0LCBwbGF5ZXIubWVsZHMuY29uY2F0KFt7IHR5cGU6ICdwb25nJywgdGlsZXM6IFtwZW5kaW5nLnRpbGUsIHBlbmRpbmcudGlsZSwgcGVuZGluZy50aWxlXSB9XSksIHJvb20ucnVsZXMpOwogICAgaWYgKGFmdGVyIDw9IGJlZm9yZSkgcmV0dXJuIHsgYWN0aW9uOiAncG9uZycsIGNsYWltVHlwZTogJ3BvbmcnLCB0aWxlOiBwZW5kaW5nLnRpbGUgfTsKICB9CiAgcmV0dXJuIHsgYWN0aW9uOiAncGFzcycgfTsKfQoKZnVuY3Rpb24gYWlDaG9vc2VTZWxmQWN0aW9uKHBsYXllciwgcm9vbSkgewogIC8vIOaRuOeJjOWQjuiHquaRuOS8mOWFiAogIGlmIChwbGF5ZXIuY2FuSHVTZWxmICYmIFIuZXZhbHVhdGVXaW4ocGxheWVyLmhhbmQsIHBsYXllci5tZWxkcywgcGxheWVyLmZsb3dlcnMsIHJvb20ucnVsZXMsCiAgICB7IHdpblR5cGU6ICd6aW1vJywgd2luVGlsZTogcGxheWVyLmRyYXduVGlsZSwga29uZ0RyYXc6IHBsYXllci5rb25nRHJhdywgbGFzdFRpbGU6IHJvb20ud2FsbC5sZW5ndGggPT09IDAgfSkpIHsKICAgIHJldHVybiB7IGFjdGlvbjogJ2h1JywgY2xhaW1UeXBlOiAnemltbycgfTsKICB9CiAgY29uc3QgY29uY2VhbGVkS29uZyA9IHBsYXllci5zZWxmQWN0aW9ucyAmJiBwbGF5ZXIuc2VsZkFjdGlvbnMuZmluZChhID0+IGEudHlwZSA9PT0gJ2NvbmNlYWxlZEtvbmcnKTsKICBpZiAoY29uY2VhbGVkS29uZykgewogICAgcmV0dXJuIHsgYWN0aW9uOiAna29uZycsIGNsYWltVHlwZTogJ2NvbmNlYWxlZEtvbmcnLCB0aWxlOiBjb25jZWFsZWRLb25nLnRpbGUgfTsKICB9CiAgY29uc3QgYWRkZWRLb25nID0gcGxheWVyLnNlbGZBY3Rpb25zICYmIHBsYXllci5zZWxmQWN0aW9ucy5maW5kKGEgPT4gYS50eXBlID09PSAnYWRkZWRLb25nJyk7CiAgaWYgKGFkZGVkS29uZykgewogICAgcmV0dXJuIHsgYWN0aW9uOiAna29uZycsIGNsYWltVHlwZTogJ2FkZGVkS29uZycsIHRpbGU6IGFkZGVkS29uZy50aWxlIH07CiAgfQogIHJldHVybiBudWxsOwp9Cgptb2R1bGUuZXhwb3J0cyA9IHsgYWlDaG9vc2VEaXNjYXJkLCBhaUNob29zZUNsYWltLCBhaUNob29zZVNlbGZBY3Rpb24gfTsK
+const R = require('../shared/rules');
+
+const shantenCache = new Map();
+function cachedShanten(hand, melds, rules) {
+  const key = hand.join(',') + '|' + melds.length + '|' + (rules.pair258 ? 1 : 0) +
+    (rules.missingSuit ? 1 : 0) + (rules.allowSevenPairs ? 1 : 0);
+  let v = shantenCache.get(key);
+  if (v === undefined) {
+    v = R.shanten(hand, melds, rules);
+    if (shantenCache.size > 40000) shantenCache.clear();
+    shantenCache.set(key, v);
+  }
+  return v;
+}
+
+function aiChooseDiscard(player, room) {
+  const hand = player.hand;
+  const melds = player.melds;
+  const rules = room.rules;
+  if (hand.length === 1) return hand[0];
+
+  let bestTile = hand[0];
+  let bestScore = -Infinity;
+  const seen = new Set();
+
+  for (const tile of hand) {
+    if (seen.has(tile)) continue;
+    seen.add(tile);
+    const rest = hand.slice();
+    rest.splice(rest.indexOf(tile), 1);
+    const sh = cachedShanten(rest, melds, rules);
+    const counts = R.countsFrom(rest);
+    let useful = 0;
+    for (let t = 0; t < 34; t++) {
+      if (counts[t] >= 4) continue;
+      const sh2 = cachedShanten(rest.concat([t]), melds, rules);
+      if (sh2 < sh) useful += sh2 === -1 ? 14 : 4;
+      else if (sh2 === sh) useful += 0.4;
+    }
+    const centerBonus = tile < 27 ? 0.7 - Math.abs((tile % 9) - 4) * 0.09 : -0.2;
+    const score = -sh * 24 + useful + centerBonus;
+    if (score > bestScore) {
+      bestScore = score;
+      bestTile = tile;
+    }
+  }
+  return bestTile;
+}
+
+function aiChooseClaim(player, pending, room) {
+  const option = pending.options.find(o => o.seat === player.seat);
+  if (!option) return { action: 'pass' };
+  const actions = option.actions;
+  if (actions.includes('hu')) return { action: 'hu', claimType: 'hu' };
+  if (actions.includes('kong')) {
+    return { action: 'kong', claimType: 'kong', tile: pending.tile };
+  }
+  if (actions.includes('pong')) {
+    const rest = player.hand.filter(t => t !== pending.tile);
+    const before = cachedShanten(player.hand.concat([pending.tile]), player.melds, room.rules);
+    const after = cachedShanten(rest, player.melds.concat([{ type: 'pong', tiles: [pending.tile, pending.tile, pending.tile] }]), room.rules);
+    if (after <= before) return { action: 'pong', claimType: 'pong', tile: pending.tile };
+  }
+  return { action: 'pass' };
+}
+
+function aiChooseSelfAction(player, room) {
+  // 摸牌后自摸优先
+  if (player.canHuSelf && R.evaluateWin(player.hand, player.melds, player.flowers, room.rules,
+    { winType: 'zimo', winTile: player.drawnTile, kongDraw: player.kongDraw, lastTile: room.wall.length === 0 })) {
+    return { action: 'hu', claimType: 'zimo' };
+  }
+  const concealedKong = player.selfActions && player.selfActions.find(a => a.type === 'concealedKong');
+  if (concealedKong) {
+    return { action: 'kong', claimType: 'concealedKong', tile: concealedKong.tile };
+  }
+  const addedKong = player.selfActions && player.selfActions.find(a => a.type === 'addedKong');
+  if (addedKong) {
+    return { action: 'kong', claimType: 'addedKong', tile: addedKong.tile };
+  }
+  return null;
+}
+
+module.exports = { aiChooseDiscard, aiChooseClaim, aiChooseSelfAction };

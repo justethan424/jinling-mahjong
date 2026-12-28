@@ -1,1 +1,29 @@
-Lyog5ZCM5q2l5YmN56uv6LWE5rqQ5bm25p6E5bu6IEFuZHJvaWQgRGVidWcgQVBLICovCmNvbnN0IHsgc3Bhd25TeW5jIH0gPSByZXF1aXJlKCdub2RlOmNoaWxkX3Byb2Nlc3MnKTsKY29uc3QgZnMgPSByZXF1aXJlKCdub2RlOmZzJyk7CmNvbnN0IHBhdGggPSByZXF1aXJlKCdub2RlOnBhdGgnKTsKCmNvbnN0IHJvb3QgPSBwYXRoLmpvaW4oX19kaXJuYW1lLCAnLi4nKTsKY29uc3QgYW5kcm9pZERpciA9IHBhdGguam9pbihyb290LCAnYW5kcm9pZCcpOwppZiAoIWZzLmV4aXN0c1N5bmMoYW5kcm9pZERpcikpIHsKICBjb25zb2xlLmVycm9yKCfmnKrmib7liLAgYW5kcm9pZCDlt6XnqIvvvIzor7flhYjov5DooYw6IG5weCBjYXAgYWRkIGFuZHJvaWQnKTsKICBwcm9jZXNzLmV4aXQoMSk7Cn0KCmZ1bmN0aW9uIHJ1bihjbWQsIGFyZ3MsIGN3ZCkgewogIGNvbnNvbGUubG9nKCc+JywgY21kLCBhcmdzLmpvaW4oJyAnKSk7CiAgY29uc3QgciA9IHNwYXduU3luYyhjbWQsIGFyZ3MsIHsgY3dkLCBzdGRpbzogJ2luaGVyaXQnLCBzaGVsbDogcHJvY2Vzcy5wbGF0Zm9ybSA9PT0gJ3dpbjMyJyB9KTsKICBpZiAoci5zdGF0dXMgIT09IDApIHByb2Nlc3MuZXhpdChyLnN0YXR1cyB8fCAxKTsKfQoKcnVuKCducHgnLCBbJ2NhcCcsICdzeW5jJywgJ2FuZHJvaWQnXSwgcm9vdCk7CmNvbnN0IGdyYWRsZXcgPSBwYXRoLmpvaW4oYW5kcm9pZERpciwgcHJvY2Vzcy5wbGF0Zm9ybSA9PT0gJ3dpbjMyJyA/ICdncmFkbGV3LmJhdCcgOiAnZ3JhZGxldycpOwpydW4oZ3JhZGxldywgWydhc3NlbWJsZURlYnVnJ10sIGFuZHJvaWREaXIpOwoKY29uc3QgYXBrID0gcGF0aC5qb2luKGFuZHJvaWREaXIsICdhcHAnLCAnYnVpbGQnLCAnb3V0cHV0cycsICdhcGsnLCAnZGVidWcnLCAnYXBwLWRlYnVnLmFwaycpOwppZiAoZnMuZXhpc3RzU3luYyhhcGspKSB7CiAgY29uc29sZS5sb2coJ1xuQVBLIOaehOW7uuaIkOWKn++8micgKyBhcGspOwp9IGVsc2UgewogIGNvbnNvbGUuZXJyb3IoJ+acquaJvuWIsCBBUEsg6L6T5Ye6Jyk7CiAgcHJvY2Vzcy5leGl0KDEpOwp9Cg==
+/* 同步前端资源并构建 Android Debug APK */
+const { spawnSync } = require('node:child_process');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const root = path.join(__dirname, '..');
+const androidDir = path.join(root, 'android');
+if (!fs.existsSync(androidDir)) {
+  console.error('未找到 android 工程，请先运行: npx cap add android');
+  process.exit(1);
+}
+
+function run(cmd, args, cwd) {
+  console.log('>', cmd, args.join(' '));
+  const r = spawnSync(cmd, args, { cwd, stdio: 'inherit', shell: process.platform === 'win32' });
+  if (r.status !== 0) process.exit(r.status || 1);
+}
+
+run('npx', ['cap', 'sync', 'android'], root);
+const gradlew = path.join(androidDir, process.platform === 'win32' ? 'gradlew.bat' : 'gradlew');
+run(gradlew, ['assembleDebug'], androidDir);
+
+const apk = path.join(androidDir, 'app', 'build', 'outputs', 'apk', 'debug', 'app-debug.apk');
+if (fs.existsSync(apk)) {
+  console.log('\nAPK 构建成功：' + apk);
+} else {
+  console.error('未找到 APK 输出');
+  process.exit(1);
+}

@@ -1,1 +1,117 @@
-Y29uc3QgdGVzdCA9IHJlcXVpcmUoJ25vZGU6dGVzdCcpOwpjb25zdCBhc3NlcnQgPSByZXF1aXJlKCdub2RlOmFzc2VydC9zdHJpY3QnKTsKY29uc3QgRyA9IHJlcXVpcmUoJy4uL3NlcnZlci9nYW1lJyk7CmNvbnN0IEFJID0gcmVxdWlyZSgnLi4vc2VydmVyL2FpJyk7CgpmdW5jdGlvbiBjYXJkQ291bnQocm9vbSkgewogIGxldCBuID0gcm9vbS53YWxsLmxlbmd0aCArIHJvb20uZGVhZFdhbGwubGVuZ3RoOwogIGZvciAoY29uc3QgcCBvZiByb29tLnBsYXllcnMpIHsKICAgIG4gKz0gcC5oYW5kLmxlbmd0aCArIHAuZmxvd2Vycy5sZW5ndGggKyBwLmRpc2NhcmRzLmxlbmd0aDsKICAgIG4gKz0gcC5tZWxkcy5yZWR1Y2UoKHMsIG0pID0+IHMgKyBtLnRpbGVzLmxlbmd0aCwgMCk7CiAgfQogIHJldHVybiBuOwp9CgpmdW5jdGlvbiBkZWNpZGUocm9vbSwgc2VhdCkgewogIGNvbnN0IHAgPSByb29tLnBsYXllcnNbc2VhdF07CiAgaWYgKHJvb20uc3RhdGUgPT09ICdjbGFpbScpIHsKICAgIGNvbnN0IG9wdCA9IHJvb20ucGVuZGluZy5vcHRpb25zLmZpbmQobyA9PiBvLnNlYXQgPT09IHNlYXQpOwogICAgcmV0dXJuIG9wdCA/IEFJLmFpQ2hvb3NlQ2xhaW0ocCwgcm9vbS5wZW5kaW5nLCByb29tKSA6IG51bGw7CiAgfQogIGlmIChyb29tLnN0YXRlID09PSAnZGlzY2FyZCcgJiYgcm9vbS50dXJuID09PSBzZWF0KSB7CiAgICByZXR1cm4gQUkuYWlDaG9vc2VTZWxmQWN0aW9uKHAsIHJvb20pIHx8IHsgYWN0aW9uOiAncGxheScsIHRpbGU6IEFJLmFpQ2hvb3NlRGlzY2FyZChwLCByb29tKSB9OwogIH0KICByZXR1cm4gbnVsbDsKfQoKZnVuY3Rpb24gcnVuT25lUm91bmQocm9vbSkgewogIEcuc3RhcnRHYW1lKHJvb20pOwogIGxldCBzdGVwcyA9IDA7CiAgd2hpbGUgKHJvb20ucGhhc2UgPT09ICdwbGF5aW5nJyAmJiBzdGVwcyA8IDEyMDApIHsKICAgIGNsZWFyVGltZW91dChyb29tLmFpVGltZXIpOwogICAgcm9vbS5haVRpbWVyID0gbnVsbDsKICAgIGxldCBhY3RlZCA9IGZhbHNlOwogICAgZm9yIChsZXQgcyA9IDA7IHMgPCA0OyBzKyspIHsKICAgICAgY29uc3QgcGF5bG9hZCA9IGRlY2lkZShyb29tLCBzKTsKICAgICAgaWYgKCFwYXlsb2FkKSBjb250aW51ZTsKICAgICAgRy5hcHBseUFjdGlvbihyb29tLCBzLCBwYXlsb2FkKTsKICAgICAgYWN0ZWQgPSB0cnVlOwogICAgICBicmVhazsKICAgIH0KICAgIGlmICghYWN0ZWQpIHRocm93IG5ldyBFcnJvcign54q25oCB5py65Y2h5q2777yaJyArIHJvb20uc3RhdGUgKyAnIHR1cm49JyArIHJvb20udHVybik7CiAgICBzdGVwcysrOwogIH0KICBjbGVhclRpbWVvdXQocm9vbS5haVRpbWVyKTsKICByZXR1cm4gc3RlcHM7Cn0KCnRlc3QoJ+aIv+mXtOWIm+W7uuOAgeWKoOWFpeS4jui6q+S7vemalOemuycsICgpID0+IHsKICBjb25zdCByID0gRy5jcmVhdGVSb29tKCfmtYvor5XmiL8nLCB7IHBvaW50c1BlckZsb3dlcjogMyB9LCAzKTsKICBhc3NlcnQuZXF1YWwoci5yb29tLnBsYXllcnMubGVuZ3RoLCA0KTsKICBhc3NlcnQuZXF1YWwoci5yb29tLnBsYXllcnMuZmlsdGVyKHAgPT4gcC5pc0FJKS5sZW5ndGgsIDMpOwogIGNvbnN0IGogPSBHLmpvaW5Sb29tKHIucm9vbUlkLCAn5LqM5Y+3546p5a62Jyk7CiAgYXNzZXJ0LmVxdWFsKGouc2VhdCwgMSk7CiAgYXNzZXJ0LmVxdWFsKHIucm9vbS5wbGF5ZXJzWzFdLmlzQUksIGZhbHNlKTsKICBhc3NlcnQudGhyb3dzKCgpID0+IEcuam9pblJvb20oci5yb29tSWQsICd4JywgJ2JhZC10b2tlbicpLCAv6Lqr5Lu95qCh6aqM5aSx6LSlLyk7CiAgRy5zdGFydEdhbWUoci5yb29tKTsKICBjb25zdCBzdGF0ZSA9IEcuZ2V0VmlzaWJsZVN0YXRlKHIucm9vbSwgai5zZWF0KTsKICBhc3NlcnQuZXF1YWwoc3RhdGUucGxheWVyc1swXS5oYW5kLmV2ZXJ5KHQgPT4gdCA9PT0gLTEpLCB0cnVlKTsKICBhc3NlcnQuZXF1YWwoc3RhdGUucGxheWVyc1sxXS5oYW5kLmxlbmd0aCA+IDAsIHRydWUpOwogIEcuZGVzdHJveVJvb20oci5yb29tSWQpOwp9KTsKCnRlc3QoJ+WkmuasoeW8gOWxgOa0l+eJjOe7k+aenOS4jeWQjOS4lOavj+atpeeJjOaVsOWuiOaBkicsICgpID0+IHsKICBjb25zdCByID0gRy5jcmVhdGVSb29tKCfpmo/mnLrmgKfmtYvor5UnLCB7IGFpVGhpbmtNczogMTAwMDAwIH0sIDMpOwogIGNvbnN0IGZpcnN0SGFuZHMgPSBuZXcgU2V0KCk7CiAgZm9yIChsZXQgaSA9IDA7IGkgPCA1OyBpKyspIHsKICAgIHIucm9vbS5waGFzZSA9ICd3YWl0aW5nJzsKICAgIEcuc3RhcnRHYW1lKHIucm9vbSk7CiAgICBjbGVhclRpbWVvdXQoci5yb29tLmFpVGltZXIpOwogICAgYXNzZXJ0LmVxdWFsKGNhcmRDb3VudChyLnJvb20pLCAxNDQsICflvIDlsYDmgLvniYzmlbDlupTkuLogMTQ0Jyk7CiAgICBmaXJzdEhhbmRzLmFkZChyLnJvb20ucGxheWVyc1swXS5oYW5kLmpvaW4oJywnKSk7CiAgICBhc3NlcnQuZXF1YWwoci5yb29tLnBsYXllcnNbci5yb29tLmRlYWxlcl0uaGFuZC5sZW5ndGgsIDE0KTsKICAgIGFzc2VydC5lcXVhbChyLnJvb20ucGxheWVyc1soci5yb29tLmRlYWxlciArIDEpICUgNF0uaGFuZC5sZW5ndGgsIDEzKTsKICB9CiAgYXNzZXJ0Lm9rKGZpcnN0SGFuZHMuc2l6ZSA+PSA0LCAn5rSX54mM5bqU5YW35aSH6ZqP5py65oCnJyk7CiAgRy5kZXN0cm95Um9vbShyLnJvb21JZCk7Cn0pOwoKdGVzdCgn5a6M5pW05a+55bGA5Y+v5q2j5bi457uT5p2f5bm255Sf5oiQ57uT566X5piO57uGJywgKCkgPT4gewogIGNvbnN0IHIgPSBHLmNyZWF0ZVJvb20oJ+WujOaVtOWvueWxgCcsIHsgYWlUaGlua01zOiAxMDAwMDAgfSwgMyk7CiAgY29uc3Qgc3RlcHMgPSBydW5PbmVSb3VuZChyLnJvb20pOwogIGFzc2VydC5vayhzdGVwcyA+IDEwLCAn5bqU5a6M5oiQ5aSa6L2u5Ye654mMJyk7CiAgYXNzZXJ0LmVxdWFsKHIucm9vbS5waGFzZSwgJ2VuZGVkJyk7CiAgYXNzZXJ0LmVxdWFsKGNhcmRDb3VudChyLnJvb20pLCAxNDQsICfnu5PmnZ/ml7bmgLvniYzmlbDlupTlrojmgZInKTsKICBjb25zdCBzID0gci5yb29tLnNldHRsZW1lbnQ7CiAgYXNzZXJ0Lm9rKHMpOwogIGFzc2VydC5vayhzLnR5cGUgPT09ICdodScgfHwgcy50eXBlID09PSAnZHJhdycpOwogIGlmIChzLnR5cGUgPT09ICdodScpIHsKICAgIGFzc2VydC5vayhzLndpblRpbGUgPj0gMCAmJiBzLndpblRpbGUgPCAzNCk7CiAgICBhc3NlcnQub2socy53aW5UaWxlTmFtZSAmJiBzLndpblRpbGVOYW1lLmxlbmd0aCA+IDApOwogICAgYXNzZXJ0Lm9rKEFycmF5LmlzQXJyYXkocy5wYXR0ZXJucykgJiYgcy5wYXR0ZXJucy5sZW5ndGggPiAwKTsKICAgIGFzc2VydC5vayhzLnRvdGFsRmxvd2VycyA+PSAxKTsKICAgIGFzc2VydC5lcXVhbChzLndpblBvaW50cywgcy50b3RhbEZsb3dlcnMgKiBzLnBvaW50c1BlckZsb3dlcik7CiAgICBhc3NlcnQub2soQXJyYXkuaXNBcnJheShzLnRyYW5zZmVycykpOwogICAgYXNzZXJ0LmVxdWFsKHMuc2NvcmVzLnJlZHVjZSgoYSwgYikgPT4gYSArIGIsIDApLCAwLCAn5oC75YiG5ZKM5bqU5Li6IDAnKTsKICAgIGNvbnNvbGUubG9nKGAgIFvlr7nlsYDmoLfkvotdICR7c3RlcHN9IOatpe+8jCR7cy53aW5uZXJOYW1lfSAke3Mud2luVHlwZSA9PT0gJ3ppbW8nID8gJ+iHquaRuCcgOiAn54K554Ku6IOhJ30gJHtzLndpblRpbGVOYW1lfe+8jCR7cy50b3RhbEZsb3dlcnN9IOiKse+8jOeVquWei++8miR7cy5wYXR0ZXJucy5tYXAocCA9PiBwLm5hbWUpLmpvaW4oJysnKX1gKTsKICB9CiAgRy5kZXN0cm95Um9vbShyLnJvb21JZCk7Cn0pOwoKdGVzdCgn5aSa6KeE5YiZ57uE5ZCI6L+e57utIDYg5bGA5peg5Y2h5q27JywgKCkgPT4gewogIGNvbnN0IGNvbmZpZ3MgPSBbCiAgICB7fSwKICAgIHsgbWlzc2luZ1N1aXQ6IHRydWUsIHBhaXIyNTg6IHRydWUgfSwKICAgIHsgYWxsb3dTZXZlblBhaXJzOiB0cnVlLCBwYWlyMjU4OiB0cnVlLCBwb2ludHNQZXJGbG93ZXI6IDQgfSwKICAgIHsgYWxsb3dLb25nOiBmYWxzZSwgZmxvd2VyU2V0Qm9udXM6IGZhbHNlIH0sCiAgXTsKICBmb3IgKGNvbnN0IGNmZyBvZiBjb25maWdzKSB7CiAgICBjb25zdCByID0gRy5jcmVhdGVSb29tKCfop4TliJnnu4TlkIgnLCBPYmplY3QuYXNzaWduKHsgYWlUaGlua01zOiAxMDAwMDAgfSwgY2ZnKSwgMyk7CiAgICBmb3IgKGxldCBpID0gMDsgaSA8IDI7IGkrKykgewogICAgICBydW5PbmVSb3VuZChyLnJvb20pOwogICAgICBhc3NlcnQuZXF1YWwoci5yb29tLnBoYXNlLCAnZW5kZWQnKTsKICAgICAgYXNzZXJ0LmVxdWFsKGNhcmRDb3VudChyLnJvb20pLCAxNDQsIEpTT04uc3RyaW5naWZ5KGNmZykgKyAnIOeJjOaVsOWuiOaBkicpOwogICAgfQogICAgRy5kZXN0cm95Um9vbShyLnJvb21JZCk7CiAgfQp9KTsK
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const G = require('../server/game');
+const AI = require('../server/ai');
+
+function cardCount(room) {
+  let n = room.wall.length + room.deadWall.length;
+  for (const p of room.players) {
+    n += p.hand.length + p.flowers.length + p.discards.length;
+    n += p.melds.reduce((s, m) => s + m.tiles.length, 0);
+  }
+  return n;
+}
+
+function decide(room, seat) {
+  const p = room.players[seat];
+  if (room.state === 'claim') {
+    const opt = room.pending.options.find(o => o.seat === seat);
+    return opt ? AI.aiChooseClaim(p, room.pending, room) : null;
+  }
+  if (room.state === 'discard' && room.turn === seat) {
+    return AI.aiChooseSelfAction(p, room) || { action: 'play', tile: AI.aiChooseDiscard(p, room) };
+  }
+  return null;
+}
+
+function runOneRound(room) {
+  G.startGame(room);
+  let steps = 0;
+  while (room.phase === 'playing' && steps < 1200) {
+    clearTimeout(room.aiTimer);
+    room.aiTimer = null;
+    let acted = false;
+    for (let s = 0; s < 4; s++) {
+      const payload = decide(room, s);
+      if (!payload) continue;
+      G.applyAction(room, s, payload);
+      acted = true;
+      break;
+    }
+    if (!acted) throw new Error('状态机卡死：' + room.state + ' turn=' + room.turn);
+    steps++;
+  }
+  clearTimeout(room.aiTimer);
+  return steps;
+}
+
+test('房间创建、加入与身份隔离', () => {
+  const r = G.createRoom('测试房', { pointsPerFlower: 3 }, 3);
+  assert.equal(r.room.players.length, 4);
+  assert.equal(r.room.players.filter(p => p.isAI).length, 3);
+  const j = G.joinRoom(r.roomId, '二号玩家');
+  assert.equal(j.seat, 1);
+  assert.equal(r.room.players[1].isAI, false);
+  assert.throws(() => G.joinRoom(r.roomId, 'x', 'bad-token'), /身份校验失败/);
+  G.startGame(r.room);
+  const state = G.getVisibleState(r.room, j.seat);
+  assert.equal(state.players[0].hand.every(t => t === -1), true);
+  assert.equal(state.players[1].hand.length > 0, true);
+  G.destroyRoom(r.roomId);
+});
+
+test('多次开局洗牌结果不同且每步牌数守恒', () => {
+  const r = G.createRoom('随机性测试', { aiThinkMs: 100000 }, 3);
+  const firstHands = new Set();
+  for (let i = 0; i < 5; i++) {
+    r.room.phase = 'waiting';
+    G.startGame(r.room);
+    clearTimeout(r.room.aiTimer);
+    assert.equal(cardCount(r.room), 144, '开局总牌数应为 144');
+    firstHands.add(r.room.players[0].hand.join(','));
+    assert.equal(r.room.players[r.room.dealer].hand.length, 14);
+    assert.equal(r.room.players[(r.room.dealer + 1) % 4].hand.length, 13);
+  }
+  assert.ok(firstHands.size >= 4, '洗牌应具备随机性');
+  G.destroyRoom(r.roomId);
+});
+
+test('完整对局可正常结束并生成结算明细', () => {
+  const r = G.createRoom('完整对局', { aiThinkMs: 100000 }, 3);
+  const steps = runOneRound(r.room);
+  assert.ok(steps > 10, '应完成多轮出牌');
+  assert.equal(r.room.phase, 'ended');
+  assert.equal(cardCount(r.room), 144, '结束时总牌数应守恒');
+  const s = r.room.settlement;
+  assert.ok(s);
+  assert.ok(s.type === 'hu' || s.type === 'draw');
+  if (s.type === 'hu') {
+    assert.ok(s.winTile >= 0 && s.winTile < 34);
+    assert.ok(s.winTileName && s.winTileName.length > 0);
+    assert.ok(Array.isArray(s.patterns) && s.patterns.length > 0);
+    assert.ok(s.totalFlowers >= 1);
+    assert.equal(s.winPoints, s.totalFlowers * s.pointsPerFlower);
+    assert.ok(Array.isArray(s.transfers));
+    assert.equal(s.scores.reduce((a, b) => a + b, 0), 0, '总分和应为 0');
+    console.log(`  [对局样例] ${steps} 步，${s.winnerName} ${s.winType === 'zimo' ? '自摸' : '点炮胡'} ${s.winTileName}，${s.totalFlowers} 花，番型：${s.patterns.map(p => p.name).join('+')}`);
+  }
+  G.destroyRoom(r.roomId);
+});
+
+test('多规则组合连续 6 局无卡死', () => {
+  const configs = [
+    {},
+    { missingSuit: true, pair258: true },
+    { allowSevenPairs: true, pair258: true, pointsPerFlower: 4 },
+    { allowKong: false, flowerSetBonus: false },
+  ];
+  for (const cfg of configs) {
+    const r = G.createRoom('规则组合', Object.assign({ aiThinkMs: 100000 }, cfg), 3);
+    for (let i = 0; i < 2; i++) {
+      runOneRound(r.room);
+      assert.equal(r.room.phase, 'ended');
+      assert.equal(cardCount(r.room), 144, JSON.stringify(cfg) + ' 牌数守恒');
+    }
+    G.destroyRoom(r.roomId);
+  }
+});

@@ -1,1 +1,95 @@
-Y29uc3QgdGVzdCA9IHJlcXVpcmUoJ25vZGU6dGVzdCcpOwpjb25zdCBhc3NlcnQgPSByZXF1aXJlKCdub2RlOmFzc2VydC9zdHJpY3QnKTsKY29uc3QgY3J5cHRvID0gcmVxdWlyZSgnbm9kZTpjcnlwdG8nKTsKY29uc3QgUiA9IHJlcXVpcmUoJy4uL3NoYXJlZC9ydWxlcycpOwoKdGVzdCgn54mM5bqT5YWxIDE0NCDlvKDvvIzmma7pgJrniYzlkIQgNCDlvKDjgIHoirHniYzlkIQgMSDlvKAnLCAoKSA9PiB7CiAgY29uc3QgZGVjayA9IFIuY3JlYXRlRGVjaygpOwogIGFzc2VydC5lcXVhbChkZWNrLmxlbmd0aCwgMTQ0KTsKICBjb25zdCBjb3VudHMgPSBSLmNvdW50c0Zyb20oZGVjay5tYXAoZCA9PiBkLnRpbGUpKTsKICBmb3IgKGxldCB0ID0gMDsgdCA8IDM0OyB0KyspIGFzc2VydC5lcXVhbChjb3VudHNbdF0sIDQsICd0aWxlICcgKyB0KTsKICBmb3IgKGxldCB0ID0gMzQ7IHQgPCA0MjsgdCsrKSBhc3NlcnQuZXF1YWwoZGVjay5maWx0ZXIoZCA9PiBkLnRpbGUgPT09IHQpLmxlbmd0aCwgMSk7Cn0pOwoKdGVzdCgn5rSX54mM5L+d5oyB54mM5byg5a6M5pW05LiU5L6d6LWW6ZqP5py65rqQJywgKCkgPT4gewogIGNvbnN0IGRlY2sgPSBSLmNyZWF0ZURlY2soKTsKICBjb25zdCBzMSA9IFIuc2h1ZmZsZShkZWNrLCAobikgPT4gY3J5cHRvLnJhbmRvbUludChuKSkubWFwKGQgPT4gZC50aWxlKS5qb2luKCcsJyk7CiAgY29uc3QgczIgPSBSLnNodWZmbGUoZGVjaywgKG4pID0+IGNyeXB0by5yYW5kb21JbnQobikpLm1hcChkID0+IGQudGlsZSkuam9pbignLCcpOwogIGFzc2VydC5ub3RFcXVhbChzMSwgczIpOwogIGFzc2VydC5lcXVhbChSLnNodWZmbGUoZGVjaywgKG4pID0+IG4gLSAxKS5sZW5ndGgsIDE0NCk7CiAgYXNzZXJ0LmRlZXBFcXVhbCgKICAgIFIuc2h1ZmZsZShkZWNrLCAoKSA9PiAwKS5tYXAoZCA9PiBkLnRpbGUpLnNvcnQoKGEsIGIpID0+IGEgLSBiKSwKICAgIGRlY2subWFwKGQgPT4gZC50aWxlKS5zb3J0KChhLCBiKSA9PiBhIC0gYikKICApOwp9KTsKCnRlc3QoJ+WfuuacrOiDoeeJjO+8mjQg6Z2i5a2QICsgMSDlsIYnLCAoKSA9PiB7CiAgY29uc3QgaGFuZCA9IFswLCAxLCAyLCAzLCA0LCA1LCA5LCAxMCwgMTEsIDE4LCAxOSwgMjAsIDI3LCAyN107CiAgYXNzZXJ0LmVxdWFsKFIuY2FuSHUoaGFuZCwgW10pLCB0cnVlKTsKICBhc3NlcnQuZXF1YWwoUi5jYW5IdShoYW5kLnNsaWNlKDAsIDEzKSwgW10pLCBmYWxzZSk7Cn0pOwoKdGVzdCgn5LiD5a+56IOh54mM5LiO5byA5YWzJywgKCkgPT4gewogIGNvbnN0IGhhbmQgPSBbMCwgMCwgMiwgMiwgOSwgOSwgMTEsIDExLCAxOCwgMTgsIDI3LCAyNywgMzEsIDMxXTsKICBhc3NlcnQuZXF1YWwoUi5jYW5IdShoYW5kLCBbXSwgeyBhbGxvd1NldmVuUGFpcnM6IHRydWUgfSksIHRydWUpOwogIGFzc2VydC5lcXVhbChSLmNhbkh1KGhhbmQsIFtdLCB7IGFsbG93U2V2ZW5QYWlyczogZmFsc2UgfSksIGZhbHNlKTsKfSk7Cgp0ZXN0KCfnvLrkuIDpl6jkuI4gMjU4IOWwhuW8gOWFs+eUn+aViCcsICgpID0+IHsKICAvLyDkuIcgKyDnrZIgKyDmnaEgKyDkuJzkuJzvvJrkuInpl6jkv7HlhagKICBjb25zdCBoYW5kID0gWzAsIDEsIDIsIDksIDEwLCAxMSwgMTgsIDE5LCAyMCwgMjcsIDI3LCAzMSwgMzEsIDMxXTsKICBhc3NlcnQuZXF1YWwoUi5jYW5IdShoYW5kLCBbXSksIHRydWUpOwogIGFzc2VydC5lcXVhbChSLmNhbkh1KGhhbmQsIFtdLCB7IG1pc3NpbmdTdWl0OiB0cnVlIH0pLCBmYWxzZSk7CgogIC8vIDI1OCDlsIbvvJrlsIbniYzkuLogMSDkuIfvvIjkuozkuIfvvInml7bpgJrov4fvvIzlsIbniYzkuLogMyDkuIfvvIjlm5vkuIfvvInml7bkuI3pgJrov4cKICBjb25zdCBvazI1OCA9IFswLCAxLCAyLCAzLCA0LCA1LCA5LCAxMCwgMTEsIDE4LCAxOSwgMjAsIDAsIDBdOwogIGFzc2VydC5lcXVhbChSLmNhbkh1KG9rMjU4LCBbXSwgeyBwYWlyMjU4OiB0cnVlIH0pLCBmYWxzZSk7IC8vIOWwhuWPquiDvemAiSAz5LiHLzAg5oiWIDA/IDA95LiA5LiH5LiN5pivMjU4CiAgY29uc3QgZ29vZDI1OCA9IFsxLCAxLCAzLCA0LCA1LCA5LCAxMCwgMTEsIDE4LCAxOSwgMjAsIDI3LCAyNywgMjddOwogIGFzc2VydC5lcXVhbChSLmNhbkh1KGdvb2QyNTgsIFtdLCB7fSksIHRydWUpOwp9KTsKCnRlc3QoJ+WQrOeJjOiuoeeulycsICgpID0+IHsKICBjb25zdCBoYW5kID0gWzAsIDEsIDIsIDMsIDQsIDUsIDksIDEwLCAxMSwgMTgsIDE5LCAyMCwgMjddOwogIGFzc2VydC5kZWVwRXF1YWwoUi5nZXRXYWl0cyhoYW5kLCBbXSksIFsyN10pOwp9KTsKCnRlc3QoJ+eVquWei+iKseaVsO+8mua4heS4gOiJsiArIOeisOeisOiDoSArIOiKseeJjCArIOiHquaRuCcsICgpID0+IHsKICAvLyDlm5vnu4TliLvlrZAgKyDlsIbvvIzlhajkuLrkuIcgKyAyIOW8oOiKseeJjO+8jOiHquaRuAogIGNvbnN0IGhhbmQgPSBbMCwgMCwgMCwgMiwgMiwgMiwgNCwgNCwgNCwgNiwgNiwgNiwgOCwgOF07CiAgY29uc3QgbWVsZHMgPSBbXTsKICBjb25zdCBkZXRhaWwgPSBSLmV2YWx1YXRlV2luKGhhbmQsIG1lbGRzLCBbMzQsIDM4XSwgUi5ERUZBVUxUX1JVTEVTLCB7IHdpblR5cGU6ICd6aW1vJywgd2luVGlsZTogOCB9KTsKICBhc3NlcnQub2soZGV0YWlsKTsKICBjb25zdCBuYW1lcyA9IGRldGFpbC5wYXR0ZXJucy5tYXAocCA9PiBwLm5hbWUpOwogIGFzc2VydC5vayhuYW1lcy5pbmNsdWRlcygn5riF5LiA6ImyJykpOwogIGFzc2VydC5vayhuYW1lcy5pbmNsdWRlcygn56Kw56Kw6IOhJykpOwogIGFzc2VydC5vayhuYW1lcy5pbmNsdWRlcygn6Ieq5pG4JykpOwogIGFzc2VydC5lcXVhbChkZXRhaWwuZmxvd2VyQ291bnQsIDIpOwogIC8vIOW6lTEgKyDoh6rmkbgxICsg6Zeo5riFMSArIOeisOeisOiDoTIgKyDmuIXkuIDoibI0ICsgMuiKsSA9IDExCiAgYXNzZXJ0LmVxdWFsKGRldGFpbC50b3RhbEZsb3dlcnMsIDExKTsKICBhc3NlcnQuZXF1YWwoZGV0YWlsLnRvdGFsUG9pbnRzLCAyMik7Cn0pOwoKdGVzdCgn5Ymv6Zyy5a+86Ie06Zeo5riF5LiN5oiQ56uLJywgKCkgPT4gewogIGNvbnN0IGhhbmQgPSBbOSwgMTAsIDExLCAxOCwgMTksIDIwLCAzMSwgMzEsIDMxLCAzMywgMzNdOwogIGNvbnN0IG1lbGRzID0gW3sgdHlwZTogJ3BvbmcnLCB0aWxlczogWzAsIDAsIDBdLCBmcm9tOiAxIH1dOwogIGNvbnN0IGRldGFpbCA9IFIuZXZhbHVhdGVXaW4oaGFuZC5jb25jYXQoWzBdKSwgbWVsZHMsIFtdLCBSLkRFRkFVTFRfUlVMRVMsIHsgd2luVHlwZTogJ2ZhbmdwYW8nLCB3aW5UaWxlOiAwIH0pOwogIC8vIOazqOaEj++8muS4iumdouaJi+eJjOWQq+mineWkliAwIOS8muegtOWdj+W8oOaVsO+8jOaUueeUqOS4peagvCAxMSDlvKDmiYvniYwgKyAxIOWJr+mcsgogIGFzc2VydC5lcXVhbChkZXRhaWwsIG51bGwpOwogIGNvbnN0IHN0cmljdEhhbmQgPSBbOSwgMTAsIDExLCAxOCwgMTksIDIwLCAzMSwgMzEsIDMxLCAzMywgMzNdOwogIGNvbnN0IG9rID0gUi5ldmFsdWF0ZVdpbihzdHJpY3RIYW5kLCBtZWxkcywgW10sIFIuREVGQVVMVF9SVUxFUywgeyB3aW5UeXBlOiAnZmFuZ3BhbycsIHdpblRpbGU6IDMzIH0pOwogIGFzc2VydC5vayhvayk7CiAgYXNzZXJ0LmVxdWFsKG9rLnBhdHRlcm5zLnNvbWUocCA9PiBwLm5hbWUgPT09ICfpl6jmuIUnKSwgZmFsc2UpOwp9KTsKCnRlc3QoJ+WQkeWQrOaVsO+8muiDoeeJjOS4uiAtMe+8jOWQrOeJjOS4uiAwJywgKCkgPT4gewogIGNvbnN0IGNvbXBsZXRlID0gWzAsIDEsIDIsIDMsIDQsIDUsIDksIDEwLCAxMSwgMTgsIDE5LCAyMCwgMjcsIDI3XTsKICBhc3NlcnQuZXF1YWwoUi5zaGFudGVuKGNvbXBsZXRlLCBbXSksIC0xKTsKICBjb25zdCB0ZW5wYWkgPSBbMCwgMSwgMiwgMywgNCwgNSwgOSwgMTAsIDExLCAxOCwgMTksIDIwLCAyN107CiAgYXNzZXJ0LmVxdWFsKFIuc2hhbnRlbih0ZW5wYWksIFtdKSwgMCk7Cn0pOwoKdGVzdCgn54mM5ZCN5pig5bCEJywgKCkgPT4gewogIGFzc2VydC5lcXVhbChSLnRpbGVOYW1lKDApLCAn5LiA5LiHJyk7CiAgYXNzZXJ0LmVxdWFsKFIudGlsZU5hbWUoMjcpLCAn5LicJyk7CiAgYXNzZXJ0LmVxdWFsKFIudGlsZU5hbWUoMzQpLCAn5pil6IqxJyk7Cn0pOwo=
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const crypto = require('node:crypto');
+const R = require('../shared/rules');
+
+test('牌库共 144 张，普通牌各 4 张、花牌各 1 张', () => {
+  const deck = R.createDeck();
+  assert.equal(deck.length, 144);
+  const counts = R.countsFrom(deck.map(d => d.tile));
+  for (let t = 0; t < 34; t++) assert.equal(counts[t], 4, 'tile ' + t);
+  for (let t = 34; t < 42; t++) assert.equal(deck.filter(d => d.tile === t).length, 1);
+});
+
+test('洗牌保持牌张完整且依赖随机源', () => {
+  const deck = R.createDeck();
+  const s1 = R.shuffle(deck, (n) => crypto.randomInt(n)).map(d => d.tile).join(',');
+  const s2 = R.shuffle(deck, (n) => crypto.randomInt(n)).map(d => d.tile).join(',');
+  assert.notEqual(s1, s2);
+  assert.equal(R.shuffle(deck, (n) => n - 1).length, 144);
+  assert.deepEqual(
+    R.shuffle(deck, () => 0).map(d => d.tile).sort((a, b) => a - b),
+    deck.map(d => d.tile).sort((a, b) => a - b)
+  );
+});
+
+test('基本胡牌：4 面子 + 1 将', () => {
+  const hand = [0, 1, 2, 3, 4, 5, 9, 10, 11, 18, 19, 20, 27, 27];
+  assert.equal(R.canHu(hand, []), true);
+  assert.equal(R.canHu(hand.slice(0, 13), []), false);
+});
+
+test('七对胡牌与开关', () => {
+  const hand = [0, 0, 2, 2, 9, 9, 11, 11, 18, 18, 27, 27, 31, 31];
+  assert.equal(R.canHu(hand, [], { allowSevenPairs: true }), true);
+  assert.equal(R.canHu(hand, [], { allowSevenPairs: false }), false);
+});
+
+test('缺一门与 258 将开关生效', () => {
+  // 万 + 筒 + 条 + 东东：三门俱全
+  const hand = [0, 1, 2, 9, 10, 11, 18, 19, 20, 27, 27, 31, 31, 31];
+  assert.equal(R.canHu(hand, []), true);
+  assert.equal(R.canHu(hand, [], { missingSuit: true }), false);
+
+  // 258 将：将牌为 1 万（二万）时通过，将牌为 3 万（四万）时不通过
+  const ok258 = [0, 1, 2, 3, 4, 5, 9, 10, 11, 18, 19, 20, 0, 0];
+  assert.equal(R.canHu(ok258, [], { pair258: true }), false); // 将只能选 3万/0 或 0? 0=一万不是258
+  const good258 = [1, 1, 3, 4, 5, 9, 10, 11, 18, 19, 20, 27, 27, 27];
+  assert.equal(R.canHu(good258, [], {}), true);
+});
+
+test('听牌计算', () => {
+  const hand = [0, 1, 2, 3, 4, 5, 9, 10, 11, 18, 19, 20, 27];
+  assert.deepEqual(R.getWaits(hand, []), [27]);
+});
+
+test('番型花数：清一色 + 碰碰胡 + 花牌 + 自摸', () => {
+  // 四组刻子 + 将，全为万 + 2 张花牌，自摸
+  const hand = [0, 0, 0, 2, 2, 2, 4, 4, 4, 6, 6, 6, 8, 8];
+  const melds = [];
+  const detail = R.evaluateWin(hand, melds, [34, 38], R.DEFAULT_RULES, { winType: 'zimo', winTile: 8 });
+  assert.ok(detail);
+  const names = detail.patterns.map(p => p.name);
+  assert.ok(names.includes('清一色'));
+  assert.ok(names.includes('碰碰胡'));
+  assert.ok(names.includes('自摸'));
+  assert.equal(detail.flowerCount, 2);
+  // 底1 + 自摸1 + 门清1 + 碰碰胡2 + 清一色4 + 2花 = 11
+  assert.equal(detail.totalFlowers, 11);
+  assert.equal(detail.totalPoints, 22);
+});
+
+test('副露导致门清不成立', () => {
+  const hand = [9, 10, 11, 18, 19, 20, 31, 31, 31, 33, 33];
+  const melds = [{ type: 'pong', tiles: [0, 0, 0], from: 1 }];
+  const detail = R.evaluateWin(hand.concat([0]), melds, [], R.DEFAULT_RULES, { winType: 'fangpao', winTile: 0 });
+  // 注意：上面手牌含额外 0 会破坏张数，改用严格 11 张手牌 + 1 副露
+  assert.equal(detail, null);
+  const strictHand = [9, 10, 11, 18, 19, 20, 31, 31, 31, 33, 33];
+  const ok = R.evaluateWin(strictHand, melds, [], R.DEFAULT_RULES, { winType: 'fangpao', winTile: 33 });
+  assert.ok(ok);
+  assert.equal(ok.patterns.some(p => p.name === '门清'), false);
+});
+
+test('向听数：胡牌为 -1，听牌为 0', () => {
+  const complete = [0, 1, 2, 3, 4, 5, 9, 10, 11, 18, 19, 20, 27, 27];
+  assert.equal(R.shanten(complete, []), -1);
+  const tenpai = [0, 1, 2, 3, 4, 5, 9, 10, 11, 18, 19, 20, 27];
+  assert.equal(R.shanten(tenpai, []), 0);
+});
+
+test('牌名映射', () => {
+  assert.equal(R.tileName(0), '一万');
+  assert.equal(R.tileName(27), '东');
+  assert.equal(R.tileName(34), '春花');
+});

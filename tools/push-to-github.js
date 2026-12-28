@@ -1,1 +1,169 @@
-IyEvdXNyL2Jpbi9lbnYgbm9kZQovKioKICog6YCa6L+HIEdpdEh1YiBSRVNUIEFQSe+8iGFwaS5naXRodWIuY29t77yJ5Yib5bu65LuT5bqT5bm25o6o6YCB5b2T5YmN5bey5o+Q5Lqk55qE5paH5Lu244CCCiAqIOeUqOS6jiBnaXRodWIuY29tOjQ0MyDooqvnvZHnu5zku6PnkIbpmLvmlq3jgIHkvYYgYXBpLmdpdGh1Yi5jb20g5Y+v6L6+55qE546v5aKD44CCCiAqCiAqIOeUqOazle+8mgogKiAgIEdJVEhVQl9UT0tFTj1naHBfeHh4IG5vZGUgdG9vbHMvcHVzaC10by1naXRodWIuanMgWy0tcmVwbyBqaW5saW5nLW1haGpvbmddIFstLXByaXZhdGVdIFstLWRyeS1ydW5dCiAqLwpjb25zdCBmcyA9IHJlcXVpcmUoJ25vZGU6ZnMnKTsKY29uc3QgcGF0aCA9IHJlcXVpcmUoJ25vZGU6cGF0aCcpOwpjb25zdCBvcyA9IHJlcXVpcmUoJ25vZGU6b3MnKTsKY29uc3QgeyBzcGF3blN5bmMgfSA9IHJlcXVpcmUoJ25vZGU6Y2hpbGRfcHJvY2VzcycpOwoKY29uc3QgUk9PVCA9IHBhdGguam9pbihfX2Rpcm5hbWUsICcuLicpOwpjb25zdCBBUEkgPSAnaHR0cHM6Ly9hcGkuZ2l0aHViLmNvbSc7CmNvbnN0IFRNUCA9IGZzLm1rZHRlbXBTeW5jKHBhdGguam9pbihvcy50bXBkaXIoKSwgJ25qLW1qLWdoLScpKTsKCmNvbnN0IGFyZ3YgPSBwcm9jZXNzLmFyZ3Yuc2xpY2UoMik7CmNvbnN0IG9wdCA9IChuYW1lLCBkZWYpID0+IHsKICBjb25zdCBpID0gYXJndi5pbmRleE9mKCctLScgKyBuYW1lKTsKICByZXR1cm4gaSA+PSAwICYmIGFyZ3ZbaSArIDFdID8gYXJndltpICsgMV0gOiBkZWY7Cn07CmNvbnN0IFJFUE9fTkFNRSA9IG9wdCgncmVwbycsICdqaW5saW5nLW1haGpvbmcnKTsKY29uc3QgUFJJVkFURSA9IGFyZ3YuaW5jbHVkZXMoJy0tcHJpdmF0ZScpOwpjb25zdCBEUllfUlVOID0gYXJndi5pbmNsdWRlcygnLS1kcnktcnVuJyk7CmNvbnN0IFRPS0VOID0gcHJvY2Vzcy5lbnYuR0lUSFVCX1RPS0VOIHx8IChhcmd2LmZpbmQoYSA9PiBhLnN0YXJ0c1dpdGgoJy0tdG9rZW49JykpIHx8ICcnKS5zbGljZSg4KTsKCmZ1bmN0aW9uIGN1cmwobWV0aG9kLCBlbmRwb2ludCwgYm9keSkgewogIGNvbnN0IG91dCA9IHBhdGguam9pbihUTVAsICdyZXNwLmpzb24nKTsKICBjb25zdCBlbnYgPSB7CiAgICBQQVRIOiBwcm9jZXNzLmVudi5QQVRILAogICAgSFRUUF9QUk9YWTogcHJvY2Vzcy5lbnYuSFRUUF9QUk9YWSB8fCAnJywKICAgIEhUVFBTX1BST1hZOiBwcm9jZXNzLmVudi5IVFRQU19QUk9YWSB8fCAnJywKICAgIGh0dHBfcHJveHk6IHByb2Nlc3MuZW52Lmh0dHBfcHJveHkgfHwgJycsCiAgICBodHRwc19wcm94eTogcHJvY2Vzcy5lbnYuaHR0cHNfcHJveHkgfHwgJycsCiAgICBOT19QUk9YWTogcHJvY2Vzcy5lbnYuTk9fUFJPWFkgfHwgJycsCiAgICBTWVNURU1ST09UOiBwcm9jZXNzLmVudi5TWVNURU1ST09UIHx8ICcnLAogICAgVEVNUDogcHJvY2Vzcy5lbnYuVEVNUCB8fCBUTVAsCiAgICBUTVA6IHByb2Nlc3MuZW52LlRNUCB8fCBUTVAsCiAgfTsKICBjb25zdCBhcmdzID0gWyctc1MnLCAnLW0nLCAnNjAnLCAnLVgnLCBtZXRob2QsICctbycsIG91dCwgJy13JywgJyV7aHR0cF9jb2RlfScsCiAgICAnLUgnLCAnQWNjZXB0OiBhcHBsaWNhdGlvbi92bmQuZ2l0aHViK2pzb24nLAogICAgJy1IJywgJ1gtR2l0SHViLUFwaS1WZXJzaW9uOiAyMDIyLTExLTI4JywKICAgICctSCcsICdBdXRob3JpemF0aW9uOiBCZWFyZXIgJyArIFRPS0VOXTsKICBpZiAoYm9keSAhPT0gdW5kZWZpbmVkKSB7CiAgICBhcmdzLnB1c2goJy1IJywgJ0NvbnRlbnQtVHlwZTogYXBwbGljYXRpb24vanNvbicsICctLWRhdGEtYmluYXJ5JywgJ0AnICsgd3JpdGVCb2R5KGJvZHkpKTsKICB9CiAgYXJncy5wdXNoKEFQSSArIGVuZHBvaW50KTsKICBjb25zdCByID0gc3Bhd25TeW5jKCdjdXJsJywgYXJncywgeyBjd2Q6IFJPT1QsIGVudiwgZW5jb2Rpbmc6ICd1dGY4JywgbWF4QnVmZmVyOiA0ICogMTAyNCAqIDEwMjQgfSk7CiAgaWYgKHIuZXJyb3IpIHRocm93IHIuZXJyb3I7CiAgY29uc3QgY29kZSA9IE51bWJlcigoci5zdGRvdXQgfHwgJycpLnRyaW0oKSkgfHwgMDsKICBsZXQgZGF0YSA9IG51bGw7CiAgdHJ5IHsgZGF0YSA9IEpTT04ucGFyc2UoZnMucmVhZEZpbGVTeW5jKG91dCwgJ3V0ZjgnKSk7IH0gY2F0Y2ggKGUpIHt9CiAgcmV0dXJuIHsgY29kZSwgZGF0YSwgc3RkZXJyOiByLnN0ZGVyciB8fCAnJyB9Owp9CgpmdW5jdGlvbiB3cml0ZUJvZHkob2JqKSB7CiAgY29uc3QgZiA9IHBhdGguam9pbihUTVAsICdib2R5Lmpzb24nKTsKICBmcy53cml0ZUZpbGVTeW5jKGYsIEpTT04uc3RyaW5naWZ5KG9iaikpOwogIHJldHVybiBmOwp9CgpmdW5jdGlvbiBtdXN0KHJlcywgbGFiZWwsIGFsbG93ZWQgPSBbMjAwLCAyMDEsIDIwMiwgMjA0LCA0MDksIDQyMl0pIHsKICBpZiAoIWFsbG93ZWQuaW5jbHVkZXMocmVzLmNvZGUpKSB7CiAgICB0aHJvdyBuZXcgRXJyb3IoYCR7bGFiZWx9IOWksei0pSBIVFRQICR7cmVzLmNvZGV9OiAke3Jlcy5kYXRhICYmIHJlcy5kYXRhLm1lc3NhZ2UgPyByZXMuZGF0YS5tZXNzYWdlIDogcmVzLnN0ZGVycn1gKTsKICB9CiAgcmV0dXJuIHJlcy5kYXRhOwp9CgpmdW5jdGlvbiBnaXQoYXJncykgewogIGNvbnN0IHIgPSBzcGF3blN5bmMoJ2dpdCcsIGFyZ3MsIHsgY3dkOiBST09ULCBlbmNvZGluZzogJ3V0ZjgnLCBtYXhCdWZmZXI6IDggKiAxMDI0ICogMTAyNCB9KTsKICBpZiAoci5zdGF0dXMgIT09IDApIHRocm93IG5ldyBFcnJvcihgZ2l0ICR7YXJncy5qb2luKCcgJyl9IOWksei0pTogJHtyLnN0ZGVycn1gKTsKICByZXR1cm4gci5zdGRvdXQudHJpbSgpOwp9CgpmdW5jdGlvbiBjb2xsZWN0RmlsZXMoKSB7CiAgY29uc3QgbGluZXMgPSBnaXQoWydscy1maWxlcycsICctcyddKS5zcGxpdCgvXHI/XG4vKS5maWx0ZXIoQm9vbGVhbik7CiAgcmV0dXJuIGxpbmVzLm1hcChsaW5lID0+IHsKICAgIGNvbnN0IG0gPSBsaW5lLm1hdGNoKC9eKFxkezZ9KSAoWzAtOWEtZl17NDB9KSAoXGQrKVx0KC4rKSQvKTsKICAgIGlmICghbSkgdGhyb3cgbmV3IEVycm9yKCfml6Dms5Xop6PmnpAgZ2l0IGxzLWZpbGVzIOihjDogJyArIGxpbmUpOwogICAgcmV0dXJuIHsgbW9kZTogbVsxXSA9PT0gJzEwMDc1NScgPyAnMTAwNzU1JyA6ICcxMDA2NDQnLCBwYXRoOiBtWzRdIH07CiAgfSk7Cn0KCmFzeW5jIGZ1bmN0aW9uIG1haW4oKSB7CiAgaWYgKCFUT0tFTikgewogICAgY29uc29sZS5lcnJvcign57y65bCRIEdJVEhVQl9UT0tFTu+8iOmcgCByZXBvICsgd29ya2Zsb3cg5p2D6ZmQ77yJJyk7CiAgICBwcm9jZXNzLmV4aXQoMSk7CiAgfQogIGNvbnN0IGZpbGVzID0gY29sbGVjdEZpbGVzKCk7CiAgY29uc3QgdG90YWxCeXRlcyA9IGZpbGVzLnJlZHVjZSgocywgZikgPT4gcyArIGZzLnN0YXRTeW5jKHBhdGguam9pbihST09ULCBmLnBhdGgpKS5zaXplLCAwKTsKICBjb25zb2xlLmxvZyhg5b6F5o+Q5LqkICR7ZmlsZXMubGVuZ3RofSDkuKrmlofku7bvvIzlhbEgJHsodG90YWxCeXRlcyAvIDEwMjQpLnRvRml4ZWQoMSl9IEtCYCk7CiAgaWYgKERSWV9SVU4pIHsgY29uc29sZS5sb2coJ2RyeS1ydW46IOi3s+i/h+e9kee7nOivt+axgicpOyByZXR1cm47IH0KCiAgY29uc3QgbWUgPSBtdXN0KGN1cmwoJ0dFVCcsICcvdXNlcicpLCAn6aqM6K+BIFRva2VuJyk7CiAgY29uc3Qgb3duZXIgPSBtZS5sb2dpbjsKICBjb25zb2xlLmxvZygnR2l0SHViIOi0puWPtzonLCBvd25lcik7CgogIGNvbnN0IGNyZWF0ZWQgPSBtdXN0KGN1cmwoJ1BPU1QnLCAnL3VzZXIvcmVwb3MnLCB7CiAgICBuYW1lOiBSRVBPX05BTUUsCiAgICBwcml2YXRlOiBQUklWQVRFLAogICAgZGVzY3JpcHRpb246ICfph5HpmbXpurvlsIYgwrcg5Y2X5Lqs6bq75bCG5qiq5bGP5omL5py6IEFQUO+8iEFuZHJvaWQgQVBLIOiHquWKqOaehOW7uu+8iScsCiAgICBhdXRvX2luaXQ6IGZhbHNlLAogIH0pLCAn5Yib5bu65LuT5bqTJywgWzIwMSwgNDIyXSk7CiAgY29uc3QgcmVwb0V4aXN0cyA9ICFjcmVhdGVkIHx8ICFjcmVhdGVkLmZ1bGxfbmFtZTsKICBjb25zdCBzbHVnID0gY3JlYXRlZCAmJiBjcmVhdGVkLmZ1bGxfbmFtZSA/IGNyZWF0ZWQuZnVsbF9uYW1lIDogYCR7b3duZXJ9LyR7UkVQT19OQU1FfWA7CiAgY29uc29sZS5sb2cocmVwb0V4aXN0cyA/ICfku5PlupPlt7LlrZjlnKjvvIzkvb/nlKg6JyA6ICfku5PlupPlt7LliJvlu7o6Jywgc2x1Zyk7CgogIGxldCBiYXNlU2hhID0gbnVsbDsKICBjb25zdCBoZWFkUmVmID0gY3VybCgnR0VUJywgYC9yZXBvcy8ke3NsdWd9L2dpdC9yZWZzL2hlYWRzL21haW5gKTsKICBpZiAoaGVhZFJlZi5jb2RlID09PSAyMDAgJiYgaGVhZFJlZi5kYXRhICYmIGhlYWRSZWYuZGF0YS5vYmplY3QpIGJhc2VTaGEgPSBoZWFkUmVmLmRhdGEub2JqZWN0LnNoYTsKICBpZiAoIWJhc2VTaGEpIHsKICAgIC8vIOepuuS7k+W6k+aXoOazleebtOaOpeiwg+eUqCBUcmVlcyBBUEnvvIzlhYjnlKggQ29udGVudHMgQVBJIOW7uueri+mmluS4quaPkOS6pOS4jiBtYWluIOWIhuaUrwogICAgY29uc3QgcmVhZG1lUGF0aCA9IHBhdGguam9pbihST09ULCAnUkVBRE1FLm1kJyk7CiAgICBjb25zdCBpbml0Q29udGVudCA9IGZzLmV4aXN0c1N5bmMocmVhZG1lUGF0aCkgPyBmcy5yZWFkRmlsZVN5bmMocmVhZG1lUGF0aCkgOiBCdWZmZXIuZnJvbSgnIyBqaW5saW5nLW1haGpvbmdcbicpOwogICAgY29uc29sZS5sb2coJ+WIneWni+WMluepuuS7k+W6k++8iOWIm+W7uummluS4quaPkOS6pO+8ieKApicpOwogICAgY29uc3QgaW5pdCA9IG11c3QoY3VybCgnUFVUJywgYC9yZXBvcy8ke3NsdWd9L2NvbnRlbnRzL1JFQURNRS5tZGAsIHsKICAgICAgbWVzc2FnZTogJ2Nob3JlOiDliJ3lp4vljJbku5PlupMnLAogICAgICBjb250ZW50OiBpbml0Q29udGVudC50b1N0cmluZygnYmFzZTY0JyksCiAgICAgIGJyYW5jaDogJ21haW4nLAogICAgfSksICfliJ3lp4vljJYgUkVBRE1FJywgWzIwMCwgMjAxXSk7CiAgICBiYXNlU2hhID0gaW5pdC5jb21taXQuc2hhOwogIH0KICBjb25zdCBiYXNlQ29tbWl0ID0gbXVzdChjdXJsKCdHRVQnLCBgL3JlcG9zLyR7c2x1Z30vZ2l0L2NvbW1pdHMvJHtiYXNlU2hhfWApLCAn6K+75Y+W5Z+656GA5o+Q5LqkJywgWzIwMF0pOwoKICBjb25zdCB0cmVlID0gZmlsZXMubWFwKGYgPT4gewogICAgY29uc3QgYnVmID0gZnMucmVhZEZpbGVTeW5jKHBhdGguam9pbihST09ULCBmLnBhdGgpKTsKICAgIHJldHVybiB7IHBhdGg6IGYucGF0aCwgbW9kZTogZi5tb2RlLCB0eXBlOiAnYmxvYicsIGNvbnRlbnQ6IGJ1Zi50b1N0cmluZygnYmFzZTY0JykgfTsKICB9KTsKICBjb25zb2xlLmxvZygn5Yib5bu6IEdpdCBUcmVl4oCmJyk7CiAgY29uc3QgdHJlZVJlcyA9IG11c3QoY3VybCgnUE9TVCcsIGAvcmVwb3MvJHtzbHVnfS9naXQvdHJlZXNgLCB7CiAgICBiYXNlX3RyZWU6IGJhc2VDb21taXQudHJlZS5zaGEsCiAgICB0cmVlLAogIH0pLCAn5Yib5bu6IFRyZWUnLCBbMjAxXSk7CiAgY29uc3QgY29tbWl0ID0gbXVzdChjdXJsKCdQT1NUJywgYC9yZXBvcy8ke3NsdWd9L2dpdC9jb21taXRzYCwgewogICAgbWVzc2FnZTogJ2ZlYXQ6IOmHkemZtem6u+WwhuaoquWxj+aJi+acuiBBUFAgKyBBbmRyb2lkIEFQSyDmnoTlu7rlt6XkvZzmtYEnLAogICAgdHJlZTogdHJlZVJlcy5zaGEsCiAgICBwYXJlbnRzOiBbYmFzZVNoYV0sCiAgfSksICfliJvlu7ogQ29tbWl0JywgWzIwMV0pOwoKICBjb25zdCByZWZSZXMgPSBjdXJsKCdQQVRDSCcsIGAvcmVwb3MvJHtzbHVnfS9naXQvcmVmcy9oZWFkcy9tYWluYCwgeyBzaGE6IGNvbW1pdC5zaGEsIGZvcmNlOiB0cnVlIH0pOwogIGlmIChyZWZSZXMuY29kZSA9PT0gNDA0KSB7CiAgICBtdXN0KGN1cmwoJ1BPU1QnLCBgL3JlcG9zLyR7c2x1Z30vZ2l0L3JlZnNgLCB7IHJlZjogJ3JlZnMvaGVhZHMvbWFpbicsIHNoYTogY29tbWl0LnNoYSB9KSwgJ+WIm+W7uiBtYWluIOWIhuaUrycsIFsyMDFdKTsKICB9IGVsc2UgewogICAgbXVzdChyZWZSZXMsICfmm7TmlrAgbWFpbiDliIbmlK8nLCBbMjAwXSk7CiAgfQogIGNvbnNvbGUubG9nKCfmjqjpgIHlrozmiJDvvIxjb21taXQ6JywgY29tbWl0LnNoYS5zbGljZSgwLCA3KSk7CgogIGNvbnN0IHJ1bnMgPSBtdXN0KGN1cmwoJ0dFVCcsIGAvcmVwb3MvJHtzbHVnfS9hY3Rpb25zL3J1bnM/cGVyX3BhZ2U9M2ApLCAn5p+l6K+iIEFjdGlvbnMnKTsKICBjb25zdCBsaXN0ID0gKHJ1bnMgJiYgcnVucy53b3JrZmxvd19ydW5zKSB8fCBbXTsKICBjb25zb2xlLmxvZygnQWN0aW9ucyDop6blj5Hmg4XlhrU6Jyk7CiAgZm9yIChjb25zdCBydW4gb2YgbGlzdCkgewogICAgY29uc29sZS5sb2coYCAgIyR7cnVuLnJ1bl9udW1iZXJ9ICR7cnVuLm5hbWV9IOKAlCAke3J1bi5zdGF0dXN9IC8gJHtydW4uY29uY2x1c2lvbiB8fCAn6L+b6KGM5LitJ30g4oCUICR7cnVuLmh0bWxfdXJsfWApOwogIH0KICBpZiAoIWxpc3QubGVuZ3RoKSBjb25zb2xlLmxvZygnICDmmoLml6Dov5DooYzorrDlvZXvvIzlj6/lnKggQWN0aW9ucyDpobXpnaLmiYvliqjov5DooYwgQnVpbGQgQW5kcm9pZCBBUEsnKTsKICBjb25zb2xlLmxvZygn5LuT5bqT5Zyw5Z2AOicsIGBodHRwczovL2dpdGh1Yi5jb20vJHtzbHVnfWApOwogIGZzLnJtU3luYyhUTVAsIHsgcmVjdXJzaXZlOiB0cnVlLCBmb3JjZTogdHJ1ZSB9KTsKfQoKbWFpbigpLmNhdGNoKGUgPT4geyBjb25zb2xlLmVycm9yKCflpLHotKU6JywgZS5tZXNzYWdlKTsgcHJvY2Vzcy5leGl0KDEpOyB9KTsK
+#!/usr/bin/env node
+/**
+ * 通过 GitHub REST API（api.github.com）创建仓库并推送当前已提交的文件。
+ * 用于 github.com:443 被网络代理阻断、但 api.github.com 可达的环境。
+ *
+ * 用法：
+ *   GITHUB_TOKEN=ghp_xxx node tools/push-to-github.js [--repo jinling-mahjong] [--private] [--dry-run]
+ */
+const fs = require('node:fs');
+const path = require('node:path');
+const os = require('node:os');
+const { spawnSync } = require('node:child_process');
+
+const ROOT = path.join(__dirname, '..');
+const API = 'https://api.github.com';
+const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'nj-mj-gh-'));
+
+const argv = process.argv.slice(2);
+const opt = (name, def) => {
+  const i = argv.indexOf('--' + name);
+  return i >= 0 && argv[i + 1] ? argv[i + 1] : def;
+};
+const REPO_NAME = opt('repo', 'jinling-mahjong');
+const PRIVATE = argv.includes('--private');
+const DRY_RUN = argv.includes('--dry-run');
+const TOKEN = process.env.GITHUB_TOKEN || (argv.find(a => a.startsWith('--token=')) || '').slice(8);
+
+function curl(method, endpoint, body) {
+  const out = path.join(TMP, 'resp.json');
+  const env = {
+    PATH: process.env.PATH,
+    HTTP_PROXY: process.env.HTTP_PROXY || '',
+    HTTPS_PROXY: process.env.HTTPS_PROXY || '',
+    http_proxy: process.env.http_proxy || '',
+    https_proxy: process.env.https_proxy || '',
+    NO_PROXY: process.env.NO_PROXY || '',
+    SYSTEMROOT: process.env.SYSTEMROOT || '',
+    TEMP: process.env.TEMP || TMP,
+    TMP: process.env.TMP || TMP,
+  };
+  const args = ['-sS', '-m', '60', '-X', method, '-o', out, '-w', '%{http_code}',
+    '-H', 'Accept: application/vnd.github+json',
+    '-H', 'X-GitHub-Api-Version: 2022-11-28',
+    '-H', 'Authorization: Bearer ' + TOKEN];
+  if (body !== undefined) {
+    args.push('-H', 'Content-Type: application/json', '--data-binary', '@' + writeBody(body));
+  }
+  args.push(API + endpoint);
+  const r = spawnSync('curl', args, { cwd: ROOT, env, encoding: 'utf8', maxBuffer: 4 * 1024 * 1024 });
+  if (r.error) throw r.error;
+  const code = Number((r.stdout || '').trim()) || 0;
+  let data = null;
+  try { data = JSON.parse(fs.readFileSync(out, 'utf8')); } catch (e) {}
+  return { code, data, stderr: r.stderr || '' };
+}
+
+function writeBody(obj) {
+  const f = path.join(TMP, 'body.json');
+  fs.writeFileSync(f, JSON.stringify(obj));
+  return f;
+}
+
+function must(res, label, allowed = [200, 201, 202, 204, 409, 422]) {
+  if (!allowed.includes(res.code)) {
+    throw new Error(`${label} 失败 HTTP ${res.code}: ${res.data && res.data.message ? res.data.message : res.stderr}`);
+  }
+  return res.data;
+}
+
+function git(args) {
+  const r = spawnSync('git', args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 });
+  if (r.status !== 0) throw new Error(`git ${args.join(' ')} 失败: ${r.stderr}`);
+  return r.stdout.trim();
+}
+
+function collectFiles() {
+  const lines = git(['ls-files', '-s']).split(/\r?\n/).filter(Boolean);
+  return lines.map(line => {
+    const m = line.match(/^(\d{6}) ([0-9a-f]{40}) (\d+)\t(.+)$/);
+    if (!m) throw new Error('无法解析 git ls-files 行: ' + line);
+    return { mode: m[1] === '100755' ? '100755' : '100644', path: m[4] };
+  });
+}
+
+async function main() {
+  if (!TOKEN) {
+    console.error('缺少 GITHUB_TOKEN（需 repo + workflow 权限）');
+    process.exit(1);
+  }
+  const files = collectFiles();
+  const totalBytes = files.reduce((s, f) => s + fs.statSync(path.join(ROOT, f.path)).size, 0);
+  console.log(`待提交 ${files.length} 个文件，共 ${(totalBytes / 1024).toFixed(1)} KB`);
+  if (DRY_RUN) { console.log('dry-run: 跳过网络请求'); return; }
+
+  const me = must(curl('GET', '/user'), '验证 Token');
+  const owner = me.login;
+  console.log('GitHub 账号:', owner);
+
+  const created = must(curl('POST', '/user/repos', {
+    name: REPO_NAME,
+    private: PRIVATE,
+    description: '金陵麻将 · 南京麻将横屏手机 APP（Android APK 自动构建）',
+    auto_init: false,
+  }), '创建仓库', [201, 422]);
+  const repoExists = !created || !created.full_name;
+  const slug = created && created.full_name ? created.full_name : `${owner}/${REPO_NAME}`;
+  console.log(repoExists ? '仓库已存在，使用:' : '仓库已创建:', slug);
+
+  let baseSha = null;
+  const headRef = curl('GET', `/repos/${slug}/git/refs/heads/main`);
+  if (headRef.code === 200 && headRef.data && headRef.data.object) baseSha = headRef.data.object.sha;
+  if (!baseSha) {
+    // 空仓库无法直接调用 Trees API，先用 Contents API 建立首个提交与 main 分支
+    const readmePath = path.join(ROOT, 'README.md');
+    const initContent = fs.existsSync(readmePath) ? fs.readFileSync(readmePath) : Buffer.from('# jinling-mahjong\n');
+    console.log('初始化空仓库（创建首个提交）…');
+    const init = must(curl('PUT', `/repos/${slug}/contents/README.md`, {
+      message: 'chore: 初始化仓库',
+      content: initContent.toString('base64'),
+      branch: 'main',
+    }), '初始化 README', [200, 201]);
+    baseSha = init.commit.sha;
+  }
+  const baseCommit = must(curl('GET', `/repos/${slug}/git/commits/${baseSha}`), '读取基础提交', [200]);
+
+  const tree = [];
+  for (const f of files) {
+    const buf = fs.readFileSync(path.join(ROOT, f.path));
+    if (Buffer.from(buf.toString('utf8'), 'utf8').equals(buf)) {
+      tree.push({ path: f.path, mode: f.mode, type: 'blob', content: buf.toString('utf8') });
+    } else {
+      const blob = must(curl('POST', `/repos/${slug}/git/blobs`, {
+        content: buf.toString('base64'),
+        encoding: 'base64',
+      }), '上传二进制 ' + f.path, [201]);
+      tree.push({ path: f.path, mode: f.mode, type: 'blob', sha: blob.sha });
+    }
+  }
+  console.log('创建 Git Tree…');
+  const treeRes = must(curl('POST', `/repos/${slug}/git/trees`, {
+    base_tree: baseCommit.tree.sha,
+    tree,
+  }), '创建 Tree', [201]);
+  const commit = must(curl('POST', `/repos/${slug}/git/commits`, {
+    message: 'feat: 金陵麻将横屏手机 APP + Android APK 构建工作流',
+    tree: treeRes.sha,
+    parents: [baseSha],
+  }), '创建 Commit', [201]);
+
+  const refRes = curl('PATCH', `/repos/${slug}/git/refs/heads/main`, { sha: commit.sha, force: true });
+  if (refRes.code === 404) {
+    must(curl('POST', `/repos/${slug}/git/refs`, { ref: 'refs/heads/main', sha: commit.sha }), '创建 main 分支', [201]);
+  } else {
+    must(refRes, '更新 main 分支', [200]);
+  }
+  console.log('推送完成，commit:', commit.sha.slice(0, 7));
+
+  const runs = must(curl('GET', `/repos/${slug}/actions/runs?per_page=3`), '查询 Actions');
+  const list = (runs && runs.workflow_runs) || [];
+  console.log('Actions 触发情况:');
+  for (const run of list) {
+    console.log(`  #${run.run_number} ${run.name} — ${run.status} / ${run.conclusion || '进行中'} — ${run.html_url}`);
+  }
+  if (!list.length) console.log('  暂无运行记录，可在 Actions 页面手动运行 Build Android APK');
+  console.log('仓库地址:', `https://github.com/${slug}`);
+  fs.rmSync(TMP, { recursive: true, force: true });
+}
+
+main().catch(e => { console.error('失败:', e.message); process.exit(1); });

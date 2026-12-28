@@ -1,1 +1,192 @@
-Y29uc3QgaHR0cCA9IHJlcXVpcmUoJ25vZGU6aHR0cCcpOwpjb25zdCBmcyA9IHJlcXVpcmUoJ25vZGU6ZnMnKTsKY29uc3Qgb3MgPSByZXF1aXJlKCdub2RlOm9zJyk7CmNvbnN0IHBhdGggPSByZXF1aXJlKCdub2RlOnBhdGgnKTsKY29uc3QgZ2FtZSA9IHJlcXVpcmUoJy4vZ2FtZScpOwoKY29uc3QgUFVCTElDX0RJUiA9IHBhdGguam9pbihfX2Rpcm5hbWUsICcuLicsICdwdWJsaWMnKTsKY29uc3QgUE9SVCA9IE51bWJlcihwcm9jZXNzLmVudi5QT1JUKSB8fCAzMDAwOwpjb25zdCBIT1NUID0gcHJvY2Vzcy5lbnYuSE9TVCB8fCAnMC4wLjAuMCc7CmNvbnN0IGNsaWVudHMgPSBuZXcgU2V0KCk7Cgpjb25zdCBNSU1FID0gewogICcuaHRtbCc6ICd0ZXh0L2h0bWw7IGNoYXJzZXQ9dXRmLTgnLAogICcuY3NzJzogJ3RleHQvY3NzOyBjaGFyc2V0PXV0Zi04JywKICAnLmpzJzogJ2FwcGxpY2F0aW9uL2phdmFzY3JpcHQ7IGNoYXJzZXQ9dXRmLTgnLAogICcuanNvbic6ICdhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04JywKICAnLnN2Zyc6ICdpbWFnZS9zdmcreG1sJywKICAnLnBuZyc6ICdpbWFnZS9wbmcnLAogICcuaWNvJzogJ2ltYWdlL3gtaWNvbicsCiAgJy53ZWJtYW5pZmVzdCc6ICdhcHBsaWNhdGlvbi9tYW5pZmVzdCtqc29uOyBjaGFyc2V0PXV0Zi04JywKfTsKCmZ1bmN0aW9uIHNlbmRKU09OKHJlcywgc3RhdHVzLCBkYXRhKSB7CiAgY29uc3QgYm9keSA9IEpTT04uc3RyaW5naWZ5KGRhdGEpOwogIHJlcy53cml0ZUhlYWQoc3RhdHVzLCB7ICdDb250ZW50LVR5cGUnOiAnYXBwbGljYXRpb24vanNvbjsgY2hhcnNldD11dGYtOCcsICdDYWNoZS1Db250cm9sJzogJ25vLXN0b3JlJyB9KTsKICByZXMuZW5kKGJvZHkpOwp9CgpmdW5jdGlvbiByZWFkQm9keShyZXEpIHsKICByZXR1cm4gbmV3IFByb21pc2UoKHJlc29sdmUsIHJlamVjdCkgPT4gewogICAgbGV0IGRhdGEgPSAnJzsKICAgIHJlcS5vbignZGF0YScsIGNodW5rID0+IHsKICAgICAgZGF0YSArPSBjaHVuazsKICAgICAgaWYgKGRhdGEubGVuZ3RoID4gMTAyNCAqIDEwMjQpIHJlamVjdChuZXcgRXJyb3IoJ+ivt+axguS9k+i/h+WkpycpKTsKICAgIH0pOwogICAgcmVxLm9uKCdlbmQnLCAoKSA9PiB7CiAgICAgIGlmICghZGF0YSkgcmV0dXJuIHJlc29sdmUoe30pOwogICAgICB0cnkgeyByZXNvbHZlKEpTT04ucGFyc2UoZGF0YSkpOyB9IGNhdGNoIChlKSB7IHJlamVjdChuZXcgRXJyb3IoJ0pTT04g5qC85byP6ZSZ6K+vJykpOyB9CiAgICB9KTsKICAgIHJlcS5vbignZXJyb3InLCByZWplY3QpOwogIH0pOwp9CgpmdW5jdGlvbiBicm9hZGNhc3Qocm9vbSkgewogIGZvciAoY29uc3QgYyBvZiBjbGllbnRzKSB7CiAgICBpZiAoYy5yb29tSWQgIT09IHJvb20uaWQpIGNvbnRpbnVlOwogICAgY29uc3QgcGxheWVyID0gcm9vbS5wbGF5ZXJzLmZpbmQocCA9PiBwLnRva2VuICYmIHAudG9rZW4gPT09IGMudG9rZW4pOwogICAgaWYgKCFwbGF5ZXIpIGNvbnRpbnVlOwogICAgdHJ5IHsKICAgICAgYy5yZXMud3JpdGUoJ2V2ZW50OiBzdGF0ZVxuZGF0YTogJyArIEpTT04uc3RyaW5naWZ5KGdhbWUuZ2V0VmlzaWJsZVN0YXRlKHJvb20sIHBsYXllci5zZWF0KSkgKyAnXG5cbicpOwogICAgfSBjYXRjaCAoZSkgeyBjbGllbnRzLmRlbGV0ZShjKTsgfQogIH0KfQoKZ2FtZS5zZXRVcGRhdGVIb29rKGJyb2FkY2FzdCk7Cgpjb25zdCBoZWFydGJlYXQgPSBzZXRJbnRlcnZhbCgoKSA9PiB7CiAgZm9yIChjb25zdCBjIG9mIGNsaWVudHMpIHsKICAgIHRyeSB7IGMucmVzLndyaXRlKCc6IHBpbmdcblxuJyk7IH0gY2F0Y2ggKGUpIHsgY2xpZW50cy5kZWxldGUoYyk7IH0KICB9Cn0sIDIwMDAwKTsKaGVhcnRiZWF0LnVucmVmKCk7CgpmdW5jdGlvbiBzZXJ2ZVN0YXRpYyhyZXEsIHJlcywgcGF0aG5hbWUpIHsKICBsZXQgcmVsID0gZGVjb2RlVVJJQ29tcG9uZW50KHBhdGhuYW1lID09PSAnLycgPyAnL2luZGV4Lmh0bWwnIDogcGF0aG5hbWUpOwogIGNvbnN0IGJhc2VEaXIgPSByZWwuc3RhcnRzV2l0aCgnL3NoYXJlZC8nKSA/IHBhdGguam9pbihfX2Rpcm5hbWUsICcuLicpIDogUFVCTElDX0RJUjsKICBjb25zdCBmdWxsID0gcGF0aC5yZXNvbHZlKGJhc2VEaXIsICcuJyArIHJlbCk7CiAgaWYgKCFmdWxsLnN0YXJ0c1dpdGgoYmFzZURpciArIHBhdGguc2VwKSAmJiBmdWxsICE9PSBiYXNlRGlyKSB7CiAgICByZXMud3JpdGVIZWFkKDQwMyk7IHJlcy5lbmQoJ0ZvcmJpZGRlbicpOyByZXR1cm47CiAgfQogIGZzLnJlYWRGaWxlKGZ1bGwsIChlcnIsIGJ1ZikgPT4gewogICAgaWYgKGVycikgeyByZXMud3JpdGVIZWFkKDQwNCk7IHJlcy5lbmQoJ05vdCBGb3VuZCcpOyByZXR1cm47IH0KICAgIGNvbnN0IGV4dCA9IHBhdGguZXh0bmFtZShmdWxsKS50b0xvd2VyQ2FzZSgpOwogICAgcmVzLndyaXRlSGVhZCgyMDAsIHsgJ0NvbnRlbnQtVHlwZSc6IE1JTUVbZXh0XSB8fCAnYXBwbGljYXRpb24vb2N0ZXQtc3RyZWFtJywgJ0NhY2hlLUNvbnRyb2wnOiAnbm8tY2FjaGUnIH0pOwogICAgcmVzLmVuZChidWYpOwogIH0pOwp9Cgpjb25zdCBzZXJ2ZXIgPSBodHRwLmNyZWF0ZVNlcnZlcihhc3luYyAocmVxLCByZXMpID0+IHsKICBjb25zdCB1cmwgPSBuZXcgVVJMKHJlcS51cmwsICdodHRwOi8vbG9jYWxob3N0Jyk7CiAgY29uc3QgcGF0aG5hbWUgPSB1cmwucGF0aG5hbWU7CiAgdHJ5IHsKICAgIGlmIChwYXRobmFtZSA9PT0gJy9hcGkvaGVhbHRoJykgewogICAgICByZXR1cm4gc2VuZEpTT04ocmVzLCAyMDAsIHsgb2s6IHRydWUsIHJvb21zOiBnYW1lLnJvb21zLnNpemUsIHRpbWU6IERhdGUubm93KCkgfSk7CiAgICB9CiAgICBpZiAocmVxLm1ldGhvZCA9PT0gJ1BPU1QnICYmIHBhdGhuYW1lID09PSAnL2FwaS9yb29tL2NyZWF0ZScpIHsKICAgICAgY29uc3QgYm9keSA9IGF3YWl0IHJlYWRCb2R5KHJlcSk7CiAgICAgIGNvbnN0IHIgPSBnYW1lLmNyZWF0ZVJvb20oYm9keS5uYW1lLCBib2R5LnJ1bGVzLCBib2R5LmFpQ291bnQpOwogICAgICByZXR1cm4gc2VuZEpTT04ocmVzLCAyMDAsIHsgcm9vbUlkOiByLnJvb21JZCwgc2VhdDogci5zZWF0LCB0b2tlbjogci50b2tlbiwgc3RhdGU6IGdhbWUuZ2V0VmlzaWJsZVN0YXRlKHIucm9vbSwgci5zZWF0KSB9KTsKICAgIH0KICAgIGlmIChyZXEubWV0aG9kID09PSAnUE9TVCcgJiYgcGF0aG5hbWUgPT09ICcvYXBpL3Jvb20vcXVpY2snKSB7CiAgICAgIGNvbnN0IGJvZHkgPSBhd2FpdCByZWFkQm9keShyZXEpOwogICAgICBjb25zdCByID0gZ2FtZS5jcmVhdGVSb29tKGJvZHkubmFtZSB8fCAn5Lq65py65a+55bGAJywgYm9keS5ydWxlcywgYm9keS5haUNvdW50ID09PSB1bmRlZmluZWQgPyAzIDogYm9keS5haUNvdW50KTsKICAgICAgZ2FtZS5zdGFydEdhbWUoci5yb29tKTsKICAgICAgcmV0dXJuIHNlbmRKU09OKHJlcywgMjAwLCB7IHJvb21JZDogci5yb29tSWQsIHNlYXQ6IHIuc2VhdCwgdG9rZW46IHIudG9rZW4sIHN0YXRlOiBnYW1lLmdldFZpc2libGVTdGF0ZShyLnJvb20sIHIuc2VhdCkgfSk7CiAgICB9CiAgICBpZiAocmVxLm1ldGhvZCA9PT0gJ1BPU1QnICYmIHBhdGhuYW1lID09PSAnL2FwaS9yb29tL21hdGNoJykgewogICAgICBjb25zdCBib2R5ID0gYXdhaXQgcmVhZEJvZHkocmVxKTsKICAgICAgbGV0IHIgPSBnYW1lLmZpbmRPcGVuUm9vbSgpOwogICAgICBsZXQgY3JlYXRlZCA9IGZhbHNlOwogICAgICBpZiAoIXIpIHsgciA9IGdhbWUuY3JlYXRlUm9vbShib2R5Lm5hbWUgfHwgJ+e6v+S4iuWvueWxgCcsIGJvZHkucnVsZXMsIDApOyBjcmVhdGVkID0gdHJ1ZTsgfQogICAgICByID0gZ2FtZS5qb2luUm9vbShyLnJvb21JZCwgYm9keS5uYW1lIHx8ICfnjqnlrrYnLCBib2R5LnRva2VuKTsKICAgICAgaWYgKHIucm9vbS5wbGF5ZXJzLmxlbmd0aCA9PT0gNCAmJiByLnJvb20ucGxheWVycy5ldmVyeShwID0+ICFwLmlzQUkpKSBnYW1lLnN0YXJ0R2FtZShyLnJvb20pOwogICAgICByZXR1cm4gc2VuZEpTT04ocmVzLCAyMDAsIHsgcm9vbUlkOiByLnJvb21JZCwgc2VhdDogci5zZWF0LCB0b2tlbjogci50b2tlbiwgc3RhdGU6IGdhbWUuZ2V0VmlzaWJsZVN0YXRlKHIucm9vbSwgci5zZWF0KSwgY3JlYXRlZCB9KTsKICAgIH0KICAgIGlmIChyZXEubWV0aG9kID09PSAnUE9TVCcgJiYgcGF0aG5hbWUgPT09ICcvYXBpL3Jvb20vam9pbicpIHsKICAgICAgY29uc3QgYm9keSA9IGF3YWl0IHJlYWRCb2R5KHJlcSk7CiAgICAgIGNvbnN0IHIgPSBnYW1lLmpvaW5Sb29tKGJvZHkucm9vbUlkLCBib2R5Lm5hbWUsIGJvZHkudG9rZW4pOwogICAgICByZXR1cm4gc2VuZEpTT04ocmVzLCAyMDAsIHsgcm9vbUlkOiByLnJvb21JZCwgc2VhdDogci5zZWF0LCB0b2tlbjogci50b2tlbiwgc3RhdGU6IGdhbWUuZ2V0VmlzaWJsZVN0YXRlKHIucm9vbSwgci5zZWF0KSB9KTsKICAgIH0KICAgIGlmIChyZXEubWV0aG9kID09PSAnUE9TVCcgJiYgKHBhdGhuYW1lID09PSAnL2FwaS9yb29tL3N0YXJ0JyB8fCBwYXRobmFtZSA9PT0gJy9hcGkvcm9vbS9uZXh0JykpIHsKICAgICAgY29uc3QgYm9keSA9IGF3YWl0IHJlYWRCb2R5KHJlcSk7CiAgICAgIGNvbnN0IHJvb20gPSBnYW1lLmdldFJvb20oYm9keS5yb29tSWQpOwogICAgICBpZiAoIXJvb20pIHRocm93IG5ldyBFcnJvcign5oi/6Ze05LiN5a2Y5ZyoJyk7CiAgICAgIGdhbWUuYXV0aFBsYXllcihyb29tLCBib2R5LnRva2VuKTsKICAgICAgaWYgKHBhdGhuYW1lID09PSAnL2FwaS9yb29tL25leHQnKSB7CiAgICAgICAgaWYgKHJvb20ucGhhc2UgIT09ICdlbmRlZCcpIHRocm93IG5ldyBFcnJvcign5pys5bGA5bCa5pyq57uT5p2fJyk7CiAgICAgIH0gZWxzZSBpZiAocm9vbS5waGFzZSA9PT0gJ3BsYXlpbmcnKSB7CiAgICAgICAgdGhyb3cgbmV3IEVycm9yKCflr7nlsYDlt7LlvIDlp4snKTsKICAgICAgfQogICAgICBnYW1lLnN0YXJ0R2FtZShyb29tKTsKICAgICAgcmV0dXJuIHNlbmRKU09OKHJlcywgMjAwLCB7IHN0YXRlOiBnYW1lLmdldFZpc2libGVTdGF0ZShyb29tLCByb29tLnBsYXllcnMuZmluZEluZGV4KHAgPT4gcC50b2tlbiA9PT0gYm9keS50b2tlbikpIH0pOwogICAgfQogICAgaWYgKHJlcS5tZXRob2QgPT09ICdQT1NUJyAmJiBwYXRobmFtZSA9PT0gJy9hcGkvZ2FtZS9hY3Rpb24nKSB7CiAgICAgIGNvbnN0IGJvZHkgPSBhd2FpdCByZWFkQm9keShyZXEpOwogICAgICBjb25zdCByb29tID0gZ2FtZS5nZXRSb29tKGJvZHkucm9vbUlkKTsKICAgICAgaWYgKCFyb29tKSB0aHJvdyBuZXcgRXJyb3IoJ+aIv+mXtOS4jeWtmOWcqCcpOwogICAgICBjb25zdCBwbGF5ZXIgPSBnYW1lLmF1dGhQbGF5ZXIocm9vbSwgYm9keS50b2tlbik7CiAgICAgIGdhbWUuYXBwbHlBY3Rpb24ocm9vbSwgcGxheWVyLnNlYXQsIGJvZHkpOwogICAgICByZXR1cm4gc2VuZEpTT04ocmVzLCAyMDAsIHsgb2s6IHRydWUgfSk7CiAgICB9CiAgICBpZiAocmVxLm1ldGhvZCA9PT0gJ0dFVCcgJiYgKHBhdGhuYW1lID09PSAnL2FwaS9zdGF0ZScgfHwgcGF0aG5hbWUgPT09ICcvYXBpL2hpc3RvcnknKSkgewogICAgICBjb25zdCByb29tID0gZ2FtZS5nZXRSb29tKHVybC5zZWFyY2hQYXJhbXMuZ2V0KCdyb29tSWQnKSk7CiAgICAgIGlmICghcm9vbSkgdGhyb3cgbmV3IEVycm9yKCfmiL/pl7TkuI3lrZjlnKgnKTsKICAgICAgY29uc3QgcGxheWVyID0gZ2FtZS5hdXRoUGxheWVyKHJvb20sIHVybC5zZWFyY2hQYXJhbXMuZ2V0KCd0b2tlbicpKTsKICAgICAgaWYgKHBhdGhuYW1lID09PSAnL2FwaS9oaXN0b3J5JykgewogICAgICAgIHJldHVybiBzZW5kSlNPTihyZXMsIDIwMCwgeyBoaXN0b3J5OiByb29tLmhpc3RvcnksIHNjb3Jlczogcm9vbS5wbGF5ZXJzLm1hcChwID0+ICh7IG5hbWU6IHAubmFtZSwgc2NvcmU6IHAuc2NvcmUgfSkpIH0pOwogICAgICB9CiAgICAgIHJldHVybiBzZW5kSlNPTihyZXMsIDIwMCwgeyBzdGF0ZTogZ2FtZS5nZXRWaXNpYmxlU3RhdGUocm9vbSwgcGxheWVyLnNlYXQpIH0pOwogICAgfQogICAgaWYgKHJlcS5tZXRob2QgPT09ICdHRVQnICYmIHBhdGhuYW1lID09PSAnL2FwaS9ldmVudHMnKSB7CiAgICAgIGNvbnN0IHJvb20gPSBnYW1lLmdldFJvb20odXJsLnNlYXJjaFBhcmFtcy5nZXQoJ3Jvb21JZCcpKTsKICAgICAgY29uc3QgdG9rZW4gPSB1cmwuc2VhcmNoUGFyYW1zLmdldCgndG9rZW4nKTsKICAgICAgaWYgKCFyb29tIHx8ICFyb29tLnBsYXllcnMuc29tZShwID0+IHAudG9rZW4gJiYgcC50b2tlbiA9PT0gdG9rZW4pKSB7CiAgICAgICAgcmV0dXJuIHNlbmRKU09OKHJlcywgNDAxLCB7IGVycm9yOiAn5peg5pWI55qE6L+e5o6l5Yet6K+BJyB9KTsKICAgICAgfQogICAgICByZXMud3JpdGVIZWFkKDIwMCwgewogICAgICAgICdDb250ZW50LVR5cGUnOiAndGV4dC9ldmVudC1zdHJlYW07IGNoYXJzZXQ9dXRmLTgnLAogICAgICAgICdDYWNoZS1Db250cm9sJzogJ25vLWNhY2hlLCBuby10cmFuc2Zvcm0nLAogICAgICAgICdDb25uZWN0aW9uJzogJ2tlZXAtYWxpdmUnLAogICAgICAgICdYLUFjY2VsLUJ1ZmZlcmluZyc6ICdubycsCiAgICAgIH0pOwogICAgICBjb25zdCBjbGllbnQgPSB7IHJvb21JZDogcm9vbS5pZCwgdG9rZW4sIHJlcyB9OwogICAgICBjbGllbnRzLmFkZChjbGllbnQpOwogICAgICBnYW1lLnNldENvbm5lY3RlZChyb29tLmlkLCB0b2tlbiwgdHJ1ZSk7CiAgICAgIGNvbnN0IHBsYXllciA9IHJvb20ucGxheWVycy5maW5kKHAgPT4gcC50b2tlbiA9PT0gdG9rZW4pOwogICAgICByZXMud3JpdGUoJ2V2ZW50OiBzdGF0ZVxuZGF0YTogJyArIEpTT04uc3RyaW5naWZ5KGdhbWUuZ2V0VmlzaWJsZVN0YXRlKHJvb20sIHBsYXllci5zZWF0KSkgKyAnXG5cbicpOwogICAgICByZXEub24oJ2Nsb3NlJywgKCkgPT4gewogICAgICAgIGNsaWVudHMuZGVsZXRlKGNsaWVudCk7CiAgICAgICAgY29uc3Qgc3RpbGwgPSBBcnJheS5mcm9tKGNsaWVudHMpLnNvbWUoYyA9PiBjLnJvb21JZCA9PT0gcm9vbS5pZCAmJiBjLnRva2VuID09PSB0b2tlbik7CiAgICAgICAgaWYgKCFzdGlsbCkgZ2FtZS5zZXRDb25uZWN0ZWQocm9vbS5pZCwgdG9rZW4sIGZhbHNlKTsKICAgICAgfSk7CiAgICAgIHJldHVybjsKICAgIH0KICAgIGlmIChyZXEubWV0aG9kID09PSAnR0VUJyB8fCByZXEubWV0aG9kID09PSAnSEVBRCcpIHJldHVybiBzZXJ2ZVN0YXRpYyhyZXEsIHJlcywgcGF0aG5hbWUpOwogICAgc2VuZEpTT04ocmVzLCA0MDQsIHsgZXJyb3I6ICfmjqXlj6PkuI3lrZjlnKgnIH0pOwogIH0gY2F0Y2ggKGUpIHsKICAgIHNlbmRKU09OKHJlcywgNDAwLCB7IGVycm9yOiBlLm1lc3NhZ2UgfHwgJ+ivt+axguWkhOeQhuWksei0pScgfSk7CiAgfQp9KTsKCmZ1bmN0aW9uIGxhbkFkZHJlc3NlcygpIHsKICBjb25zdCBvdXQgPSBbXTsKICBjb25zdCBuZXRzID0gb3MubmV0d29ya0ludGVyZmFjZXMoKTsKICBmb3IgKGNvbnN0IGxpc3Qgb2YgT2JqZWN0LnZhbHVlcyhuZXRzKSkgewogICAgZm9yIChjb25zdCBuIG9mIGxpc3QgfHwgW10pIHsKICAgICAgaWYgKG4uZmFtaWx5ID09PSAnSVB2NCcgJiYgIW4uaW50ZXJuYWwpIG91dC5wdXNoKG4uYWRkcmVzcyk7CiAgICB9CiAgfQogIHJldHVybiBvdXQ7Cn0KCnNlcnZlci5saXN0ZW4oUE9SVCwgSE9TVCwgKCkgPT4gewogIGNvbnNvbGUubG9nKGDljZfkuqzpurvlsIbmnI3liqHlt7LlkK/liqg6IGh0dHA6Ly8xMjcuMC4wLjE6JHtQT1JUfWApOwogIGNvbnN0IGlwcyA9IGxhbkFkZHJlc3NlcygpOwogIGlmIChpcHMubGVuZ3RoKSB7CiAgICBjb25zb2xlLmxvZygn5omL5py65ZCMIFdpLUZpIOi/nuaOpeWcsOWdgO+8micpOwogICAgaXBzLmZvckVhY2goaXAgPT4gY29uc29sZS5sb2coYCAgaHR0cDovLyR7aXB9OiR7UE9SVH1gKSk7CiAgfQp9KTsKCm1vZHVsZS5leHBvcnRzID0geyBzZXJ2ZXIgfTsK
+const http = require('node:http');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const game = require('./game');
+
+const PUBLIC_DIR = path.join(__dirname, '..', 'public');
+const PORT = Number(process.env.PORT) || 3000;
+const HOST = process.env.HOST || '0.0.0.0';
+const clients = new Set();
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.ico': 'image/x-icon',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
+};
+
+function sendJSON(res, status, data) {
+  const body = JSON.stringify(data);
+  res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+  res.end(body);
+}
+
+function readBody(req) {
+  return new Promise((resolve, reject) => {
+    let data = '';
+    req.on('data', chunk => {
+      data += chunk;
+      if (data.length > 1024 * 1024) reject(new Error('请求体过大'));
+    });
+    req.on('end', () => {
+      if (!data) return resolve({});
+      try { resolve(JSON.parse(data)); } catch (e) { reject(new Error('JSON 格式错误')); }
+    });
+    req.on('error', reject);
+  });
+}
+
+function broadcast(room) {
+  for (const c of clients) {
+    if (c.roomId !== room.id) continue;
+    const player = room.players.find(p => p.token && p.token === c.token);
+    if (!player) continue;
+    try {
+      c.res.write('event: state\ndata: ' + JSON.stringify(game.getVisibleState(room, player.seat)) + '\n\n');
+    } catch (e) { clients.delete(c); }
+  }
+}
+
+game.setUpdateHook(broadcast);
+
+const heartbeat = setInterval(() => {
+  for (const c of clients) {
+    try { c.res.write(': ping\n\n'); } catch (e) { clients.delete(c); }
+  }
+}, 20000);
+heartbeat.unref();
+
+function serveStatic(req, res, pathname) {
+  let rel = decodeURIComponent(pathname === '/' ? '/index.html' : pathname);
+  const baseDir = rel.startsWith('/shared/') ? path.join(__dirname, '..') : PUBLIC_DIR;
+  const full = path.resolve(baseDir, '.' + rel);
+  if (!full.startsWith(baseDir + path.sep) && full !== baseDir) {
+    res.writeHead(403); res.end('Forbidden'); return;
+  }
+  fs.readFile(full, (err, buf) => {
+    if (err) { res.writeHead(404); res.end('Not Found'); return; }
+    const ext = path.extname(full).toLowerCase();
+    res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
+    res.end(buf);
+  });
+}
+
+const server = http.createServer(async (req, res) => {
+  const url = new URL(req.url, 'http://localhost');
+  const pathname = url.pathname;
+  try {
+    if (pathname === '/api/health') {
+      return sendJSON(res, 200, { ok: true, rooms: game.rooms.size, time: Date.now() });
+    }
+    if (req.method === 'POST' && pathname === '/api/room/create') {
+      const body = await readBody(req);
+      const r = game.createRoom(body.name, body.rules, body.aiCount);
+      return sendJSON(res, 200, { roomId: r.roomId, seat: r.seat, token: r.token, state: game.getVisibleState(r.room, r.seat) });
+    }
+    if (req.method === 'POST' && pathname === '/api/room/quick') {
+      const body = await readBody(req);
+      const r = game.createRoom(body.name || '人机对局', body.rules, body.aiCount === undefined ? 3 : body.aiCount);
+      game.startGame(r.room);
+      return sendJSON(res, 200, { roomId: r.roomId, seat: r.seat, token: r.token, state: game.getVisibleState(r.room, r.seat) });
+    }
+    if (req.method === 'POST' && pathname === '/api/room/match') {
+      const body = await readBody(req);
+      let r = game.findOpenRoom();
+      let created = false;
+      if (!r) { r = game.createRoom(body.name || '线上对局', body.rules, 0); created = true; }
+      r = game.joinRoom(r.roomId, body.name || '玩家', body.token);
+      if (r.room.players.length === 4 && r.room.players.every(p => !p.isAI)) game.startGame(r.room);
+      return sendJSON(res, 200, { roomId: r.roomId, seat: r.seat, token: r.token, state: game.getVisibleState(r.room, r.seat), created });
+    }
+    if (req.method === 'POST' && pathname === '/api/room/join') {
+      const body = await readBody(req);
+      const r = game.joinRoom(body.roomId, body.name, body.token);
+      return sendJSON(res, 200, { roomId: r.roomId, seat: r.seat, token: r.token, state: game.getVisibleState(r.room, r.seat) });
+    }
+    if (req.method === 'POST' && (pathname === '/api/room/start' || pathname === '/api/room/next')) {
+      const body = await readBody(req);
+      const room = game.getRoom(body.roomId);
+      if (!room) throw new Error('房间不存在');
+      game.authPlayer(room, body.token);
+      if (pathname === '/api/room/next') {
+        if (room.phase !== 'ended') throw new Error('本局尚未结束');
+      } else if (room.phase === 'playing') {
+        throw new Error('对局已开始');
+      }
+      game.startGame(room);
+      return sendJSON(res, 200, { state: game.getVisibleState(room, room.players.findIndex(p => p.token === body.token)) });
+    }
+    if (req.method === 'POST' && pathname === '/api/game/action') {
+      const body = await readBody(req);
+      const room = game.getRoom(body.roomId);
+      if (!room) throw new Error('房间不存在');
+      const player = game.authPlayer(room, body.token);
+      game.applyAction(room, player.seat, body);
+      return sendJSON(res, 200, { ok: true });
+    }
+    if (req.method === 'GET' && (pathname === '/api/state' || pathname === '/api/history')) {
+      const room = game.getRoom(url.searchParams.get('roomId'));
+      if (!room) throw new Error('房间不存在');
+      const player = game.authPlayer(room, url.searchParams.get('token'));
+      if (pathname === '/api/history') {
+        return sendJSON(res, 200, { history: room.history, scores: room.players.map(p => ({ name: p.name, score: p.score })) });
+      }
+      return sendJSON(res, 200, { state: game.getVisibleState(room, player.seat) });
+    }
+    if (req.method === 'GET' && pathname === '/api/events') {
+      const room = game.getRoom(url.searchParams.get('roomId'));
+      const token = url.searchParams.get('token');
+      if (!room || !room.players.some(p => p.token && p.token === token)) {
+        return sendJSON(res, 401, { error: '无效的连接凭证' });
+      }
+      res.writeHead(200, {
+        'Content-Type': 'text/event-stream; charset=utf-8',
+        'Cache-Control': 'no-cache, no-transform',
+        'Connection': 'keep-alive',
+        'X-Accel-Buffering': 'no',
+      });
+      const client = { roomId: room.id, token, res };
+      clients.add(client);
+      game.setConnected(room.id, token, true);
+      const player = room.players.find(p => p.token === token);
+      res.write('event: state\ndata: ' + JSON.stringify(game.getVisibleState(room, player.seat)) + '\n\n');
+      req.on('close', () => {
+        clients.delete(client);
+        const still = Array.from(clients).some(c => c.roomId === room.id && c.token === token);
+        if (!still) game.setConnected(room.id, token, false);
+      });
+      return;
+    }
+    if (req.method === 'GET' || req.method === 'HEAD') return serveStatic(req, res, pathname);
+    sendJSON(res, 404, { error: '接口不存在' });
+  } catch (e) {
+    sendJSON(res, 400, { error: e.message || '请求处理失败' });
+  }
+});
+
+function lanAddresses() {
+  const out = [];
+  const nets = os.networkInterfaces();
+  for (const list of Object.values(nets)) {
+    for (const n of list || []) {
+      if (n.family === 'IPv4' && !n.internal) out.push(n.address);
+    }
+  }
+  return out;
+}
+
+server.listen(PORT, HOST, () => {
+  console.log(`南京麻将服务已启动: http://127.0.0.1:${PORT}`);
+  const ips = lanAddresses();
+  if (ips.length) {
+    console.log('手机同 Wi-Fi 连接地址：');
+    ips.forEach(ip => console.log(`  http://${ip}:${PORT}`));
+  }
+});
+
+module.exports = { server };

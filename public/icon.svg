@@ -1,1 +1,16 @@
-PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMWU2YjUyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMGEzNTI5Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJ0aWxlIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZmRmNCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2VhZTBjNyIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyNiIgZmlsbD0idXJsKCNiZykiLz4KICA8cmVjdCB4PSIxMCIgeT0iMTAiIHdpZHRoPSIxMDgiIGhlaWdodD0iMTA4IiByeD0iMjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UyYjk2OCIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIwLjciLz4KICA8cmVjdCB4PSIzMCIgeT0iMjAiIHdpZHRoPSI2OCIgaGVpZ2h0PSI5MiIgcng9IjEwIiBmaWxsPSIjYzNiODk4Ii8+CiAgPHJlY3QgeD0iMzAiIHk9IjE2IiB3aWR0aD0iNjgiIGhlaWdodD0iOTIiIHJ4PSIxMCIgZmlsbD0idXJsKCN0aWxlKSIgc3Ryb2tlPSIjYzliOTkyIiBzdHJva2Utd2lkdGg9IjEuNSIvPgogIDx0ZXh0IHg9IjY0IiB5PSI2MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIzNCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2I5MjcyMyIgZm9udC1mYW1pbHk9IkthaVRpLFNUS2FpdGksc2VyaWYiPuS4gDwvdGV4dD4KICA8dGV4dCB4PSI2NCIgeT0iOTQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMzIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiOTI3MjMiIGZvbnQtZmFtaWx5PSJLYWlUaSxTVEthaXRpLHNlcmlmIj7okKw8L3RleHQ+Cjwvc3ZnPgo=
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e6b52"/><stop offset="1" stop-color="#0a3529"/>
+    </linearGradient>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffdf4"/><stop offset="1" stop-color="#eae0c7"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="26" fill="url(#bg)"/>
+  <rect x="10" y="10" width="108" height="108" rx="22" fill="none" stroke="#e2b968" stroke-width="2" opacity="0.7"/>
+  <rect x="30" y="20" width="68" height="92" rx="10" fill="#c3b898"/>
+  <rect x="30" y="16" width="68" height="92" rx="10" fill="url(#tile)" stroke="#c9b992" stroke-width="1.5"/>
+  <text x="64" y="62" text-anchor="middle" font-size="34" font-weight="700" fill="#b92723" font-family="KaiTi,STKaiti,serif">一</text>
+  <text x="64" y="94" text-anchor="middle" font-size="32" font-weight="700" fill="#b92723" font-family="KaiTi,STKaiti,serif">萬</text>
+</svg>
