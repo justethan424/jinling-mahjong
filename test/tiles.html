@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>牌面辨识度检查</title>
+<style>
+  html, body { margin: 0; padding: 10px; background: #16564a; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script src="../public/shared/rules.js"></script>
+<script src="../public/tiles.js"></script>
+<script>
+(function () {
+  const T = window.MahjongTiles;
+  const cols = 14, w = 45, h = 64, gapX = 6, gapY = 8;
+  const rows = 3;
+  const cvs = document.getElementById('c');
+  const W = cols * (w + gapX) + gapX, H = rows * (h + gapY + 14) + gapY + 150;
+  const dpr = 2;
+  cvs.width = W * dpr; cvs.height = H * dpr;
+  cvs.style.width = W + 'px'; cvs.style.height = H + 'px';
+  const ctx = cvs.getContext('2d');
+  ctx.scale(dpr, dpr);
+  ctx.fillStyle = '#16564a'; ctx.fillRect(0, 0, W, H);
+
+  // 每行 14 张：万 0-8、筒 9-17、条 18-26、风 27-30+中发白 31-33 / 花 34-41
+  const order = [
+    0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13,
+    14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27,
+    28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41,
+  ];
+  order.forEach((tile, i) => {
+    const r = Math.floor(i / cols), c = i % cols;
+    const x = gapX + c * (w + gapX);
+    const y = gapY + r * (h + gapY + 14) + 6;
+    T.drawTile(ctx, tile, x, y, w, h, {});
+    ctx.fillStyle = '#d9efe6';
+    ctx.font = '600 10px "Microsoft YaHei", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(window.MahjongRules.tileName(tile), x + w / 2, y + h + 13);
+  });
+
+  // 底部放大 2 倍展示关键牌
+  const big = [6, 13, 16, 22, 25, 31, 32, 33];
+  const bw = 90, bh = 128;
+  big.forEach((tile, i) => {
+    const x = gapX + i * (bw + 8);
+    T.drawTile(ctx, tile, x, H - bh - 6, bw, bh, {});
+  });
+  document.title = 'ready';
+})();
+</script>
+</body>
+</html>

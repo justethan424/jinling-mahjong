@@ -57,9 +57,8 @@ for (const cfg of SIZES) {
       const gw = 4 * L.dw + 3 * gap;
       disc[k] = { x: z.align === 'right' ? z.x1 - gw : z.x0, y: z.top, w: gw, h: 2 * L.dh + gap };
     }
-    // 花牌 / 副露展区（按 2 行、最大牌宽计算）
-    const rowH = L.sh + 3;
-    const stripH = rowH * 2;
+    // 花牌 / 副露展区（按 2 行、最大牌宽计算；与 layoutStrip 的 totalH = 2*(sh+3)-3 一致）
+    const stripH = 2 * L.sh + 3;
     const strips = {};
     for (const k of [0, 1, 2, 3]) {
       if (k === 0) {
@@ -88,6 +87,22 @@ for (const cfg of SIZES) {
       for (const k of [0, 1, 2, 3]) {
         assert.ok(!hit(blocks[i].r, cards[k]), `${blocks[i].name} 与头像卡 ${k} 重叠`);
       }
+    }
+
+    // 门前弃牌：自己居中贴在手牌正上方；其余三家各占自家区域，互不交叉
+    const selfD = disc[0];
+    assert.ok(Math.abs(selfD.x + selfD.w / 2 - L.handCenterX) < 2, '自己弃牌应摆在手牌正上方居中');
+    assert.ok(selfD.y + selfD.h <= L.handTop && selfD.y + selfD.h >= L.handTop - 14, '自己弃牌应贴近手牌上沿');
+    const d3 = disc[3], d2 = disc[2], d1 = disc[1];
+    assert.ok(d3.x >= L.strips[3].x0 - 0.5 && d3.x + d3.w <= L.strips[3].x1 + 0.5, '钟山弃牌应在左侧自家区域');
+    assert.ok(d2.x >= L.strips[2].x0 - 0.5 && d2.x + d2.w <= L.strips[2].x1 + 0.5, '玄武弃牌应在右侧自家区域');
+    assert.ok(d1.x >= L.strips[1].x0 - 0.5 && d1.x + d1.w <= L.strips[1].x1 + 0.5, '秦淮弃牌应在右侧自家区域');
+    assert.ok(d2.y + d2.h <= d1.y, '上下两家弃牌不得交叉');
+    assert.ok(d3.y > strips[3].y + strips[3].h - 0.5, '钟山弃牌应在副露下方');
+    assert.ok(d2.y > strips[2].y + strips[2].h - 0.5, '玄武弃牌应在副露下方');
+    assert.ok(d1.y + d1.h <= strips[1].y + 0.5, '秦淮弃牌应在副露上方');
+    for (const k of [0, 1, 2, 3]) {
+      assert.ok(disc[k].x >= 0 && disc[k].x + disc[k].w <= W && disc[k].y >= 0 && disc[k].y + disc[k].h <= H, `弃牌区 ${k} 超出画布`);
     }
 
     // 牌墙不与头像、手牌、展区、弃牌重叠

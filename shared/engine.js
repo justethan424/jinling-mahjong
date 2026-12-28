@@ -93,7 +93,7 @@
     const room = {
       id, name: String(name || '金陵麻将桌').slice(0, 16),
       rules: sanitizeRules(rules),
-      players: [], phase: 'waiting', state: 'waiting', turn: 0, dealer: 0, roundNo: 0,
+      players: [], phase: 'waiting', state: 'waiting', turn: 0, dealer: -1, dealerStreak: 0, dealerDice: null, roundNo: 0,
       wall: [], deadWall: [], dice: [1, 1], pending: null, lastDiscard: null,
       lastAction: null, events: [], eventSeq: 0, settlement: null, history: [],
       kanRecords: [], aiTimer: null, createdAt: Date.now(), updatedAt: Date.now(),
@@ -152,6 +152,14 @@
     if (player) { player.connected = !!connected; notify(room); }
   }
 
+  // 自动理牌：把摸到的牌插到同花色顺序位置；与手牌相同时放在同牌最右侧
+  function insertSorted(hand, tile) {
+    let i = hand.length;
+    while (i > 0 && hand[i - 1] > tile) i--;
+    hand.splice(i, 0, tile);
+    return i;
+  }
+
   // 摸一张牌；摸到 31-41 硬花立即亮出并继续补牌
   function drawOne(room, player, isReplacement) {
     let tile = null;
@@ -165,7 +173,7 @@
         continue;
       }
       tile = card.tile;
-      player.hand.push(tile);
+      insertSorted(player.hand, tile);
       break;
     }
     player.drawnTile = tile;
@@ -215,11 +223,35 @@
     const cut = (d1 + d2) * 2;
     room.wall = deck.slice(cut).concat(deck.slice(0, cut));
     room.kanRecords = [];
+
+    // 定庄（真实麻将规则）：首局掷骰定庄；此后庄家胡牌 / 荒庄连庄，否则下家坐庄
+    const prevSettlement = room.settlement;
+    const prevDealer = room.dealer;
+    let dealerDice = null;
+    let dealerNote = '';
+    if (room.roundNo === 0) {
+      const base = randomInt(4);
+      const dd1 = randomInt(6) + 1;
+      const dd2 = randomInt(6) + 1;
+      dealerDice = [dd1, dd2];
+      room.dealer = (base + dd1 + dd2 - 2) % 4;
+      room.dealerStreak = 0;
+      dealerNote = `掷骰定庄 ${dd1}+${dd2}=${dd1 + dd2}`;
+    } else if (prevSettlement && prevSettlement.type === 'hu' && prevSettlement.winner !== prevDealer) {
+      room.dealer = (prevDealer + 1) % 4;
+      room.dealerStreak = 0;
+      dealerNote = '上局庄家未胡，下家坐庄';
+    } else {
+      room.dealer = prevDealer;
+      room.dealerStreak = (room.dealerStreak || 0) + 1;
+      dealerNote = prevSettlement && prevSettlement.type === 'draw' ? '荒庄连庄' : '庄家胡牌连庄';
+    }
+    room.dealerDice = dealerDice;
+
     room.pending = null;
     room.lastDiscard = null;
     room.settlement = null;
     room.roundNo = room.roundNo + 1;
-    room.dealer = (room.roundNo - 1) % 4;
     room.phase = 'playing';
     room.state = 'discard';
     room.turn = room.dealer;
@@ -239,8 +271,8 @@
     drawOne(room, room.players[room.dealer], false);
     for (const p of room.players) p.hand.sort((a, b) => a - b);
 
-    addEvent(room, `第 ${room.roundNo} 局开始，掷骰 ${d1}+${d2}=${d1 + d2}，${room.players[room.dealer].name} 坐庄`, { type: 'deal', dice: [d1, d2] });
-    room.lastAction = { type: 'deal', dice: [d1, d2], dealer: room.dealer };
+    addEvent(room, `第 ${room.roundNo} 局开始：${dealerNote}，${room.players[room.dealer].name} 坐庄`, { type: 'deal', dice: [d1, d2], dealer: room.dealer });
+    room.lastAction = { type: 'deal', dice: [d1, d2], dealer: room.dealer, dealerDice, note: dealerNote };
     room.scoreBefore = scoreBefore;
     refreshSelfActions(room, room.players[room.dealer]);
     notify(room);
@@ -694,6 +726,7 @@
     return {
       roomId: room.id, roomName: room.name,
       phase: room.phase, state: room.state, turn: room.turn, dealer: room.dealer,
+      dealerStreak: room.dealerStreak || 0, dealerDice: room.dealerDice || null,
       roundNo: room.roundNo, dice: room.dice, rules: room.rules, wallLeft: room.wall.length,
       pending: room.pending ? {
         tile: room.pending.tile, from: room.pending.from,
@@ -726,6 +759,6 @@
   return {
     rooms, randomInt, setUpdateHook, getRoom, createRoom, joinRoom, findOpenRoom,
     authPlayer, setConnected, startGame, applyAction, getVisibleState, destroyRoom, sanitizeRules,
-    aiChooseDiscard, aiChooseClaim, aiChooseSelfAction,
+    aiChooseDiscard, aiChooseClaim, aiChooseSelfAction, insertSorted,
   };
 });

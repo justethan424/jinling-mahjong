@@ -108,6 +108,86 @@ test('完整对局可正常结束并生成结算明细', () => {
   G.destroyRoom(r.roomId);
 });
 
+test('自动理牌：新摸的牌按万筒条风顺序插入手牌', () => {
+  // 单位：6万(5) 插入 [6万(5), 7万(6), 9万(8)] 时应排在原有 6万 之后、7万 之前；6万 在 7万 前
+  const ins = (arr, tile) => { const a = arr.slice(); G.insertSorted(a, tile); return a; };
+  assert.deepEqual(ins([5, 6, 8], 5), [5, 5, 6, 8]);
+  assert.deepEqual(ins([6, 6, 8, 18], 5), [5, 6, 6, 8, 18], '摸到六万应插到七万前面');
+  assert.deepEqual(ins([5, 6, 8], 9), [5, 6, 8, 9]);
+  assert.deepEqual(ins([9, 10, 11], 9), [9, 9, 10, 11], '同牌放在同牌最右侧');
+  assert.deepEqual(ins([], 30), [30]);
+
+  // 整局过程中任何时刻四家手牌都必须有序，且新摸牌始终是新牌最后一张
+  const r = G.createRoom('理牌全程', { aiThinkMs: 100000 }, 3);
+  G.startGame(r.room);
+  clearTimeout(r.room.aiTimer);
+  const isSorted = (a) => a.every((v, i) => i === 0 || a[i - 1] <= v);
+  r.room.players.forEach(p => assert.ok(isSorted(p.hand), '开局手牌应有序'));
+  let steps = 0, drawChecks = 0;
+  while (r.room.phase === 'playing' && steps < 500) {
+    clearTimeout(r.room.aiTimer); r.room.aiTimer = null;
+    let acted = false;
+    for (let s = 0; s < 4; s++) {
+      const payload = decide(r.room, s);
+      if (!payload) continue;
+      G.applyAction(r.room, s, payload);
+      acted = true;
+      break;
+    }
+    if (!acted) break;
+    steps++;
+    for (const p of r.room.players) {
+      assert.ok(isSorted(p.hand), '摸牌后手牌必须按序排列');
+      if (p.drawnTile !== null && p.drawnTile !== undefined) {
+        const li = p.hand.lastIndexOf(p.drawnTile);
+        assert.ok(li >= 0, '新摸的牌应仍在手牌中');
+        assert.ok(li === p.hand.length - 1 || p.hand[li + 1] > p.drawnTile, '同牌应排在已有同牌右侧');
+        drawChecks++;
+      }
+    }
+  }
+  assert.ok(drawChecks > 0, '应实际校验到摸牌');
+  G.destroyRoom(r.roomId);
+});
+
+test('定庄与庄家轮转：首局随机定庄，胡牌/荒庄连庄，未胡则下家坐庄', () => {
+  // 首局：多次开局庄家应分布在多个座位，而不是固定玩家（座位 0）
+  const dealers = new Set();
+  for (let i = 0; i < 40; i++) {
+    const r = G.createRoom('定庄随机', { aiThinkMs: 100000 }, 3);
+    G.startGame(r.room);
+    clearTimeout(r.room.aiTimer);
+    dealers.add(r.room.dealer);
+    G.destroyRoom(r.roomId);
+  }
+  assert.ok(dealers.size >= 3, '首局庄家应随机分布，实际只覆盖 ' + dealers.size + ' 个座位');
+
+  // 多局连打：逐局核对庄家轮转规则
+  const r = G.createRoom('庄家轮转', { aiThinkMs: 100000 }, 3);
+  let rotated = 0, kept = 0, nonPlayerDealer = 0;
+  for (let round = 0; round < 9; round++) {
+    const prevDealer = r.room.dealer;
+    const prevSettlement = r.room.settlement;
+    runOneRound(r.room);
+    const s = r.room.settlement;
+    const dealer = r.room.dealer;
+    assert.equal(s.dealer, dealer, '结算应记录本局庄家');
+    if (round > 0) {
+      if (prevSettlement.type === 'hu' && prevSettlement.winner !== prevDealer) {
+        assert.equal(dealer, (prevDealer + 1) % 4, '上局庄家未胡，应由下家坐庄');
+        rotated++;
+      } else {
+        assert.equal(dealer, prevDealer, prevSettlement.type === 'draw' ? '荒庄应连庄' : '庄家胡牌应连庄');
+        kept++;
+      }
+    }
+    if (dealer !== 0) nonPlayerDealer++;
+  }
+  assert.ok(kept + rotated === 8, '应完成 8 次庄家轮转判定');
+  G.destroyRoom(r.roomId);
+  console.log(`  [庄家轮转] 连庄 ${kept} 次，下家坐庄 ${rotated} 次，非玩家坐庄 ${nonPlayerDealer}/9 局`);
+});
+
 test('多规则组合连续 6 局无卡死', () => {
   const configs = [
     {},

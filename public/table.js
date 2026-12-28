@@ -32,66 +32,96 @@
   function computeLayout(W, H, ui) {
     ui = ui || {};
     const cx = W / 2;
-    const tw = clamp((W * 0.72) / 14.4, 30, 78);
-    const th = Math.min(tw * 1.48, H * 0.22);
-    const dw = clamp(tw * 0.46, 17, 30);
-    const dh = dw * 1.36;
-    const sw = clamp(dw * 0.95, 16, 29);
-    const sh = sw * 1.38;
 
+    // 头像卡（先算：手牌区要避开底部两张头像卡，头像卡始终在最顶层）
     const cw = clamp(W * 0.07, 52, 88);
     const cm = cardMetrics(cw);
     const CH = cm.CH;
-
-    const handTop = H - th - H * 0.03;
-    const handWidth = W * 0.72;
-    const handCenterX = cx - W * 0.022;
-    const handX = handCenterX - handWidth / 2;
-    const handRight = handX + handWidth;
-
-    const wallW = clamp(H * 0.05, 14, 24);
-    const wallH = wallW * 1.42;
-    const wallTopY = H * 0.045;
-    const wallLX = W * 0.195;
-    const wallRX = W * 0.805 - wallW; // 右牌墙左边缘
-    const corridorL = { x0: wallLX + wallW + 5, x1: W * 0.43 };
-    const corridorR = { x0: W * 0.57, x1: wallRX - 5 };
-
-    const consoleW = clamp(W * 0.115, 86, 140);
-    const consoleH = clamp(H * 0.225, 76, 130);
-    const consoleCy = H * 0.46;
-
-    // 右侧头像卡避开 DOM 工具按钮
     const rightEdge = ui.toolsLeft
       ? Math.min(W - W * 0.02, ui.toolsLeft - 6)
       : W - clamp(W * 0.075, 50, 82);
     const rightCardX = rightEdge - cw;
     const bottomCardY = H - CH - H * 0.03;
     const topLeftCardY = Math.max(H * 0.15, (ui.topInset || 0) + 6);
-
-    const selfStripBottom = handTop - 4;
-    const strips = {
-      0: {
-        melds: { x0: handX, x1: cx - W * 0.24, bottom: selfStripBottom, dir: 'up', align: 'left' },
-        flowers: { x0: cx + W * 0.24, x1: handRight, bottom: selfStripBottom, dir: 'up', align: 'right' },
-      },
-      3: { x0: corridorL.x0, x1: corridorL.x1, top: H * 0.145, dir: 'down', align: 'left' },
-      2: { x0: corridorR.x0, x1: corridorR.x1, top: H * 0.145, dir: 'down', align: 'right' },
-      1: { x0: corridorR.x0, x1: corridorR.x1, top: H * 0.47, dir: 'down', align: 'right' },
-    };
-
-    const discards = {
-      0: { x0: corridorL.x0, top: H * 0.49, cols: 4, align: 'left' },
-      3: { x0: corridorL.x0, top: H * 0.33, cols: 4, align: 'left' },
-      2: { x0: W * 0.44, top: H * 0.16, cols: 4, align: 'left' },
-      1: { x1: corridorR.x1, top: H * 0.31, cols: 4, align: 'right' },
-    };
-
     const avatars = {
       0: { x: W * 0.016, y: bottomCardY },
       3: { x: W * 0.016, y: topLeftCardY },
       2: { x: rightCardX, y: H * 0.07 },
       1: { x: rightCardX, y: bottomCardY },
+    };
+
+    // 手牌区：占满底部两张头像卡之间的宽度，按 14 张反推最大牌宽
+    const HAND_GAP_K = 1.02;
+    const handLeft = avatars[0].x + cw + 8;
+    const handRightLimit = avatars[1].x - 8;
+    const tw = clamp((handRightLimit - handLeft) / (13 * HAND_GAP_K + 1), 32, 84);
+    const th = tw * 1.42;
+    const handWidth = 13 * HAND_GAP_K * tw + tw;
+    const handCenterX = (handLeft + handRightLimit) / 2;
+    const handX = handCenterX - handWidth / 2;
+    const handRight = handX + handWidth;
+    const handTop = H - th - H * 0.03;
+
+    // 小牌基准尺寸（弃牌 / 副露 / 花牌），极端矮屏时再整体收缩
+    const gapV = 5;
+    const topY = Math.max(H * 0.135, 48);
+    const bottomLimit = handTop - 8;
+    let dw = clamp(tw * 0.46, 17, 30);
+    let dh = dw * 1.36;
+    let discGap = Math.max(2, dw * 0.1);
+    let sw = clamp(dw * 0.95, 16, 29);
+    let sh = sw * 1.38;
+    let stripH = 2 * sh + 3;
+    let discH = 2 * dh + discGap;
+    const needRight = 2 * (stripH + gapV + discH);
+    const availRight = bottomLimit - topY;
+    if (needRight > availRight && availRight > 40) {
+      const k = clamp(availRight / needRight, 0.6, 1);
+      dw *= k; dh *= k; discGap = Math.max(2, dw * 0.1);
+      sw *= k; sh = sw * 1.38; stripH = 2 * sh + 3; discH = 2 * dh + discGap;
+    }
+    const discW = 4 * dw + 3 * discGap;
+
+    // 牌墙
+    const wallW = clamp(H * 0.05, 14, 24);
+    const wallH = wallW * 1.42;
+    const wallTopY = H * 0.045;
+    const wallLX = W * 0.195;
+    const wallRX = W * 0.805 - wallW;
+
+    const consoleW = clamp(W * 0.115, 86, 140);
+    const consoleH = clamp(H * 0.225, 76, 130);
+    const consoleCy = H * 0.46;
+
+    // 左右走廊：牌墙与中央信息台之间
+    const corridorL = { x0: wallLX + wallW + 6, x1: Math.min(W * 0.43, cx - consoleW / 2 - 8) };
+    const corridorR = { x0: Math.max(W * 0.57, cx + consoleW / 2 + 8), x1: wallRX - 6 };
+
+    // 各家「门前」分区：弃牌独立成块，不与副露/花牌缠绕
+    //  自己（下）：弃牌居中摆在手牌正上方；副露与花牌并排放在左下（把右下通道让给右家，互不交错）
+    //  钟山（左）：左走廊 副露 → 弃牌
+    //  玄武（上/右上）：右走廊上段 副露 → 弃牌
+    //  秦淮（右/右下）：右走廊下段 弃牌 → 副露（副露贴手牌上沿）
+    const selfStripBottom = handTop - 6;
+    const selfDiscX0 = handCenterX - discW / 2;
+    const selfZoneL = handX;
+    const selfZoneR = selfDiscX0 - 8;
+    const selfSplit = selfZoneL + (selfZoneR - selfZoneL) * 0.55;
+    const strips = {
+      0: {
+        melds: { x0: selfZoneL, x1: selfSplit, bottom: selfStripBottom, dir: 'up', align: 'left' },
+        flowers: { x0: selfSplit + 6, x1: selfZoneR, bottom: selfStripBottom, dir: 'up', align: 'right' },
+      },
+      3: { x0: corridorL.x0, x1: corridorL.x1, top: topY, dir: 'down', align: 'left' },
+      2: { x0: corridorR.x0, x1: corridorR.x1, top: topY, dir: 'down', align: 'right' },
+      1: { x0: corridorR.x0, x1: corridorR.x1, top: bottomLimit - stripH, dir: 'down', align: 'right' },
+    };
+
+    const discards = {
+      0: { x0: selfDiscX0, top: handTop - 8 - discH, cols: 4, align: 'left' },
+      3: { x0: corridorL.x0, top: topY + stripH + gapV, cols: 4, align: 'left' },
+      2: { x1: corridorR.x1, top: topY + stripH + gapV, cols: 4, align: 'right' },
+      1: { x1: corridorR.x1, top: bottomLimit - stripH - gapV - discH, cols: 4, align: 'right' },
     };
 
     const stripAnchor = {};
@@ -110,12 +140,14 @@
       discardCenter[k] = { x, y: z.top + dh };
     }
 
+    // 左上角「剩余硬花」徽标避开顶部 HUD 文字
+    const badgeX = Math.max(W * 0.20, (ui.hudRight || 0) + 8);
     const avatarCenter = {};
     for (const k of [0, 1, 2, 3]) avatarCenter[k] = { x: avatars[k].x + cw / 2, y: avatars[k].y + CH / 2 };
 
     return {
-      W, H, cx, tw, th, dw, dh, sw, sh, cw, CH, cm,
-      handX, handRight, handTop, handWidth, handCenterX,
+      W, H, cx, tw, th, dw, dh, sw, sh, cw, CH, cm, badgeX,
+      handX, handRight, handTop, handWidth, handCenterX, handGapK: HAND_GAP_K,
       wallW, wallH, wallTopY, wallLX, wallRX,
       console: { x: cx - consoleW / 2, y: consoleCy - consoleH / 2, w: consoleW, h: consoleH, cx, cy: consoleCy },
       strips, discards, avatars,
@@ -280,7 +312,7 @@
     resize() {
       const parent = this.canvas.parentElement || document.body;
       const rect = parent.getBoundingClientRect();
-      this.dpr = Math.min(2, window.devicePixelRatio || 1);
+      this.dpr = Math.min(3, Math.max(1, window.devicePixelRatio || 1));
       this.W = Math.max(560, Math.round(rect.width));
       this.H = Math.max(300, Math.round(rect.height));
       this.canvas.width = Math.round(this.W * this.dpr);
@@ -297,7 +329,11 @@
       if (prev && prev.roomId === state.roomId && prev.roundNo === state.roundNo && state.lastAction) {
         this.detectAnimation(prev, state);
       }
-      if (state.lastAction && state.lastAction.type === 'hu') {
+      if (state.lastAction && state.lastAction.type === 'deal') {
+        const d = state.players[state.dealer];
+        const nm = d ? String(d.name).replace(/^AI[·.]?/, '') : '';
+        this.showBanner(`${nm} 坐庄 · ${state.lastAction.note || ''}`, 1900);
+      } else if (state.lastAction && state.lastAction.type === 'hu') {
         const win = state.settlement;
         if (win && win.type === 'hu') {
           this.showBanner(`${win.winnerName} ${win.winType === 'zimo' ? '自摸' : '胡牌'} · ${win.winTileName} · ${win.totalFlowers} 花`, 2600);
@@ -400,13 +436,18 @@
     clearSelection() { this.selectedIndex = -1; this.selectedTile = null; this.render(); }
 
     measureUI() {
-      const ui = { topInset: 0, toolsLeft: null, bar: null };
+      const ui = { topInset: 0, toolsLeft: null, bar: null, hudRight: 0 };
       try {
         const cr = this.canvas.getBoundingClientRect();
         const tb = document.querySelector('.topbar');
         if (tb) {
           const b = tb.getBoundingClientRect();
           if (b.height > 0 && b.bottom > cr.top) ui.topInset = b.bottom - cr.top;
+        }
+        const tl = document.querySelector('.topbar-left');
+        if (tl) {
+          const b = tl.getBoundingClientRect();
+          if (b.width > 0) ui.hudRight = b.right - cr.left;
         }
         const tools = document.getElementById('side-tools');
         if (tools) {
@@ -488,7 +529,11 @@
       ctx.strokeStyle = '#e2b968'; ctx.lineWidth = 1.5; ctx.stroke();
       ctx.fillStyle = '#f9e5b5';
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.font = `700 ${Math.round(clamp(H * 0.046, 13, 20))}px ${FONT_UI}`;
+      let fs = Math.round(clamp(H * 0.046, 13, 20));
+      ctx.font = `700 ${fs}px ${FONT_UI}`;
+      while (fs > 10 && ctx.measureText(this.banner.text).width > bw - 18) {
+        fs--; ctx.font = `700 ${fs}px ${FONT_UI}`;
+      }
       ctx.fillText(this.banner.text, cx, by + bh / 2);
       ctx.restore();
     }
@@ -556,7 +601,7 @@
       ctx.save();
       ctx.font = `600 ${Math.round(clamp(L.H * 0.036, 11, 16))}px ${FONT_UI}`;
       const w = ctx.measureText(txt).width + 22, h = clamp(L.H * 0.064, 22, 32);
-      const x = L.W * 0.20, y = L.H * 0.048;
+      const x = L.badgeX !== undefined ? L.badgeX : L.W * 0.20, y = L.H * 0.048;
       T.roundRect(ctx, x, y, w, h, 6);
       ctx.fillStyle = 'rgba(8,28,26,0.86)'; ctx.fill();
       ctx.strokeStyle = 'rgba(226,185,104,0.35)'; ctx.lineWidth = 1; ctx.stroke();
@@ -622,16 +667,20 @@
       ctx.fillStyle = bg; ctx.fill();
       ctx.strokeStyle = 'rgba(226,185,104,0.85)'; ctx.lineWidth = 2; ctx.stroke();
 
-      T.roundRect(ctx, x + cw * 0.13, y + ch * 0.07, cw * 0.74, ch * 0.17, 5);
-      ctx.fillStyle = 'rgba(0,0,0,0.32)'; ctx.fill();
-      const winds = ['东', '南', '西', '北'];
-      const wind = winds[(s.roundNo - 1 + 3) % 4] || '东';
-      ctx.fillStyle = '#d6c8a2'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.font = `700 ${Math.round(clamp(ch * 0.12, 12, 20))}px ${FONT_KAI}`;
-      ctx.fillText('东', x + cw * 0.24, y + ch * 0.155);
-      ctx.fillText('南', x + cw * 0.76, y + ch * 0.155);
-      ctx.fillText('西', x + cw * 0.24, y + ch * 0.62);
-      ctx.fillText(wind, x + cw * 0.76, y + ch * 0.62);
+      // 庄家标签（庄家按真实规则轮转，不再固定显示东南西北）
+      const dealer = s.players && s.players[s.dealer];
+      const dName = dealer ? String(dealer.name || '').replace(/^AI[·.]?/, '') : '';
+      T.roundRect(ctx, x + cw * 0.1, y + ch * 0.065, cw * 0.8, ch * 0.185, 5);
+      ctx.fillStyle = 'rgba(0,0,0,0.34)'; ctx.fill();
+      ctx.fillStyle = '#f6c85f';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      const tag = `庄·${dName}`;
+      let tfs = Math.round(clamp(ch * 0.115, 11, 18));
+      ctx.font = `700 ${tfs}px ${FONT_UI}`;
+      while (tfs > 8 && ctx.measureText(tag).width > cw * 0.74) {
+        tfs--; ctx.font = `700 ${tfs}px ${FONT_UI}`;
+      }
+      ctx.fillText(tag, x + cw / 2, y + ch * 0.158);
 
       T.roundRect(ctx, x + cw * 0.21, y + ch * 0.27, cw * 0.58, ch * 0.27, 5);
       ctx.fillStyle = '#0a1b1a'; ctx.fill();
@@ -707,12 +756,19 @@
       const hand = p.hand || [];
       const n = hand.length;
       if (!n) { L.handRects = []; return; }
-      const { tw, th, cx } = L;
-      const gap = tw * 1.03;
+      const { tw, th } = L;
+      const gap = tw * (L.handGapK || 1.02);
       const total = (n - 1) * gap + tw;
       const startX = L.handCenterX - total / 2;
       const baseY = L.handTop;
       const lift = Math.min(16, L.H * 0.042);
+      // 自动理牌后，新摸的牌是手牌中该牌值的最后一张
+      let drawnIdx = -1;
+      if (p.drawnTile !== null && p.drawnTile !== undefined) {
+        for (let i = n - 1; i >= 0; i--) {
+          if (hand[i] === p.drawnTile) { drawnIdx = i; break; }
+        }
+      }
       const rects = new Array(n);
       const drawOne = (i) => {
         const t = hand[i];
@@ -721,7 +777,7 @@
         const y = baseY - (isSel ? lift : 0);
         paintTile(ctx, t, x, y, tw, th, {
           selected: isSel,
-          highlight: p.drawnTile !== null && p.drawnTile !== undefined && i === n - 1 && !isSel,
+          highlight: i === drawnIdx && !isSel,
         });
       };
       for (let i = 0; i < n; i++) {
@@ -794,9 +850,18 @@
       ctx.font = `600 ${Math.round(clamp(m.pillH * 0.62, 9, 14))}px ${FONT_UI}`;
       ctx.fillText(`硬花×${fc}`, x + cw / 2, tagY + m.pillH / 2 + 0.5);
 
+      // 门风标记（庄家为东，按出牌顺序依次南西北）
+      const br = clamp(cw * 0.15, 8, 12);
+      const wx = x + br * 0.55, wy = y + br * 0.55;
+      ctx.beginPath(); ctx.arc(wx, wy, br, 0, Math.PI * 2);
+      ctx.fillStyle = '#123a5c'; ctx.fill();
+      ctx.strokeStyle = '#e2b968'; ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.fillStyle = '#eaf3ff';
+      ctx.font = `700 ${Math.round(br * 1.15)}px ${FONT_KAI}`;
+      ctx.fillText(['东', '南', '西', '北'][(((p.seat - s.dealer) % 4) + 4) % 4] || '东', wx, wy + 0.5);
+
       // 庄家标记
       if (s.dealer === p.seat) {
-        const br = clamp(cw * 0.15, 8, 12);
         const bx = x + cw - br * 0.55, by = y + br * 0.55;
         ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2);
         ctx.fillStyle = '#b4231d'; ctx.fill();

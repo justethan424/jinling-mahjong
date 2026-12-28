@@ -103,7 +103,8 @@ button:active { transform: scale(0.98); }
 #side-tools { position: absolute; right: calc(4px + env(safe-area-inset-right)); top: 22%; z-index: 6; display: flex; flex-direction: column; gap: 7px; }
 .tool-btn { min-width: 44px; min-height: 44px; padding: 5px 6px; border-radius: 10px; border: 1px solid rgba(226,185,104,0.45); background: rgba(8,24,22,0.78); color: var(--gold-soft); font-size: 11.5px; font-weight: 600; cursor: pointer; }
 .tool-btn:active { transform: scale(0.95); background: rgba(226,185,104,0.22); }
-#action-bar { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(23% + env(safe-area-inset-bottom)); z-index: 7; display: flex; flex-direction: column; align-items: center; gap: 5px; pointer-events: none; max-width: 76%; }
+#action-bar { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); z-index: 7; display: flex; flex-direction: column; align-items: center; gap: 5px; pointer-events: none; max-width: 76%; padding: 8px 12px 10px; border-radius: 14px; background: rgba(7,24,22,0.94); border: 1px solid rgba(226,185,104,0.6); box-shadow: 0 10px 26px rgba(0,0,0,0.45); transition: opacity 0.12s ease; }
+#action-bar.hidden { opacity: 0; visibility: hidden; padding: 0; border-color: transparent; box-shadow: none; }
 #action-bar > * { pointer-events: auto; }
 .action-status { font-size: 11.5px; color: #f3e8cb; background: rgba(6,22,19,0.82); border: 1px solid rgba(226,185,104,0.3); padding: 4px 12px; border-radius: 12px; text-align: center; white-space: nowrap; }
 .action-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; }

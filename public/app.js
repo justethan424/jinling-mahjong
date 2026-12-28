@@ -140,11 +140,14 @@
   }
 
   function renderActions(state) {
+    const bar = $('action-bar');
     const box = $('action-buttons');
     const status = $('action-status');
     const a = state.myActions || {};
     box.innerHTML = '';
+    let hasBtn = false;
     const addBtn = (label, cls, handler, disabled) => {
+      hasBtn = true;
       const b = document.createElement('button');
       b.className = 'act-btn ' + (cls || '');
       b.textContent = label;
@@ -152,9 +155,13 @@
       b.onclick = handler;
       box.appendChild(b);
     };
+    // 只有需要玩家决策时才在桌面中央（信息台上方）弹出提示与按钮；
+    // 其余时间隐藏，保证信息台与各家门前弃牌完全可见
+    const finish = () => { bar.classList.toggle('hidden', !hasBtn); };
 
     if (state.phase === 'ended') {
       status.textContent = '本局结束，查看结算明细';
+      finish();
       return;
     }
     if (a.canPass) {
@@ -164,6 +171,7 @@
       if (a.canKong) addBtn('杠 ' + tileName, 'kong', () => sendAction({ action: 'kong', claimType: 'kong', tile: a.tile }));
       if (a.canPong) addBtn('碰 ' + tileName, 'primary', () => sendAction({ action: 'pong', claimType: 'pong', tile: a.tile }));
       addBtn('过', '', () => sendAction({ action: 'pass' }));
+      finish();
       return;
     }
     if (a.canPlay) {
@@ -178,6 +186,7 @@
           if (sel === null || sel === undefined) return toast('请先点选一张手牌');
           sendAction({ action: 'play', tile: sel });
         }, sel === null || sel === undefined);
+      finish();
       return;
     }
     if (state.pending && state.pending.seats && state.pending.seats.length) {
@@ -186,6 +195,7 @@
       const p = state.players[state.turn];
       status.textContent = `${p ? p.name : ''} 思考中…`;
     }
+    finish();
   }
 
   function sendAction(payload) {
