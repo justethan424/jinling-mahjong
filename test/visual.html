@@ -68,6 +68,11 @@
   const state = makeScene(scene);
   const table = new window.MahjongTable(document.getElementById('table'), {});
   table.setState(state);
+  if (params.has('sel')) {
+    table.selectedTile = Number(params.get('sel'));
+    table.selectedIndex = state.players[0].hand.indexOf(table.selectedTile);
+    table.render();
+  }
   window.__table = table;
   document.title = 'ready';
 })();

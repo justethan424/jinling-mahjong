@@ -595,7 +595,7 @@
     notify(room);
   }
 
-  /* ---------- AI 决策 ---------- */
+  /* ---------- 宗师级 AI 决策（牌效 + 进张 + 门清/花数 + 攻防） ---------- */
   const shantenCache = new Map();
   function cachedShanten(hand, melds, rules) {
     const key = hand.join(',') + '|' + melds.length + '|' + (rules.pair258 ? 1 : 0) +
@@ -603,36 +603,89 @@
     let v = shantenCache.get(key);
     if (v === undefined) {
       v = R.shanten(hand, melds, rules);
-      if (shantenCache.size > 40000) shantenCache.clear();
+      if (shantenCache.size > 60000) shantenCache.clear();
       shantenCache.set(key, v);
     }
     return v;
+  }
+
+  // 仅基于公开信息（自己手牌 + 四家弃牌 + 明副露）估算剩余张数与现物安全度
+  function visibleInfo(player, room) {
+    const n = R.BASIC_TILE_COUNT;
+    const remain = new Array(n).fill(4);
+    const riverSeen = new Array(n).fill(0);
+    const myRiver = new Array(n).fill(0);
+    const dec = (t) => { if (t >= 0 && t < n) remain[t] = Math.max(0, remain[t] - 1); };
+    for (const t of player.hand) dec(t);
+    for (const p of room.players) {
+      for (const m of (p.melds || [])) for (const t of m.tiles) dec(t);
+      for (const t of (p.discards || [])) {
+        dec(t);
+        riverSeen[t]++;
+        if (p.seat === player.seat) myRiver[t]++;
+      }
+    }
+    return { remain, riverSeen, myRiver };
   }
 
   function aiChooseDiscard(player, room) {
     const hand = player.hand;
     const melds = player.melds;
     const rules = room.rules;
-    if (hand.length === 1) return hand[0];
+    if (hand.length <= 1) return hand.length ? hand[0] : 0;
+
+    const info = visibleInfo(player, room);
+    const hardNeed = melds.length > 0 && player.flowers.length < rules.minHardFlowers;
+    const wallLeft = room.wall.length;
+    const opponents = room.players.filter(p => p.seat !== player.seat);
+    const threat = opponents.filter(p => p.discards.length >= 7 || p.melds.length >= 2).length;
+    let defenseW = (threat > 0 || wallLeft <= 45)
+      ? (0.55 + threat * 0.45 + (wallLeft <= 45 ? 0.55 : 0)) : 0.12;
+
     let bestTile = hand[0], bestScore = -Infinity;
     const seen = new Set();
-    const hardNeed = !player.canHuSelf && player.flowers.length < rules.minHardFlowers;
     for (const tile of hand) {
       if (seen.has(tile)) continue;
       seen.add(tile);
       const rest = hand.slice();
       rest.splice(rest.indexOf(tile), 1);
       const sh = cachedShanten(rest, melds, rules);
-      const counts = R.countsFrom(rest);
-      let useful = 0;
+
+      // 有效进张按场上剩余张数加权，听牌张权重最高
+      let ukeire = 0, tenpaiWaits = 0, shapeUp = 0;
       for (let t = 0; t < R.BASIC_TILE_COUNT; t++) {
-        if (counts[t] >= 4) continue;
+        const avail = info.remain[t];
+        if (avail <= 0) continue;
         const sh2 = cachedShanten(rest.concat([t]), melds, rules);
-        if (sh2 < sh) useful += sh2 === -1 ? 14 : 4;
-        else if (sh2 === sh) useful += 0.4;
+        if (sh2 < sh) {
+          ukeire += avail * (sh2 === -1 ? 5 : 1);
+          if (sh2 === -1) tenpaiWaits += avail;
+        } else if (sh2 === sh && sh <= 1) {
+          shapeUp += avail * 0.22;
+        }
       }
-      const centerBonus = tile < 27 ? 0.7 - Math.abs((tile % 9) - 4) * 0.09 : (tile >= 27 ? 0.2 : -0.5);
-      const score = -sh * 24 + useful + centerBonus + (hardNeed && tile >= 27 ? 0.5 : 0);
+      // 自己听牌 / 一向听时以进攻为主，否则按对手威胁防守
+      const atk = sh === 0 ? 0.18 : (sh === 1 ? 0.5 : 1);
+      const defW = defenseW * atk;
+
+      // 花色集中度：混一色 / 清一色是大胡，硬花不足时更有价值
+      const suits = [0, 0, 0];
+      for (const t of rest) if (t < 27) suits[Math.floor(t / 9)]++;
+      const suitMax = Math.max(suits[0], suits[1], suits[2]);
+      const suitBonus = (suitMax >= 9 ? 7 : suitMax >= 7 ? 2.5 : 0) + (hardNeed ? suitMax * 0.4 : 0);
+
+      // 孤张字牌早打；中张留牌潜力高；现物绝对安全
+      const restCount = rest.filter(x => x === tile).length;
+      const loneHonor = tile >= 27 && restCount === 0 ? 3.2 : 0;
+      const center = tile < 27 ? 0.8 - Math.abs((tile % 9) - 4) * 0.1 : 0.35;
+      const danger = info.myRiver[tile] > 0 ? 0
+        : (tile < 27
+          ? (1 - info.riverSeen[tile] / 4) * (1.4 - Math.abs((tile % 9) - 4) * 0.15)
+          : (info.riverSeen[tile] > 0 ? 0.22 : 0.65));
+      const windKeep = R.isWind(tile) && restCount >= 1 ? 0.8 : 0; // 风对软花
+
+      const score = -sh * 42 + ukeire * 1.35 + tenpaiWaits * 2.4 + shapeUp + suitBonus
+        + loneHonor + center + windKeep - danger * 28 * defW;
       if (score > bestScore) { bestScore = score; bestTile = tile; }
     }
     return bestTile;
@@ -643,15 +696,29 @@
     if (!option) return { action: 'pass' };
     const actions = option.actions;
     if (actions.includes('hu')) return { action: 'hu', claimType: 'hu' };
-    if (actions.includes('kong')) return { action: 'kong', claimType: 'kong', tile: pending.tile };
-    if (actions.includes('pong')) {
-      const canOpenHu = player.flowers.length >= room.rules.minHardFlowers;
-      const rest = player.hand.filter(t => t !== pending.tile);
-      const before = cachedShanten(player.hand.concat([pending.tile]), player.melds, room.rules);
-      const after = cachedShanten(rest, player.melds.concat([{ type: 'pong', tiles: [pending.tile, pending.tile, pending.tile] }]), room.rules);
-      if (canOpenHu ? (after <= before) : (after < before - 1)) {
-        return { action: 'pong', claimType: 'pong', tile: pending.tile };
+
+    const rules = room.rules;
+    const t = pending.tile;
+    const info = visibleInfo(player, room);
+    const hardEnough = player.flowers.length >= rules.minHardFlowers;
+
+    if (actions.includes('kong')) {
+      // 明杠破门清：仅在已可胡或该牌已被打尽（抢张断牌）时杠
+      if ((hardEnough && player.melds.length > 0) || info.remain[t] === 0) {
+        return { action: 'kong', claimType: 'kong', tile: t };
       }
+    }
+    if (actions.includes('pong')) {
+      const rest = player.hand.filter(x => x !== t);
+      const afterMelds = player.melds.concat([{ type: 'pong', tiles: [t, t, t] }]);
+      const before = cachedShanten(player.hand.concat([t]), player.melds, rules);
+      const after = cachedShanten(rest, afterMelds, rules);
+      const wind = R.isWind(t);
+      // 硬花不足时碰牌会失去门清胡资格，除非碰后能直接听牌或凑出风碰软花补足门槛
+      const openOK = hardEnough || (wind && player.flowers.length + 1 >= rules.minHardFlowers) ||
+        (player.melds.length > 0 && after <= 0);
+      const gain = after === 0 || after < before - 1 || (after === before - 1 && (wind || room.wall.length > 40));
+      if (openOK && gain) return { action: 'pong', claimType: 'pong', tile: t };
     }
     return { action: 'pass' };
   }
@@ -661,10 +728,26 @@
       winContext(room, player, 'zimo', player.drawnTile, player.kongDraw))) {
       return { action: 'hu', claimType: 'zimo' };
     }
-    const concealedKong = player.selfActions && player.selfActions.find(a => a.type === 'concealedKong');
-    if (concealedKong) return { action: 'kong', claimType: 'concealedKong', tile: concealedKong.tile };
-    const addedKong = player.selfActions && player.selfActions.find(a => a.type === 'addedKong');
-    if (addedKong) return { action: 'kong', claimType: 'addedKong', tile: addedKong.tile };
+    const rules = room.rules;
+    const info = visibleInfo(player, room);
+    const before = cachedShanten(player.hand, player.melds, rules);
+    for (const sa of (player.selfActions || [])) {
+      const nextHand = player.hand.slice();
+      let removed = 0;
+      for (let i = nextHand.length - 1; i >= 0 && removed < 4; i--) {
+        if (nextHand[i] === sa.tile) { nextHand.splice(i, 1); removed++; }
+      }
+      if (removed < 4) continue;
+      const after = cachedShanten(nextHand, player.melds, rules);
+      // 暗杠不破门清；只有不破坏牌型（向听不恶化超过 1）才杠
+      if (sa.type === 'concealedKong' && after <= before + 1) {
+        return { action: 'kong', claimType: sa.type, tile: sa.tile };
+      }
+      // 加杠需该牌已基本绝张，避免被抢杠
+      if (sa.type === 'addedKong' && info.remain[sa.tile] <= 0 && after <= before + 1) {
+        return { action: 'kong', claimType: sa.type, tile: sa.tile };
+      }
+    }
     return null;
   }
 

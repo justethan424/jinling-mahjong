@@ -78,18 +78,26 @@ for (const cfg of SIZES) {
       assert.ok(!hit(rivers[i], con), `弃牌河 ${i} 压住信息台`);
     }
 
-    // 弃牌落点：12 张全部落在自家河内且互不重叠
+    // 弃牌落点：12 张全部落在自家河内且互不重叠；上下竖放、左右横放（一头对自己一头对对家）
     for (const k of [0, 1, 2, 3]) {
       const tiles = Array.from({ length: 12 }, (_, i) => i);
       const placed = layoutDiscards(tiles, L.rivers[k], L.dw, L.dh, L.discGap);
       assert.equal(placed.length, 12);
+      const land = (k === 1 || k === 3);
       for (const t of placed) {
-        assert.ok(t.x >= rivers[k].x - 0.5 && t.x + t.w <= rivers[k].x + rivers[k].w + 0.5, `弃牌 ${k} 横向越界`);
-        assert.ok(t.y >= rivers[k].y - 0.5 && t.y + t.h <= rivers[k].y + rivers[k].h + 0.5, `弃牌 ${k} 纵向越界`);
+        if (land) {
+          assert.equal(t.rot, Math.PI / 2, `左右家弃牌 ${k} 应横放`);
+          assert.ok(Math.abs(t.cellW - L.dh) < 0.5 && Math.abs(t.cellH - L.dw) < 0.5, '横放弃牌格子尺寸不对');
+        } else {
+          assert.equal(t.rot, 0, `上下家弃牌 ${k} 应竖放`);
+          assert.ok(Math.abs(t.cellW - L.dw) < 0.5 && Math.abs(t.cellH - L.dh) < 0.5, '竖放弃牌格子尺寸不对');
+        }
+        assert.ok(t.cellX >= rivers[k].x - 0.5 && t.cellX + t.cellW <= rivers[k].x + rivers[k].w + 0.5, `弃牌 ${k} 横向越界`);
+        assert.ok(t.cellY >= rivers[k].y - 0.5 && t.cellY + t.cellH <= rivers[k].y + rivers[k].h + 0.5, `弃牌 ${k} 纵向越界`);
       }
       for (let i = 0; i < placed.length; i++) for (let j = i + 1; j < placed.length; j++) {
-        assert.ok(!hit({ x: placed[i].x, y: placed[i].y, w: placed[i].w, h: placed[i].h },
-          { x: placed[j].x, y: placed[j].y, w: placed[j].w, h: placed[j].h }), `弃牌河 ${k} 内牌张重叠`);
+        assert.ok(!hit({ x: placed[i].cellX, y: placed[i].cellY, w: placed[i].cellW, h: placed[i].cellH },
+          { x: placed[j].cellX, y: placed[j].cellY, w: placed[j].cellW, h: placed[j].cellH }), `弃牌河 ${k} 内牌张重叠`);
       }
     }
 

@@ -69,7 +69,7 @@
   function speak(text) {
     if (!soundOn || !text) return;
     const now = Date.now();
-    if (now - lastSpokenAt < 180) return;
+    if (now - lastSpokenAt < 80) return;
     lastSpokenAt = now;
     try {
       if (window.AndroidTTS && typeof window.AndroidTTS.speak === 'function') {
@@ -97,7 +97,13 @@
     return R.tileName(tile);
   }
 
-  // 事件流驱动的声音与语音播报（打牌、碰、杠、胡）
+  function whoName(state, seat) {
+    const p = state.players && state.players[seat];
+    if (!p) return '';
+    return seat === (state.mySeat || 0) ? '你' : String(p.name || '').replace(/^AI[·.]?/, '');
+  }
+
+  // 事件流驱动的声音与语音播报（谁打出什么牌 / 碰 / 杠 / 胡）
   function handleEvents(state) {
     const evs = state.events || [];
     const roundKey = state.roomId + '|' + state.roundNo;
@@ -105,19 +111,20 @@
     for (const ev of evs) {
       if (ev.seq <= lastEventSeq) continue;
       lastEventSeq = ev.seq;
+      const who = whoName(state, ev.seat);
       if (ev.type === 'play') {
         playSound('play');
-        speak(tileSpeech(ev.tile));
+        speak(`${who}打出${tileSpeech(ev.tile)}`);
       } else if (ev.type === 'pong') {
         playSound('kong');
-        speak('碰');
+        speak(`${who}碰${tileSpeech(ev.tile)}`);
       } else if (ev.type === 'kong') {
         playSound('kong');
-        speak('杠');
+        speak(`${who}杠${tileSpeech(ev.tile)}`);
       } else if (ev.type === 'hu') {
         playSound('hu');
         const ws = state.settlement;
-        speak(ws && ws.winType === 'zimo' ? '自摸' : '胡牌');
+        speak(`${who}${ws && ws.winType === 'zimo' ? '自摸' : '胡牌'}`);
       }
     }
   }

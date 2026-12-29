@@ -79,13 +79,15 @@
       ringH = 2 * (2 * dh + gap) + 2 * ringGap + (6 * dw + 5 * gap);
       if (ringH > availH) dw *= availH / ringH; else break;
     }
+    dw = Math.max(11, dw * 0.88); // 弃牌略缩小，牌河更舒展
     gap = Math.max(1.5, dw * 0.1);
     dh = dw * 1.36;
     ringGap = Math.max(4, Math.round(dw * 0.22));
     const riverW_H = 6 * dw + 5 * gap;
     const riverH_H = 2 * dh + gap;
-    const riverW_V = 2 * dw + gap;
-    const riverH_V = 6 * dh + 5 * gap;
+    // 左右两家弃牌横放：一头朝自己、一头朝对家（与上下家朝向一致）
+    const riverW_V = 2 * dh + gap;
+    const riverH_V = 6 * dw + 5 * gap;
     const cs = riverW_H;
     const ringCy = (ringTop + ringBottom) / 2;
     const consoleRect = { x: cx - cs / 2, y: ringCy - cs / 2, w: cs, h: cs, cx, cy: ringCy };
@@ -194,14 +196,26 @@
   }
 
   /* ---------- 弃牌排布：每家独立 2×6 弃牌河 ---------- */
+  // 上下两家竖放、左右两家横放，使每张弃牌的一头朝打出者、一头朝其对家
   function layoutDiscards(tiles, river, dw, dh, gap) {
     const list = (tiles || []).slice(-(river.cols * river.rows));
     const out = [];
+    const land = river.mode === 'v';
+    const cellW = land ? dh : dw;
+    const cellH = land ? dw : dh;
     for (let i = 0; i < list.length; i++) {
       let col, row;
       if (river.mode === 'h') { row = Math.floor(i / river.cols); col = i % river.cols; }
       else { col = Math.floor(i / river.rows); row = i % river.rows; }
-      out.push({ tile: list[i], x: river.x0 + col * (dw + gap), y: river.y0 + row * (dh + gap), w: dw, h: dh });
+      const cellX = river.x0 + col * (cellW + gap);
+      const cellY = river.y0 + row * (cellH + gap);
+      // 横放时绕格子中心旋转 90°，牌面恰好落在 cellW × cellH 内
+      const x = land ? cellX + (dh - dw) / 2 : cellX;
+      const y = land ? cellY - (dh - dw) / 2 : cellY;
+      out.push({
+        tile: list[i], x, y, w: dw, h: dh,
+        cellX, cellY, cellW, cellH, rot: land ? Math.PI / 2 : 0,
+      });
     }
     return out;
   }
@@ -702,11 +716,24 @@
       ctx.stroke();
 
       const dz = layoutDiscards(p.discards, river, L.dw, L.dh, L.discGap);
+      const sel = this.selectedTile;
       for (let i = 0; i < dz.length; i++) {
         const d = dz[i];
-        paintTile(ctx, d.tile, d.x, d.y, d.w, d.h, {});
+        const match = sel !== null && sel !== undefined && d.tile === sel;
+        paintTile(ctx, d.tile, d.x, d.y, d.w, d.h, { rotation: d.rot, highlight: match });
+        if (match) {
+          // 选中手牌时，桌面上所有相同弃牌用亮青绿外框 + 柔光凸显
+          ctx.save();
+          ctx.shadowColor = '#5cf2c2';
+          ctx.shadowBlur = 9;
+          T.roundRect(ctx, d.cellX - 2, d.cellY - 2, d.cellW + 4, d.cellH + 4, Math.max(3, d.cellW * 0.16));
+          ctx.strokeStyle = '#5cf2c2';
+          ctx.lineWidth = 2.2;
+          ctx.stroke();
+          ctx.restore();
+        }
         if (i === dz.length - 1) {
-          T.roundRect(ctx, d.x - 1.5, d.y - 1.5, d.w + 3, d.h + 3, Math.max(3, d.w * 0.16));
+          T.roundRect(ctx, d.cellX - 1.5, d.cellY - 1.5, d.cellW + 3, d.cellH + 3, Math.max(3, d.cellW * 0.16));
           ctx.strokeStyle = 'rgba(255,214,106,0.95)';
           ctx.lineWidth = 1.6;
           ctx.stroke();
@@ -714,7 +741,7 @@
       }
       if (dz.length) {
         const last = dz[dz.length - 1];
-        L.discardCenter[rel] = { x: last.x + L.dw / 2, y: last.y + L.dh / 2 };
+        L.discardCenter[rel] = { x: last.cellX + last.cellW / 2, y: last.cellY + last.cellH / 2 };
       }
 
       // 副露 + 硬花牌

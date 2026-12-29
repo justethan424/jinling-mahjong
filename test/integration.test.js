@@ -228,3 +228,39 @@ test('出牌节奏约 1 秒，且每次出牌都有可播报的事件记录', ()
   G.destroyRoom(r.roomId);
   G.destroyRoom(fast.roomId);
 });
+
+test('宗师级 AI 决策与发牌随机性公平', () => {
+  const G = require('../shared/engine');
+  const dealers = new Set();
+  const hands = new Set();
+  for (let i = 0; i < 24; i++) {
+    const r = G.createRoom('随机公平' + i, { aiThinkMs: 100000 }, 3);
+    G.startGame(r.room);
+    dealers.add(r.room.dealer);
+    hands.add(r.room.players[0].hand.slice(0, 5).join(','));
+    assert.equal(cardCount(r.room), 144, '随机发牌全程牌数守恒');
+    G.destroyRoom(r.roomId);
+  }
+  assert.ok(dealers.size >= 3, '首局庄家应随机分布（不固定玩家坐东）');
+  assert.ok(hands.size >= 20, '起手牌应随机不同');
+
+  // 牌效：三组顺子 + 东风对 + 南风对 + 孤张北风，应打孤张字牌
+  const a = G.createRoom('AI牌效', { aiThinkMs: 100000 }, 3);
+  const ai = a.room.players[1];
+  ai.hand = [0, 1, 2, 9, 10, 11, 18, 19, 20, 27, 27, 28, 28, 30];
+  ai.melds = []; ai.flowers = [];
+  assert.equal(G.aiChooseDiscard(ai, a.room), 30, '孤张字牌应优先打出');
+  G.destroyRoom(a.roomId);
+
+  // 门清保护：硬花不足且不显著推进时不乱碰，保留门清胡牌资格
+  const b = G.createRoom('AI门清', { aiThinkMs: 100000, minHardFlowers: 4 }, 3);
+  const ai2 = b.room.players[1];
+  ai2.hand = [5, 5, 6, 12, 13, 20, 21, 27, 28, 29, 30, 1, 9];
+  ai2.melds = []; ai2.flowers = [];
+  const claim = G.aiChooseClaim(ai2, {
+    tile: 5, from: 0, seats: [1],
+    options: [{ seat: 1, actions: ['pong', 'pass'] }],
+  }, b.room);
+  assert.equal(claim.action, 'pass', '硬花不足时不应盲目碰牌破坏门清');
+  G.destroyRoom(b.roomId);
+});

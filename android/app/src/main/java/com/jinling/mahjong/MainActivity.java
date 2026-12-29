@@ -23,7 +23,7 @@ public class MainActivity extends BridgeActivity {
                 if (r == TextToSpeech.LANG_MISSING_DATA || r == TextToSpeech.LANG_NOT_SUPPORTED) {
                     tts.setLanguage(Locale.SIMPLIFIED_CHINESE);
                 }
-                tts.setSpeechRate(1.3f);
+                tts.setSpeechRate(1.15f);
                 tts.setPitch(1.0f);
                 ttsReady = true;
                 if (pendingText != null) {
@@ -45,7 +45,7 @@ public class MainActivity extends BridgeActivity {
                 pendingText = text;
                 return;
             }
-            tts.speak(text, TextToSpeech.QUEUE_ADD, null, "nj" + System.currentTimeMillis());
+            tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "nj" + System.currentTimeMillis());
         }
 
         @JavascriptInterface
