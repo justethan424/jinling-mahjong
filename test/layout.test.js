@@ -1,4 +1,4 @@
-/* 牌桌布局回归测试：头像卡、手牌、弃牌、花牌/副露展区、牌墙、控制台互不遮挡 */
+/* 牌桌布局回归测试：头像卡、手牌、四家弃牌河、信息台、副露/花牌展区、牌墙互不遮挡 */
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert');
@@ -9,6 +9,7 @@ global.MahjongTiles = { drawTile() {}, roundRect() {} };
 require('../public/table.js');
 
 const computeLayout = global.MahjongTable.computeLayout;
+const layoutDiscards = global.MahjongTable.layoutDiscards;
 
 function hit(a, b) {
   const tol = 1.5;
@@ -16,9 +17,9 @@ function hit(a, b) {
 }
 
 const SIZES = [
-  { name: '844x390 手机横屏', W: 844, H: 390, ui: { topInset: 62, toolsLeft: 794 } },
-  { name: '915x412 长屏手机', W: 915, H: 412, ui: { topInset: 64, toolsLeft: 865 } },
-  { name: '800x360 小屏', W: 800, H: 360, ui: { topInset: 58, toolsLeft: 750 } },
+  { name: '844x390 手机横屏', W: 844, H: 390, ui: { topInset: 38, toolsLeft: 790 } },
+  { name: '915x412 长屏手机', W: 915, H: 412, ui: { topInset: 40, toolsLeft: 860 } },
+  { name: '800x360 小屏', W: 800, H: 360, ui: { topInset: 36, toolsLeft: 748 } },
   { name: '1100x495 大屏', W: 1100, H: 495, ui: { topInset: 0, toolsLeft: 1050 } },
 ];
 
@@ -26,18 +27,15 @@ for (const cfg of SIZES) {
   test(`布局无遮挡：${cfg.name}`, () => {
     const { W, H, ui } = cfg;
     const L = computeLayout(W, H, ui);
-    const cm = L.cm;
 
-    // 头像卡
+    // 头像卡四角
     const cards = {};
     for (const k of [0, 1, 2, 3]) cards[k] = { x: L.avatars[k].x, y: L.avatars[k].y, w: L.cw, h: L.CH };
     for (const k of [0, 1, 2, 3]) {
       const c = cards[k];
       assert.ok(c.x >= 0 && c.x + c.w <= W, `头像卡 ${k} 超出画布`);
       assert.ok(c.y >= 0 && c.y + c.h <= H, `头像卡 ${k} 超出画布`);
-      // 左上角 HUD 只占左侧，钟山与自己的头像卡不得被其遮挡
       if (k === 0 || k === 3) assert.ok(c.y >= ui.topInset, `头像卡 ${k} 被顶部 HUD 遮挡`);
-      // 右侧工具按钮不遮挡右侧头像
       const t = { x: ui.toolsLeft, y: 0, w: W - ui.toolsLeft, h: H };
       assert.ok(!hit(c, t), `头像卡 ${k} 与右侧工具栏重叠`);
     }
@@ -45,74 +43,83 @@ for (const cfg of SIZES) {
       assert.ok(!hit(cards[i], cards[j]), `头像卡 ${i} 与 ${j} 重叠`);
     }
 
-    // 手牌区
+    // 手牌
     const hand = { x: L.handX, y: L.handTop, w: L.handWidth, h: L.th };
-    for (const k of [0, 1, 2, 3]) assert.ok(!hit(cards[k], hand), `手牌区与头像卡 ${k} 重叠`);
+    assert.ok(hand.x >= 0 && hand.x + hand.w <= W && hand.y + hand.h <= H, '手牌超出画布');
+    for (const k of [0, 1, 2, 3]) assert.ok(!hit(cards[k], hand), `手牌与头像卡 ${k} 重叠`);
 
-    // 弃牌区（最多 2 行 4 列）
-    const gap = Math.max(2, L.dw * 0.1);
-    const disc = {};
+    // 信息台
+    const con = L.console;
+    assert.ok(con.w === con.h, '信息台应为正方形');
+    assert.ok(con.x >= 0 && con.x + con.w <= ui.toolsLeft, '信息台超出可用区域');
+    assert.ok(con.y >= 0 && con.y + con.h <= H, '信息台超出画布');
+
+    // 四家弃牌河（固定 2×6 格）
+    const rivers = {};
     for (const k of [0, 1, 2, 3]) {
-      const z = L.discards[k];
-      const gw = 4 * L.dw + 3 * gap;
-      disc[k] = { x: z.align === 'right' ? z.x1 - gw : z.x0, y: z.top, w: gw, h: 2 * L.dh + gap };
+      const r = L.rivers[k];
+      rivers[k] = { x: r.x0, y: r.y0, w: r.w, h: r.h };
+      assert.equal(r.cols * r.rows, 12, `弃牌河 ${k} 应容纳 12 张牌`);
+      assert.ok(rivers[k].x >= 0 && rivers[k].x + rivers[k].w <= ui.toolsLeft, `弃牌河 ${k} 超出可用区域`);
+      assert.ok(rivers[k].y >= 0 && rivers[k].y + rivers[k].h <= H, `弃牌河 ${k} 超出画布`);
     }
-    // 花牌 / 副露展区（按 2 行、最大牌宽计算；与 layoutStrip 的 totalH = 2*(sh+3)-3 一致）
-    const stripH = 2 * L.sh + 3;
+    // 弃牌河围在信息台四周，彼此不交叉
+    assert.ok(rivers[2].y + rivers[2].h <= con.y + 0.5, '上家弃牌河应位于信息台正上方');
+    assert.ok(rivers[0].y >= con.y + con.h - 0.5, '自家弃牌河应位于信息台正下方');
+    assert.ok(rivers[3].x + rivers[3].w <= con.x + 0.5, '左家弃牌河应位于信息台左侧');
+    assert.ok(rivers[1].x >= con.x + con.w - 0.5, '右家弃牌河应位于信息台右侧');
+    assert.ok(Math.abs(rivers[0].x + rivers[0].w / 2 - con.cx) < 1.5, '自家弃牌河应与信息台同轴');
+    assert.ok(Math.abs(rivers[2].x + rivers[2].w / 2 - con.cx) < 1.5, '对家弃牌河应与信息台同轴');
+    assert.ok(Math.abs(rivers[1].y + rivers[1].h / 2 - con.cy) < 1.5, '右家弃牌河应与信息台同轴');
+    assert.ok(Math.abs(rivers[3].y + rivers[3].h / 2 - con.cy) < 1.5, '左家弃牌河应与信息台同轴');
+    assert.ok(rivers[0].y + rivers[0].h <= L.handTop + 0.5, '自家弃牌河不应压到手牌');
+    for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) {
+      assert.ok(!hit(rivers[i], rivers[j]), `弃牌河 ${i} 与 ${j} 交叉混杂`);
+      assert.ok(!hit(rivers[i], con), `弃牌河 ${i} 压住信息台`);
+    }
+
+    // 弃牌落点：12 张全部落在自家河内且互不重叠
+    for (const k of [0, 1, 2, 3]) {
+      const tiles = Array.from({ length: 12 }, (_, i) => i);
+      const placed = layoutDiscards(tiles, L.rivers[k], L.dw, L.dh, L.discGap);
+      assert.equal(placed.length, 12);
+      for (const t of placed) {
+        assert.ok(t.x >= rivers[k].x - 0.5 && t.x + t.w <= rivers[k].x + rivers[k].w + 0.5, `弃牌 ${k} 横向越界`);
+        assert.ok(t.y >= rivers[k].y - 0.5 && t.y + t.h <= rivers[k].y + rivers[k].h + 0.5, `弃牌 ${k} 纵向越界`);
+      }
+      for (let i = 0; i < placed.length; i++) for (let j = i + 1; j < placed.length; j++) {
+        assert.ok(!hit({ x: placed[i].x, y: placed[i].y, w: placed[i].w, h: placed[i].h },
+          { x: placed[j].x, y: placed[j].y, w: placed[j].w, h: placed[j].h }), `弃牌河 ${k} 内牌张重叠`);
+      }
+    }
+
+    // 副露 / 花牌展区（按最多 3 行计算）
+    const stripH = 3 * (L.sh + 3) - 3;
     const strips = {};
     for (const k of [0, 1, 2, 3]) {
-      if (k === 0) {
-        const zm = L.strips[0].melds, zf = L.strips[0].flowers;
-        strips.melds = { x: zm.x0, y: zm.bottom - stripH, w: zm.x1 - zm.x0, h: stripH };
-        strips.flowers = { x: zf.x0, y: zf.bottom - stripH, w: zf.x1 - zf.x0, h: stripH };
-      } else {
-        const z = L.strips[k];
-        strips[k] = z.dir === 'up'
-          ? { x: z.x0, y: z.bottom - stripH, w: z.x1 - z.x0, h: stripH }
-          : { x: z.x0, y: z.top, w: z.x1 - z.x0, h: stripH };
+      const z = L.strips[k];
+      strips[k] = z.dir === 'up'
+        ? { x: z.x0, y: z.bottom - stripH, w: z.x1 - z.x0, h: stripH }
+        : { x: z.x0, y: z.top, w: z.x1 - z.x0, h: stripH };
+      assert.ok(z.x1 > z.x0 + 40, `展区 ${k} 宽度不足`);
+      assert.ok(!hit(strips[k], con), `展区 ${k} 压住信息台`);
+      assert.ok(!hit(strips[k], hand), `展区 ${k} 压住手牌`);
+      for (let r = 0; r < 4; r++) {
+        assert.ok(!hit(strips[k], rivers[r]), `展区 ${k} 与弃牌河 ${r} 重叠`);
+        assert.ok(!hit(strips[k], cards[r]), `展区 ${k} 与头像卡 ${r} 重叠`);
       }
+      assert.ok(strips[k].x >= 0 && strips[k].x + strips[k].w <= ui.toolsLeft, `展区 ${k} 超出可用区域`);
     }
-    const allStrips = [strips.melds, strips.flowers, strips[1], strips[2], strips[3]];
+    for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) {
+      assert.ok(!hit(strips[i], strips[j]), `展区 ${i} 与展区 ${j} 重叠`);
+    }
+    // 左右两列展区互不交叠
+    assert.ok(strips[3].y + strips[3].h <= strips[0].y + 0.5, '钟山展区应在上、自家展区在下');
+    assert.ok(strips[2].y + strips[2].h <= strips[1].y + 0.5, '玄武展区应在上、秦淮展区在下');
 
-    // 弃牌 / 展区 / 控制台 / 手牌 两两不重叠
-    const blocks = [];
-    for (const k of [0, 1, 2, 3]) blocks.push({ name: '弃牌' + k, r: disc[k] });
-    allStrips.forEach((r, i) => blocks.push({ name: '展区' + i, r }));
-    blocks.push({ name: '控制台', r: L.console });
-    blocks.push({ name: '手牌', r: hand });
-    for (let i = 0; i < blocks.length; i++) {
-      for (let j = i + 1; j < blocks.length; j++) {
-        assert.ok(!hit(blocks[i].r, blocks[j].r), `${blocks[i].name} 与 ${blocks[j].name} 重叠 -> ${JSON.stringify(blocks[i].r)} vs ${JSON.stringify(blocks[j].r)}`);
-      }
-      for (const k of [0, 1, 2, 3]) {
-        assert.ok(!hit(blocks[i].r, cards[k]), `${blocks[i].name} 与头像卡 ${k} 重叠`);
-      }
-    }
-
-    // 门前弃牌：自己居中贴在手牌正上方；其余三家各占自家区域，互不交叉
-    const selfD = disc[0];
-    assert.ok(Math.abs(selfD.x + selfD.w / 2 - L.handCenterX) < 2, '自己弃牌应摆在手牌正上方居中');
-    assert.ok(selfD.y + selfD.h <= L.handTop && selfD.y + selfD.h >= L.handTop - 14, '自己弃牌应贴近手牌上沿');
-    const d3 = disc[3], d2 = disc[2], d1 = disc[1];
-    assert.ok(d3.x >= L.strips[3].x0 - 0.5 && d3.x + d3.w <= L.strips[3].x1 + 0.5, '钟山弃牌应在左侧自家区域');
-    assert.ok(d2.x >= L.strips[2].x0 - 0.5 && d2.x + d2.w <= L.strips[2].x1 + 0.5, '玄武弃牌应在右侧自家区域');
-    assert.ok(d1.x >= L.strips[1].x0 - 0.5 && d1.x + d1.w <= L.strips[1].x1 + 0.5, '秦淮弃牌应在右侧自家区域');
-    assert.ok(d2.y + d2.h <= d1.y, '上下两家弃牌不得交叉');
-    assert.ok(d3.y > strips[3].y + strips[3].h - 0.5, '钟山弃牌应在副露下方');
-    assert.ok(d2.y > strips[2].y + strips[2].h - 0.5, '玄武弃牌应在副露下方');
-    assert.ok(d1.y + d1.h <= strips[1].y + 0.5, '秦淮弃牌应在副露上方');
-    for (const k of [0, 1, 2, 3]) {
-      assert.ok(disc[k].x >= 0 && disc[k].x + disc[k].w <= W && disc[k].y >= 0 && disc[k].y + disc[k].h <= H, `弃牌区 ${k} 超出画布`);
-    }
-
-    // 牌墙不与头像、手牌、展区、弃牌重叠
-    const topWall = { x: L.cx - 7 * L.wallW * 0.88 - L.wallW / 2, y: L.wallTopY, w: 14 * L.wallW * 0.88 + L.wallW, h: L.wallH };
-    const sideH = 8 * L.wallH * 0.86;
-    const leftWall = { x: L.wallLX, y: H * 0.15, w: L.wallW, h: sideH };
-    const rightWall = { x: L.wallRX, y: H * 0.15, w: L.wallW, h: sideH };
-    for (const wall of [topWall, leftWall, rightWall]) {
-      for (const b of blocks) assert.ok(!hit(wall, b.r), `牌墙 ${JSON.stringify(wall)} 与 ${b.name} 重叠`);
-      for (const k of [0, 1, 2, 3]) assert.ok(!hit(wall, cards[k]), `牌墙 ${JSON.stringify(wall)} 与头像卡 ${k} 重叠`);
-    }
+    // 牌墙：位于对家弃牌河上方，且在画布内
+    const wall = { x: L.cx - con.w / 2, y: L.wallTopY, w: con.w, h: L.wallH };
+    assert.ok(wall.y >= 0, '牌墙超出画布顶部');
+    assert.ok(wall.y + wall.h <= rivers[2].y + 0.5, '牌墙压住对家弃牌河');
   });
 }

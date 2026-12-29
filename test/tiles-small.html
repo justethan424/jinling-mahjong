@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8" /><title>小尺寸牌面</title>
+<style>html,body{margin:0;padding:8px;background:#16564a}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../public/shared/rules.js"></script>
+<script src="../public/tiles.js"></script>
+<script>
+(function () {
+  const T = window.MahjongTiles;
+  const dpr = 3;
+  const rows = [
+    { w: 20, h: 27.5 },
+    { w: 23, h: 32 },
+    { w: 30, h: 43 },
+    { w: 50, h: 71 },
+  ];
+  const tiles = [0, 3, 5, 6, 8, 9, 13, 22, 25, 26, 27, 29, 31, 32, 33, 34, 37, 40];
+  const pad = 4, gap = 3;
+  let W = 0, H = 0;
+  for (const r of rows) { W = Math.max(W, tiles.length * (r.w + gap) + 8); H += r.h + 12; }
+  const cvs = document.getElementById('c');
+  cvs.width = W * dpr; cvs.height = (H + 8) * dpr;
+  cvs.style.width = W + 'px'; cvs.style.height = (H + 8) + 'px';
+  const ctx = cvs.getContext('2d');
+  ctx.scale(dpr, dpr);
+  ctx.fillStyle = '#16564a'; ctx.fillRect(0, 0, W, H + 8);
+  let y = 6;
+  for (const r of rows) {
+    tiles.forEach((t, i) => T.drawTile(ctx, t, 4 + i * (r.w + gap), y, r.w, r.h, {}));
+    y += r.h + 12;
+  }
+  document.title = 'ready';
+})();
+</script></body></html>

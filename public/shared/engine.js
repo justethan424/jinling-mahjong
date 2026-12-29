@@ -65,7 +65,7 @@
     out.runFlowers = Math.max(0, Math.min(60, Math.round(out.runFlowers)));
     out.minHardFlowers = Math.max(0, Math.min(20, Math.round(out.minHardFlowers)));
     out.deadWallCount = Math.max(0, Math.min(28, Math.round(out.deadWallCount)));
-    out.aiThinkMs = Math.max(150, Math.min(3000, Math.round(out.aiThinkMs)));
+    out.aiThinkMs = Math.max(300, Math.min(5000, Math.round(out.aiThinkMs)));
     return out;
   }
 

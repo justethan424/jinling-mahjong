@@ -32,7 +32,7 @@
     minFlowers: 1,            // 总花数下限
     pointsPerFlower: 1,       // 每花折算分值
     deadWallCount: 8,         // 王牌张数
-    aiThinkMs: 550,           // AI 出牌间隔
+    aiThinkMs: 950,           // 每步出牌间隔（约 1 秒，节奏接近真人）
   };
 
   // 南京麻将花数（单位：花）

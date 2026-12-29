@@ -15,13 +15,22 @@
   };
   const save = (key, val) => { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} };
 
-  let rules = Object.assign({}, R.DEFAULT_RULES, load(STORE.rules, {}));
+  // 旧版本地缓存里可能存着旧的 aiThinkMs，这里不让它覆盖新的默认节奏（约 1 秒/步）
+  const savedRules = load(STORE.rules, {});
+  delete savedRules.aiThinkMs;
+  let rules = E.sanitizeRules(Object.assign({}, R.DEFAULT_RULES, savedRules));
   let soundOn = load(STORE.sound, true);
   let currentState = null;
   let table = null;
   let roomRef = null;
   let shownSettlementKey = null;
   let installPrompt = null;
+  let lastEventSeq = 0;
+  let lastEventRound = '';
+  let autoNextTimer = null;
+  let autoNextTick = null;
+  let autoNextAt = 0;
+  const AUTO_NEXT_MS = 6000;
 
   function toast(msg, ms) {
     const el = $('toast');
@@ -57,6 +66,98 @@
         o.start(now); o.stop(now + 0.09);
       }
     } catch (e) {}
+  }
+
+  /* ---------- 语音播报（安卓原生 TTS 优先，浏览器回退 Web Speech） ---------- */
+  let lastSpokenAt = 0;
+  function speak(text) {
+    if (!soundOn || !text) return;
+    const now = Date.now();
+    if (now - lastSpokenAt < 180) return;
+    lastSpokenAt = now;
+    try {
+      if (window.AndroidTTS && typeof window.AndroidTTS.speak === 'function') {
+        window.AndroidTTS.speak(text);
+        return;
+      }
+    } catch (e) {}
+    try {
+      if (window.speechSynthesis && window.SpeechSynthesisUtterance) {
+        const u = new window.SpeechSynthesisUtterance(text);
+        u.lang = 'zh-CN';
+        u.rate = 1.15;
+        u.pitch = 1.0;
+        u.volume = 1;
+        const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+        const zh = voices.find(v => /zh[-_]CN|cmn/i.test(v.lang)) || voices.find(v => /^zh/i.test(v.lang));
+        if (zh) u.voice = zh;
+        window.speechSynthesis.speak(u);
+      }
+    } catch (e) {}
+  }
+
+  function tileSpeech(tile) {
+    if (tile >= 27 && tile <= 30) return R.tileName(tile) + '风';
+    return R.tileName(tile);
+  }
+
+  // 事件流驱动的声音与语音播报（打牌、碰、杠、胡）
+  function handleEvents(state) {
+    const evs = state.events || [];
+    const roundKey = state.roomId + '|' + state.roundNo;
+    if (roundKey !== lastEventRound) { lastEventRound = roundKey; lastEventSeq = 0; }
+    for (const ev of evs) {
+      if (ev.seq <= lastEventSeq) continue;
+      lastEventSeq = ev.seq;
+      if (ev.type === 'play') {
+        playSound('play');
+        speak(tileSpeech(ev.tile));
+      } else if (ev.type === 'pong') {
+        playSound('kong');
+        speak('碰');
+      } else if (ev.type === 'kong') {
+        playSound('kong');
+        speak('杠');
+      } else if (ev.type === 'hu') {
+        playSound('hu');
+        const ws = state.settlement;
+        speak(ws && ws.winType === 'zimo' ? '自摸' : '胡牌');
+      }
+    }
+  }
+
+  function clearAutoNext() {
+    if (autoNextTimer) { clearTimeout(autoNextTimer); autoNextTimer = null; }
+    if (autoNextTick) { clearInterval(autoNextTick); autoNextTick = null; }
+  }
+
+  function startNextRound() {
+    if (!roomRef) return;
+    clearAutoNext();
+    closeModal('settlement-modal');
+    try {
+      shownSettlementKey = null;
+      lastEventSeq = 0;
+      table.clearSelection();
+      E.startGame(roomRef);
+    } catch (e) { toast(e.message); }
+  }
+
+  // 结算（含荒庄）后倒计时自动进入下一局
+  function scheduleAutoNext() {
+    clearAutoNext();
+    autoNextAt = Date.now() + AUTO_NEXT_MS;
+    const tip = $('auto-next-tip');
+    const update = () => {
+      const left = Math.max(0, Math.ceil((autoNextAt - Date.now()) / 1000));
+      if (tip) tip.textContent = `${left} 秒后自动开始下一局`;
+    };
+    update();
+    autoNextTick = setInterval(update, 200);
+    autoNextTimer = setTimeout(() => {
+      clearAutoNext();
+      if (roomRef && currentState && currentState.phase === 'ended') startNextRound();
+    }, AUTO_NEXT_MS);
   }
 
   function showView(id) {
@@ -120,14 +221,7 @@
     $('btn-sound').textContent = soundOn ? '🔊' : '🔇';
     renderActions(state);
 
-    const prevAction = state.lastAction;
-    if (prevAction && ['play', 'pong', 'kong', 'hu'].includes(prevAction.type)) {
-      const key = state.roundNo + ':' + prevAction.type + ':' + (prevAction.tile || '') + ':' + (prevAction.seat || '');
-      if (state.lastAction._sounded !== key) {
-        state.lastAction._sounded = key;
-        playSound(prevAction.type === 'hu' ? 'hu' : (prevAction.type === 'play' ? 'play' : 'kong'));
-      }
-    }
+    handleEvents(state);
     if (state.phase === 'ended' && state.settlement) {
       const key = state.roundNo + ':' + state.settlement.timestamp;
       if (shownSettlementKey !== key) {
@@ -135,6 +229,9 @@
         renderSettlement(state.settlement, state.players);
         openModal('settlement-modal');
         saveHistory(state.settlement, state.roomId);
+        scheduleAutoNext();
+      } else if (!autoNextTimer) {
+        scheduleAutoNext();
       }
     }
   }
@@ -177,8 +274,8 @@
     if (a.canPlay) {
       const sel = table && table.selectedTile;
       status.textContent = sel !== null && sel !== undefined
-        ? `已选 ${R.tileName(sel)} · 再次点击该牌或点「打出」`
-        : '轮到你出牌 · 点击手牌选中';
+        ? `已选 ${R.tileName(sel)} · 再点即出`
+        : '轮到你出牌 · 点击选牌';
       if (a.canHuSelf) addBtn('自摸胡', 'hu', () => sendAction({ action: 'hu', claimType: 'zimo' }));
       (a.canKong || []).forEach(sa => addBtn(sa.name, 'kong', () => sendAction({ action: 'kong', claimType: sa.type, tile: sa.tile })));
       addBtn(sel !== null && sel !== undefined ? '打出 ' + R.tileName(sel) : '打出', 'primary',
@@ -335,21 +432,26 @@
   }
 
   function doAI() {
+    clearAutoNext();
     if (roomRef) E.destroyRoom(roomRef.id);
     const d = E.createRoom(getNickname(), rules, 3);
     roomRef = d.room;
     shownSettlementKey = null;
+    lastEventSeq = 0;
+    lastEventRound = '';
     showView('game-view');
     E.startGame(roomRef);
   }
 
   function backToLobby() {
+    clearAutoNext();
     if (roomRef) {
       E.destroyRoom(roomRef.id);
       roomRef = null;
     }
     currentState = null;
     shownSettlementKey = null;
+    closeModal('settlement-modal');
     showView('lobby');
   }
 
@@ -372,7 +474,15 @@
       toast('规则已保存，新对局生效');
     };
     $('btn-reset-rules').onclick = () => { rules = Object.assign({}, R.DEFAULT_RULES); save(STORE.rules, rules); syncRuleInputs(); };
-    $('btn-sound').onclick = () => { soundOn = !soundOn; save(STORE.sound, soundOn); $('btn-sound').textContent = soundOn ? '🔊' : '🔇'; };
+    $('btn-sound').onclick = () => {
+      soundOn = !soundOn;
+      save(STORE.sound, soundOn);
+      $('btn-sound').textContent = soundOn ? '🔊' : '🔇';
+      if (!soundOn) {
+        try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+        try { if (window.AndroidTTS && window.AndroidTTS.stop) window.AndroidTTS.stop(); } catch (e) {}
+      }
+    };
     $('btn-listen').onclick = renderListen;
     $('btn-flow').onclick = () => {
       const evs = (currentState && currentState.events) || [];
@@ -394,14 +504,7 @@
       $('btn-install').hidden = false;
     });
     $('btn-back').onclick = backToLobby;
-    $('btn-next-round').onclick = () => {
-      closeModal('settlement-modal');
-      try {
-        shownSettlementKey = null;
-        table.clearSelection();
-        E.startGame(roomRef);
-      } catch (e) { toast(e.message); }
-    };
+    $('btn-next-round').onclick = () => startNextRound();
     $('btn-close-settle').onclick = () => closeModal('settlement-modal');
     $('btn-settle-lobby').onclick = () => { closeModal('settlement-modal'); backToLobby(); };
     document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => closeModal(b.dataset.close));

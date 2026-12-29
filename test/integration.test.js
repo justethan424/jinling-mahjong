@@ -205,3 +205,26 @@ test('多规则组合连续 6 局无卡死', () => {
     G.destroyRoom(r.roomId);
   }
 });
+
+test('出牌节奏约 1 秒，且每次出牌都有可播报的事件记录', () => {
+  const R = require('../shared/rules');
+  assert.equal(R.DEFAULT_RULES.aiThinkMs, 950, '默认每步间隔应约 1 秒');
+  const r = G.createRoom('节奏测试', {}, 3);
+  assert.equal(r.room.rules.aiThinkMs, 950, '新房间应使用 1 秒节奏');
+  assert.ok(G.sanitizeRules({ aiThinkMs: 50 }).aiThinkMs >= 300, '节奏下限保护');
+  const fast = G.createRoom('事件测试', { aiThinkMs: 100000 }, 3);
+  runOneRound(fast.room);
+  const plays = fast.room.events.filter(e => e.type === 'play');
+  assert.ok(plays.length > 5, '整局应记录多次出牌事件');
+  for (const ev of plays) {
+    assert.ok(ev.seat >= 0 && ev.seat < 4, '出牌事件应含座位');
+    assert.ok(ev.tile >= 0 && ev.tile < 31, '出牌事件应含牌号（硬花不可打出）');
+    assert.ok(ev.seq > 0, '事件应带递增序号供语音/动画去重');
+    assert.ok(/打出/.test(ev.text), '出牌事件应带可读文本');
+  }
+  for (let i = 1; i < fast.room.events.length; i++) {
+    assert.ok(fast.room.events[i].seq > fast.room.events[i - 1].seq, '事件序号应严格递增');
+  }
+  G.destroyRoom(r.roomId);
+  G.destroyRoom(fast.roomId);
+});
