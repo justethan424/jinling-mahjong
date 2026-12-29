@@ -33,10 +33,11 @@ test('房间创建/加入/座位隔离', async () => {
   assert.equal(st.body.state.players[1].hand.every(x => x === -1), true);
 });
 
-test('人机完整对局与结算明细（含 SSE）', async () => {
-  const created = await post('/api/room/quick', { name: '测试牌友', rules: { aiThinkMs: 250, pointsPerFlower: 2 } });
+test('人机完整对局与结算明细（含 SSE）', { timeout: 220000 }, async () => {
+  const created = await post('/api/room/quick', { name: '测试牌友', rules: { aiThinkMs: 1000, pointsPerFlower: 2 } });
   assert.equal(created.state.phase, 'playing');
   assert.equal(created.state.players.length, 4);
+  assert.ok(created.state.rules.aiThinkMs >= 1000, '出牌间隔不得低于 1 秒');
 
   // SSE 订阅校验
   const ctrl = new AbortController();
@@ -49,7 +50,7 @@ test('人机完整对局与结算明细（含 SSE）', async () => {
   ctrl.abort();
 
   let state = created.state;
-  const deadline = Date.now() + 45000;
+  const deadline = Date.now() + 200000;
   let guard = 0;
   while (state.phase !== 'ended' && Date.now() < deadline && guard++ < 800) {
     const a = state.myActions || {};

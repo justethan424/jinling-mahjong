@@ -1,4 +1,4 @@
-const CACHE = 'jinling-mahjong-v9';
+const CACHE = 'jinling-mahjong-v10';
 const ASSETS = ['/', '/index.html', '/styles.css', '/shared/rules.js', '/shared/engine.js', '/tiles.js', '/table.js', '/app.js', '/manifest.webmanifest', '/icon.svg', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', (e) => {

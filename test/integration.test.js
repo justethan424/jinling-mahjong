@@ -208,10 +208,10 @@ test('多规则组合连续 6 局无卡死', () => {
 
 test('出牌节奏约 1 秒，且每次出牌都有可播报的事件记录', () => {
   const R = require('../shared/rules');
-  assert.equal(R.DEFAULT_RULES.aiThinkMs, 950, '默认每步间隔应约 1 秒');
+  assert.ok(R.DEFAULT_RULES.aiThinkMs >= 1000, '默认每步间隔应不低于 1 秒');
   const r = G.createRoom('节奏测试', {}, 3);
-  assert.equal(r.room.rules.aiThinkMs, 950, '新房间应使用 1 秒节奏');
-  assert.ok(G.sanitizeRules({ aiThinkMs: 50 }).aiThinkMs >= 300, '节奏下限保护');
+  assert.ok(r.room.rules.aiThinkMs >= 1000, '新房间应使用不低于 1 秒的节奏');
+  assert.ok(G.sanitizeRules({ aiThinkMs: 50 }).aiThinkMs >= 1000, '节奏下限保护（最低 1 秒）');
   const fast = G.createRoom('事件测试', { aiThinkMs: 100000 }, 3);
   runOneRound(fast.room);
   const plays = fast.room.events.filter(e => e.type === 'play');

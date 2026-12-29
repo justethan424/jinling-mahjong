@@ -1,4 +1,4 @@
-/* 自动化验收：出牌语音播报 + 结算后自动进入下一局（CDP 驱动无头 Edge） */
+/* 自动化验收：出牌语音播报 + 结算停留不自动跳局、手动点下一局（CDP 驱动无头 Edge） */
 'use strict';
 const { spawn } = require('child_process');
 const fs = require('fs');
@@ -69,7 +69,6 @@ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
     const btns = Array.from(document.querySelectorAll('#action-buttons .act-btn'));
     if (modal && modal.classList.contains('open')) {
       return { modal: true, title: document.getElementById('settle-title').textContent,
-        tip: document.getElementById('auto-next-tip').textContent,
         round: document.getElementById('hud-round').textContent };
     }
     const bang = btns.find(b => b.textContent.indexOf('胡') >= 0);
@@ -90,12 +89,12 @@ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
   let settlement = null;
   const t0 = Date.now();
-  while (Date.now() - t0 < 150000) {
+  while (Date.now() - t0 < 240000) {
     const r = await evaluate(driver);
     if (r.modal) { settlement = r; break; }
     await sleep(350);
   }
-  if (!settlement) { await shot('qa-timeout.png'); throw new Error('150s 内未进入结算'); }
+  if (!settlement) { await shot('qa-timeout.png'); throw new Error('240s 内未进入结算'); }
   await sleep(300);
   await shot('qa-settlement.png');
   const spoken = await evaluate('window.__spoken.slice()');
@@ -104,8 +103,18 @@ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
   console.log('[结算前语音]', JSON.stringify(spoken.slice(0, 14)), '总数', spoken.length);
   console.log('[页面错误]', JSON.stringify(errs));
 
-  // 等待自动进入下一局（6 秒倒计时 + 余量）
-  await sleep(7600);
+  // 等待 8 秒确认结算界面停留，不自动跳局
+  await sleep(8000);
+  const stayed = await evaluate(`({
+    open: document.getElementById('settlement-modal').classList.contains('open'),
+    round: document.getElementById('hud-round').textContent,
+    title: document.getElementById('settle-title').textContent,
+    errors: window.__errors.slice()
+  })`);
+  console.log('[等待8秒后仍停留结算]', JSON.stringify(stayed));
+  // 手动点「下一局」
+  await evaluate("document.getElementById('btn-next-round').click()");
+  await sleep(1600);
   const after = await evaluate(`({
     open: document.getElementById('settlement-modal').classList.contains('open'),
     round: document.getElementById('hud-round').textContent,
@@ -114,8 +123,9 @@ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
     errors: window.__errors.slice()
   })`);
   await shot('qa-next-round.png');
-  console.log('[自动下一局后]', JSON.stringify(after));
-  const ok = !after.open && after.round.indexOf('第 2 局') >= 0 && spoken.length >= 2 && errs.length === 0;
+  console.log('[手动点下一局后]', JSON.stringify(after));
+  const ok = stayed.open && stayed.round === settlement.round &&
+    !after.open && after.round.indexOf('第 2 局') >= 0 && spoken.length >= 2 && errs.length === 0;
   console.log(ok ? 'QA_PASS' : 'QA_FAIL');
   ws.close();
   try { execFileSync('taskkill', ['/pid', String(edge.pid), '/T', '/F'], { stdio: 'ignore' }); } catch (e) {}

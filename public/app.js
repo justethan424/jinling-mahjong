@@ -15,7 +15,7 @@
   };
   const save = (key, val) => { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} };
 
-  // 旧版本地缓存里可能存着旧的 aiThinkMs，这里不让它覆盖新的默认节奏（约 1 秒/步）
+  // 旧版本地缓存里可能存着旧的 aiThinkMs，这里不让它覆盖新的默认节奏（≥1 秒/步）
   const savedRules = load(STORE.rules, {});
   delete savedRules.aiThinkMs;
   let rules = E.sanitizeRules(Object.assign({}, R.DEFAULT_RULES, savedRules));
@@ -27,10 +27,6 @@
   let installPrompt = null;
   let lastEventSeq = 0;
   let lastEventRound = '';
-  let autoNextTimer = null;
-  let autoNextTick = null;
-  let autoNextAt = 0;
-  const AUTO_NEXT_MS = 6000;
 
   function toast(msg, ms) {
     const el = $('toast');
@@ -126,14 +122,9 @@
     }
   }
 
-  function clearAutoNext() {
-    if (autoNextTimer) { clearTimeout(autoNextTimer); autoNextTimer = null; }
-    if (autoNextTick) { clearInterval(autoNextTick); autoNextTick = null; }
-  }
-
+  // 结算（含荒庄）后停留等待，只有玩家主动点「下一局」才进入新局
   function startNextRound() {
     if (!roomRef) return;
-    clearAutoNext();
     closeModal('settlement-modal');
     try {
       shownSettlementKey = null;
@@ -141,23 +132,6 @@
       table.clearSelection();
       E.startGame(roomRef);
     } catch (e) { toast(e.message); }
-  }
-
-  // 结算（含荒庄）后倒计时自动进入下一局
-  function scheduleAutoNext() {
-    clearAutoNext();
-    autoNextAt = Date.now() + AUTO_NEXT_MS;
-    const tip = $('auto-next-tip');
-    const update = () => {
-      const left = Math.max(0, Math.ceil((autoNextAt - Date.now()) / 1000));
-      if (tip) tip.textContent = `${left} 秒后自动开始下一局`;
-    };
-    update();
-    autoNextTick = setInterval(update, 200);
-    autoNextTimer = setTimeout(() => {
-      clearAutoNext();
-      if (roomRef && currentState && currentState.phase === 'ended') startNextRound();
-    }, AUTO_NEXT_MS);
   }
 
   function showView(id) {
@@ -229,9 +203,6 @@
         renderSettlement(state.settlement, state.players);
         openModal('settlement-modal');
         saveHistory(state.settlement, state.roomId);
-        scheduleAutoNext();
-      } else if (!autoNextTimer) {
-        scheduleAutoNext();
       }
     }
   }
@@ -432,7 +403,6 @@
   }
 
   function doAI() {
-    clearAutoNext();
     if (roomRef) E.destroyRoom(roomRef.id);
     const d = E.createRoom(getNickname(), rules, 3);
     roomRef = d.room;
@@ -444,7 +414,6 @@
   }
 
   function backToLobby() {
-    clearAutoNext();
     if (roomRef) {
       E.destroyRoom(roomRef.id);
       roomRef = null;

@@ -89,8 +89,7 @@
         </div>
         <div id="settle-body"></div>
         <div class="modal-foot">
-          <div class="auto-next-tip" id="auto-next-tip"></div>
-          <button class="primary-btn" id="btn-next-round">立即下一局</button>
+          <button class="primary-btn" id="btn-next-round">下一局</button>
           <button class="ghost-btn" id="btn-close-settle">查看牌桌</button>
           <button class="ghost-btn" id="btn-settle-lobby">返回大厅</button>
         </div>
@@ -115,7 +114,7 @@
                <b>自动理牌</b>：摸到的牌会按「万 → 筒 → 条 → 风」顺序自动插入手牌（如已有七万，摸到六万会自动排在七万前面），新摸的牌用金框标出。<br>
                摸到 20 张硬花中的任意一张立即亮出并补牌；可<b>碰、明杠、暗杠、加杠</b>（杠后补摸 1 张），<b>不可吃</b>，硬花不可碰杠。<br>
                牌墙摸尽仍无人胡牌即<b>荒庄</b>，牌分不变，杠分照常即时结算。<br>
-               出牌节奏约 1 秒一步，打牌、碰、杠、胡均有<b>中文语音播报</b>（可在右侧 🔊 开关）；每局结算（含荒庄）展示 6 秒后<b>自动进入下一局</b>，也可点「立即下一局」。</p>
+               每步出牌间隔<b>不低于 1 秒</b>（默认 1.2 秒），打牌、碰、杠、胡均有<b>中文语音播报</b>（可在右侧 🔊 开关）；每局结算（含荒庄）会停留在明细界面，<b>需点「下一局」才会继续</b>，不会自动跳局。</p>
             <h3>三、胡牌条件</h3>
             <p><b>牌型</b>：4 组面子（顺子＝同花色 3 张连续，刻子＝3 张相同）＋ 1 对将牌，共 14 张；或<b>七对</b>（14 张组成 7 个对子，可开关）。<br>
                <b>起胡门槛</b>：<span class="hl">门清</span>（无碰杠）或<span class="hl">大胡</span>（混一色/清一色/对对胡/七对/无花果/大杠开）可直接胡；<span class="hl">非门清小胡必须持有 ≥4 张硬花</span>（可设置）。额外可开关「缺一门」「258 将」。</p>
