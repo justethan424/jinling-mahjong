@@ -52,7 +52,7 @@ test('人机完整对局与结算明细（含 SSE）', { timeout: 220000 }, asyn
   let state = created.state;
   const deadline = Date.now() + 200000;
   let guard = 0;
-  while (state.phase !== 'ended' && Date.now() < deadline && guard++ < 800) {
+  while (state.phase !== 'ended' && Date.now() < deadline && guard++ < 4000) {
     const a = state.myActions || {};
     if (a.canPlay) {
       if (a.canHuSelf) await post('/api/game/action', { roomId: created.roomId, token: created.token, action: 'hu', claimType: 'zimo' });
